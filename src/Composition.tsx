@@ -13,7 +13,7 @@ export type MyanmarStoryProps = {
   story: StoryData;
 };
 
-const EpisodeProgressBar: React.FC = () => {
+const ThinTopProgressBar: React.FC = () => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
 
@@ -28,16 +28,12 @@ const EpisodeProgressBar: React.FC = () => {
   );
 
   return (
-    <div
-      className="pointer-events-none absolute left-10 right-10 z-50 h-3 overflow-hidden rounded-full bg-black/20"
-      style={{ top: 54 }}
-    >
+    <div className="pointer-events-none absolute left-0 right-0 top-0 z-50 h-[7px] bg-black/25">
       <div
-        className="h-full rounded-full"
+        className="h-full"
         style={{
           width: `${progressPct}%`,
-          backgroundColor: "#FBBF24",
-          boxShadow: "0 0 8px rgba(251, 191, 36, 0.7)",
+          background: "linear-gradient(90deg, #FBBF24 0%, #FB7185 100%)",
         }}
       />
     </div>
@@ -46,7 +42,7 @@ const EpisodeProgressBar: React.FC = () => {
 
 export const MyanmarStory: React.FC<MyanmarStoryProps> = ({ story }) => {
   return (
-    <AbsoluteFill className="bg-[#F2DFC6] overflow-hidden">
+    <AbsoluteFill className="bg-zinc-950 overflow-hidden">
       <Series>
         {story.scenes.map((scene) => (
           <Series.Sequence
@@ -54,11 +50,11 @@ export const MyanmarStory: React.FC<MyanmarStoryProps> = ({ story }) => {
             name={scene.id}
             durationInFrames={scene.durationInFrames}
           >
-            <SceneRenderer scene={scene} seriesTitle={story.seriesTitle} />
+            <SceneRenderer scene={scene} />
           </Series.Sequence>
         ))}
       </Series>
-      <EpisodeProgressBar />
+      <ThinTopProgressBar />
     </AbsoluteFill>
   );
 };

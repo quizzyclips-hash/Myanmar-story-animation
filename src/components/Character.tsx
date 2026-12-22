@@ -18,64 +18,88 @@ export interface CharacterProps {
   className?: string;
 }
 
-const ROLE_STYLES: Record<
+const INK = "#18151B";
+
+const PALETTES: Record<
   CharacterRole,
   {
     skin: string;
     skinShadow: string;
     hair: string;
     hairHighlight: string;
-    outfitMain: string;
-    outfitShadow: string;
+    topMain: string;
+    topShadow: string;
     innerShirt: string;
     accent: string;
+    pantsMain: string;
+    pantsShadow: string;
+    shoes: string;
     blush: string;
+    eyeColor: string;
     blinkPeriod: number;
     blinkOffset: number;
+    shoulderW: number;
+    waistW: number;
   }
 > = {
   narrator: {
-    skin: "#F4C9A5",
-    skinShadow: "#E2AF86",
-    hair: "#2D2120",
-    hairHighlight: "#4A3634",
-    outfitMain: "#E0644E",
-    outfitShadow: "#C24C38",
-    innerShirt: "#FFF6E8",
-    accent: "#F6C453",
-    blush: "#F09B8A",
-    blinkPeriod: 96,
-    blinkOffset: 18,
+    skin: "#F6CCB0",
+    skinShadow: "#DFAC8B",
+    hair: "#241B1D",
+    hairHighlight: "#523B40",
+    topMain: "#D95F4B",
+    topShadow: "#A94131",
+    innerShirt: "#FAF4EA",
+    accent: "#F4C150",
+    pantsMain: "#2B303A",
+    pantsShadow: "#1B1F27",
+    shoes: "#231F20",
+    blush: "#EE9B8F",
+    eyeColor: "#3D2B24",
+    blinkPeriod: 98,
+    blinkOffset: 16,
+    shoulderW: 94,
+    waistW: 62,
   },
   boss: {
-    skin: "#EAB992",
-    skinShadow: "#D59F76",
-    hair: "#252932",
-    hairHighlight: "#3F4655",
-    outfitMain: "#1F324E",
-    outfitShadow: "#142236",
+    skin: "#EAB996",
+    skinShadow: "#CF9974",
+    hair: "#1F2430",
+    hairHighlight: "#3D475E",
+    topMain: "#1B2E4B",
+    topShadow: "#101E33",
     innerShirt: "#F8FAFC",
-    accent: "#F4B43A",
-    blush: "#DF9A7E",
-    blinkPeriod: 112,
-    blinkOffset: 42,
+    accent: "#F2B138",
+    pantsMain: "#172336",
+    pantsShadow: "#0F1726",
+    shoes: "#1B1918",
+    blush: "#D9927C",
+    eyeColor: "#263042",
+    blinkPeriod: 114,
+    blinkOffset: 44,
+    shoulderW: 116,
+    waistW: 80,
   },
   employee: {
-    skin: "#F2C7A2",
-    skinShadow: "#DDA980",
-    hair: "#282321",
-    hairHighlight: "#463D38",
-    outfitMain: "#3E92A3",
-    outfitShadow: "#2D717F",
-    innerShirt: "#E9F6F8",
-    accent: "#F9D65C",
-    blush: "#E8A28F",
-    blinkPeriod: 88,
-    blinkOffset: 65,
+    skin: "#F3C8A8",
+    skinShadow: "#DAAB86",
+    hair: "#24201E",
+    hairHighlight: "#493F3A",
+    topMain: "#368899",
+    topShadow: "#246473",
+    innerShirt: "#E9F5F7",
+    accent: "#F7CE5B",
+    pantsMain: "#2E3745",
+    pantsShadow: "#1E2530",
+    shoes: "#3B4252",
+    blush: "#E69B8C",
+    eyeColor: "#2A343D",
+    blinkPeriod: 90,
+    blinkOffset: 68,
+    shoulderW: 106,
+    waistW: 72,
   },
 };
-
-const INK = "#1E1B18";
 
 export const Character: React.FC<CharacterProps> = ({
   role,
@@ -90,868 +114,594 @@ export const Character: React.FC<CharacterProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const style = ROLE_STYLES[role];
+  const p = PALETTES[role];
 
-  // Entrance bounce
   const entrance = animateEntrance
     ? spring({
         frame,
         fps,
-        config: { damping: 14, stiffness: 120, mass: 0.9 },
+        config: { damping: 16, stiffness: 120, mass: 0.9 },
       })
     : 1;
 
-  // Breathing motion (subtle vertical chest expansion)
-  const breath = Math.sin((frame / fps) * Math.PI * 1.4) * 3.5;
+  // Natural breathing & idle sway
+  const breath = Math.sin((frame / fps) * Math.PI * 1.35) * 4;
+  const idleSway = Math.sin((frame / fps) * Math.PI * 0.7) * 1.1;
 
-  // Blinking logic (deterministic per-role cycle)
-  const blinkCycle = (frame + style.blinkOffset) % style.blinkPeriod;
+  // Realistic blinking cycle (offset per character)
+  const blinkCycle = (frame + p.blinkOffset) % p.blinkPeriod;
   const isBlinking =
-    blinkCycle >= style.blinkPeriod - 5 && blinkCycle <= style.blinkPeriod - 1;
+    blinkCycle >= p.blinkPeriod - 5 && blinkCycle <= p.blinkPeriod - 1;
   const blinkScaleY = isBlinking
     ? interpolate(
         blinkCycle,
-        [
-          style.blinkPeriod - 5,
-          style.blinkPeriod - 3,
-          style.blinkPeriod - 1,
-        ],
-        [1, 0.08, 1],
+        [p.blinkPeriod - 5, p.blinkPeriod - 3, p.blinkPeriod - 1],
+        [1, 0.06, 1],
         { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
       )
     : 1;
 
-  // Talking lip-sync rhythm (combines 2 waves for natural syllables)
+  // Organic syllable-based talking lip-sync
   const talkWave = talking
     ? Math.max(
         0,
-        Math.sin(frame * 0.68) * 0.65 + Math.sin(frame * 1.45 + 1.1) * 0.45
+        Math.sin(frame * 0.68) * 0.62 + Math.sin(frame * 1.48 + 0.9) * 0.48
       )
     : 0;
   const talkOpen = Math.min(1, talkWave);
 
-  // Gesture transition pop (smoothly springs on mount/gesture change)
-  const gestureSpring = spring({
-    frame,
-    fps,
-    config: { damping: 12, stiffness: 140 },
-  });
-
-  // Head motion
-  let headTranslateX = 0;
-  let headTranslateY = 0;
-  let headRotate = 0;
-
+  // Head kinematics
+  let headX = 0;
+  let headY = 0;
+  let headRot = 0;
   if (headMotion === "nod") {
-    const nodCycle = Math.sin((frame / fps) * Math.PI * 2.6);
-    headTranslateY = nodCycle * 5.5;
-    headRotate = nodCycle * 3.2;
+    const n = Math.sin((frame / fps) * Math.PI * 2.5);
+    headY = n * 6;
+    headRot = n * 2.6;
   } else if (headMotion === "shake") {
-    const shakeCycle = Math.sin((frame / fps) * Math.PI * 4.5);
-    headTranslateX = shakeCycle * 9;
-    headRotate = shakeCycle * 4.2;
+    const s = Math.sin((frame / fps) * Math.PI * 4.2);
+    headX = s * 9;
+    headRot = s * 3.4;
   } else {
-    // subtle idle sway + tiny talk bounce
-    headRotate = Math.sin((frame / fps) * Math.PI * 0.9) * 1.6;
-    headTranslateY = talking ? -talkOpen * 2.8 : 0;
+    headRot = idleSway * 1.2;
+    headY = talking ? -talkOpen * 3 : 0;
   }
 
-  // Gesture-specific body & limb kinematics
-  const pointerWave = Math.sin((frame / fps) * Math.PI * 3.2) * 5;
-  const shockJitter =
-    gesture === "shocked" ? Math.sin(frame * 1.8) * 2.2 : 0;
+  // Gesture kinematics
+  const pointerBob = Math.sin((frame / fps) * Math.PI * 3.0) * 4;
+  const shockJitter = gesture === "shocked" ? Math.sin(frame * 1.8) * 2.5 : 0;
+  const shoulderShiftY = gesture === "sad" ? 14 : gesture === "shocked" ? -8 : 0;
+  const torsoTilt =
+    gesture === "smug" ? -2.2 : gesture === "sad" ? 2.8 : gesture === "pointing" ? 1.5 : idleSway * 0.5;
 
-  const shoulderDrop = gesture === "sad" ? 12 : gesture === "shocked" ? -6 : 0;
-  const bodyTilt =
-    gesture === "smug" ? -3 : gesture === "sad" ? 3.5 : gesture === "pointing" ? 2 : 0;
-
-  // Arm angles (degrees around shoulder pivot)
-  const leftArmAngle =
+  // Upper/Lower arm rotations for sleek Webtoon articulated arms
+  const leftUpperRot =
     gesture === "shocked"
-      ? 100 + shockJitter
+      ? 36 + shockJitter
       : gesture === "smug"
-        ? -26
+        ? 18
         : gesture === "sad"
-          ? 8
-          : gesture === "pointing"
-            ? 14
-            : 12 + Math.sin((frame / fps) * Math.PI * 1.2) * 3;
+          ? 2
+          : 7 + Math.sin((frame / fps) * Math.PI * 1.1) * 1.6;
+  const leftForearmRot =
+    gesture === "shocked"
+      ? 88
+      : gesture === "smug"
+        ? -72
+        : gesture === "sad"
+          ? 4
+          : -8;
 
-  const rightArmAngle =
+  const rightUpperRot =
     gesture === "pointing"
-      ? -122 + pointerWave
+      ? -34 + pointerBob * 0.5
       : gesture === "shocked"
-        ? -100 - shockJitter
+        ? -36 - shockJitter
         : gesture === "smug"
-          ? -52 + Math.sin((frame / fps) * Math.PI * 1.5) * 2
+          ? -14
           : gesture === "sad"
-            ? -8
-            : -12 - Math.sin((frame / fps) * Math.PI * 1.2) * 3;
+            ? -2
+            : -7 - Math.sin((frame / fps) * Math.PI * 1.1) * 1.6;
+  const rightForearmRot =
+    gesture === "pointing"
+      ? -84 + pointerBob
+      : gesture === "shocked"
+        ? -88
+        : gesture === "smug"
+          ? -58
+          : gesture === "sad"
+            ? -4
+            : 8;
 
-  // Eyebrow offsets
-  const leftBrowY =
-    gesture === "shocked"
-      ? -12
-      : gesture === "pointing"
-        ? -6
-        : gesture === "sad"
-          ? -2
-          : gesture === "smug"
-            ? -5
-            : 0;
-  const rightBrowY =
-    gesture === "shocked"
-      ? -12
-      : gesture === "pointing"
-        ? -6
-        : gesture === "sad"
-          ? -2
-          : gesture === "smug"
-            ? 3
-            : 0;
-  const leftBrowRot =
-    gesture === "sad"
-      ? -18
-      : gesture === "smug"
-        ? 8
-        : gesture === "pointing"
-          ? -5
-          : gesture === "shocked"
-            ? -8
-            : 0;
-  const rightBrowRot =
-    gesture === "sad"
-      ? 18
-      : gesture === "smug"
-        ? -14
-        : gesture === "pointing"
-          ? 5
-          : gesture === "shocked"
-            ? 8
-            : 0;
+  // Eyebrows & eyes
+  const lBrowY =
+    gesture === "shocked" ? -10 : gesture === "pointing" ? -5 : gesture === "sad" ? -1 : 0;
+  const rBrowY =
+    gesture === "shocked" ? -10 : gesture === "pointing" ? -5 : gesture === "sad" ? -1 : gesture === "smug" ? -4 : 0;
+  const lBrowRot =
+    gesture === "sad" ? -16 : gesture === "smug" ? 10 : gesture === "pointing" ? -4 : gesture === "shocked" ? -8 : 0;
+  const rBrowRot =
+    gesture === "sad" ? 16 : gesture === "smug" ? -14 : gesture === "pointing" ? 4 : gesture === "shocked" ? 8 : 0;
 
-  // Eye shape adjustments
   const eyeScaleY =
     gesture === "smug"
-      ? 0.58 * blinkScaleY
+      ? 0.62 * blinkScaleY
       : gesture === "shocked"
-        ? 1.28 * blinkScaleY
+        ? 1.2 * blinkScaleY
         : blinkScaleY;
-  const pupilRadius = gesture === "shocked" ? 5.5 : 8;
+  const pupilR = gesture === "shocked" ? 4.5 : 6.8;
 
-  // Comic FX pulsing
-  const fxPulse = 0.88 + Math.sin((frame / fps) * Math.PI * 4) * 0.12;
-  const sweatY = ((frame * 1.6) % 28) * (gesture === "shocked" ? 1 : 0.6);
-
+  const fxPulse = 0.9 + Math.sin((frame / fps) * Math.PI * 4) * 0.1;
   const flipFactor = flipX ? -1 : 1;
+
+  const sxL = 230 - p.shoulderW;
+  const sxR = 230 + p.shoulderW;
+  const wxL = 230 - p.waistW;
+  const wxR = 230 + p.waistW;
 
   return (
     <div
       className={`select-none ${className}`}
       style={{
-        width: 420,
-        height: 560,
-        scale: `${scale * (0.86 + 0.14 * entrance) * flipFactor} ${
-          scale * (0.86 + 0.14 * entrance)
+        width: 460,
+        height: 1120,
+        scale: `${scale * (0.92 + 0.08 * entrance) * flipFactor} ${
+          scale * (0.92 + 0.08 * entrance)
         }`,
-        translate: `0px ${(1 - entrance) * 48}px`,
+        translate: `0px ${(1 - entrance) * 56}px`,
         opacity: 1,
-        filter: dimmed ? "saturate(0.55) brightness(0.76)" : "none",
+        filter: dimmed ? "saturate(0.55) brightness(0.72)" : "none",
         transformOrigin: "bottom center",
       }}
     >
       <svg
-        viewBox="-40 0 500 560"
+        viewBox="-60 -20 580 1160"
         width="100%"
         height="100%"
         overflow="visible"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Floor contact shadow */}
-        <ellipse cx="210" cy="542" rx="118" ry="14" fill="rgba(20,16,12,0.22)" />
+        {/* Ground contact shadow */}
+        <ellipse cx="230" cy="1102" rx="115" ry="16" fill="rgba(12,12,20,0.34)" />
 
-        {/* Subtle comic FX behind head */}
+        {/* Comic FX */}
         {gesture === "shocked" && (
-          <g
-            transform={`translate(210, 128) scale(${fxPulse * gestureSpring})`}
-          >
-            {/* Burst lines */}
-            <line
-              x1="-126"
-              y1="-52"
-              x2="-158"
-              y2="-72"
-              stroke="#EF4444"
-              strokeWidth="8"
-              strokeLinecap="round"
-            />
-            <line
-              x1="-138"
-              y1="-8"
-              x2="-172"
-              y2="-12"
-              stroke="#F59E0B"
-              strokeWidth="8"
-              strokeLinecap="round"
-            />
-            <line
-              x1="126"
-              y1="-52"
-              x2="158"
-              y2="-72"
-              stroke="#EF4444"
-              strokeWidth="8"
-              strokeLinecap="round"
-            />
-            <line
-              x1="138"
-              y1="-8"
-              x2="172"
-              y2="-12"
-              stroke="#F59E0B"
-              strokeWidth="8"
-              strokeLinecap="round"
-            />
-            {/* Big exclamation mark */}
-            <g transform="translate(132, -88)">
-              <rect
-                x="-8"
-                y="-44"
-                width="16"
-                height="48"
-                rx="8"
-                fill="#EF4444"
-                stroke={INK}
-                strokeWidth="5"
-              />
-              <circle
-                cx="0"
-                cy="20"
-                r="9"
-                fill="#EF4444"
-                stroke={INK}
-                strokeWidth="5"
-              />
+          <g transform={`translate(230, 120) scale(${fxPulse})`}>
+            <line x1="-108" y1="-58" x2="-142" y2="-82" stroke="#EF4444" strokeWidth="8" strokeLinecap="round" />
+            <line x1="-116" y1="-12" x2="-152" y2="-20" stroke="#FBBF24" strokeWidth="7" strokeLinecap="round" />
+            <line x1="108" y1="-58" x2="142" y2="-82" stroke="#EF4444" strokeWidth="8" strokeLinecap="round" />
+            <g transform="translate(118, -94)">
+              <rect x="-8" y="-44" width="16" height="48" rx="8" fill="#EF4444" stroke={INK} strokeWidth="4" />
+              <circle cx="0" cy="20" r="8" fill="#EF4444" stroke={INK} strokeWidth="4" />
             </g>
           </g>
         )}
 
         {gesture === "smug" && (
-          <g transform={`translate(335, 92) scale(${fxPulse})`}>
+          <g transform={`translate(335, 76) scale(${fxPulse})`}>
             <path
               d="M0 -24 L6 -6 L24 0 L6 6 L0 24 L-6 6 L-24 0 L-6 -6 Z"
-              fill="#FBBF24"
-              stroke={INK}
-              strokeWidth="4"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M-212 18 L-208 30 L-196 34 L-208 38 L-212 50 L-216 38 L-228 34 L-216 30 Z"
-              fill="#FDE68A"
+              fill="#FDE047"
               stroke={INK}
               strokeWidth="3.5"
               strokeLinejoin="round"
-              transform={`scale(${0.85 + Math.sin(frame * 0.18) * 0.15})`}
             />
           </g>
         )}
 
-        {gesture === "sad" && (
-          <g transform={`translate(210, 48) translate(0, ${breath * 0.5})`}>
-            {/* Little gloomy cloud */}
-            <path
-              d="M-54 18 C-62 18 -68 12 -68 4 C-68 -4 -61 -10 -53 -10 C-48 -24 -32 -30 -18 -24 C-6 -32 14 -28 20 -14 C32 -14 42 -4 42 6 C42 14 35 18 26 18 Z"
-              fill="#94A3B8"
-              stroke={INK}
-              strokeWidth="5"
-              strokeLinejoin="round"
-            />
-            <line
-              x1="-34"
-              y1="26"
-              x2="-40"
-              y2="40"
-              stroke="#60A5FA"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
-            <line
-              x1="-4"
-              y1="28"
-              x2="-10"
-              y2="44"
-              stroke="#60A5FA"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
-            <line
-              x1="22"
-              y1="26"
-              x2="16"
-              y2="40"
-              stroke="#60A5FA"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
-          </g>
-        )}
+        {/* ==================== LEGS & SHOES ==================== */}
+        <g>
+          {/* Left Leg */}
+          <path
+            d={`M${wxL + 2} 608 L${wxL + 66} 608 L216 1068 L158 1068 Z`}
+            fill={p.pantsMain}
+            stroke={INK}
+            strokeWidth="5.5"
+            strokeLinejoin="round"
+          />
+          {/* Left inner shadow crease */}
+          <path
+            d={`M${wxL + 10} 618 L206 618 L184 1062 L162 1062 Z`}
+            fill={p.pantsShadow}
+            opacity="0.45"
+          />
+          {/* Right Leg */}
+          <path
+            d={`M234 608 L${wxR - 2} 608 L302 1068 L244 1068 Z`}
+            fill={p.pantsMain}
+            stroke={INK}
+            strokeWidth="5.5"
+            strokeLinejoin="round"
+          />
+          {/* Right inner shadow */}
+          <path
+            d={`M240 618 L266 618 L272 1062 L248 1062 Z`}
+            fill={p.pantsShadow}
+            opacity="0.35"
+          />
+          {/* Center leg seam */}
+          <line x1="230" y1="608" x2="230" y2="695" stroke={INK} strokeWidth="4.5" />
 
-        {/* Torso + Arms Group */}
+          {/* Left Shoe */}
+          <path
+            d="M148 1064 L216 1064 L218 1094 C218 1102 206 1106 184 1106 C154 1106 138 1100 138 1088 C138 1076 144 1068 148 1064 Z"
+            fill={p.shoes}
+            stroke={INK}
+            strokeWidth="5"
+          />
+          {/* Right Shoe */}
+          <path
+            d="M244 1064 L312 1064 C316 1068 322 1076 322 1088 C322 1100 306 1106 276 1106 C254 1106 242 1102 242 1094 Z"
+            fill={p.shoes}
+            stroke={INK}
+            strokeWidth="5"
+          />
+        </g>
+
+        {/* ==================== UPPER BODY GROUP ==================== */}
         <g
-          transform={`translate(210, ${325 + breath * 0.7 + shoulderDrop}) rotate(${bodyTilt}) translate(-210, -325)`}
+          transform={`translate(230, ${590 + breath * 0.6 + shoulderShiftY}) rotate(${torsoTilt}) translate(-230, -590)`}
         >
-          {/* Legs / lower body */}
-          <rect
-            x="148"
-            y="465"
-            width="52"
-            height="78"
-            rx="20"
-            fill={role === "boss" ? "#1E293B" : role === "narrator" ? "#475569" : "#334155"}
-            stroke={INK}
-            strokeWidth="6"
-          />
-          <rect
-            x="220"
-            y="465"
-            width="52"
-            height="78"
-            rx="20"
-            fill={role === "boss" ? "#1E293B" : role === "narrator" ? "#475569" : "#334155"}
-            stroke={INK}
-            strokeWidth="6"
-          />
-
-          {/* LEFT ARM */}
-          <g
-            transform={`translate(124, 336) rotate(${leftArmAngle})`}
-          >
-            <rect
-              x="-24"
-              y="-12"
-              width="48"
-              height="128"
-              rx="24"
-              fill={style.outfitShadow}
-              stroke={INK}
-              strokeWidth="6"
-            />
-            {/* Hand */}
-            <circle
-              cx="0"
-              cy="122"
-              r="22"
-              fill={style.skin}
-              stroke={INK}
-              strokeWidth="6"
-            />
+          {/* BACK LEFT ARM */}
+          <g transform={`translate(${sxL + 10}, 306) rotate(${leftUpperRot})`}>
+            {/* Upper arm */}
+            <rect x="-24" y="-12" width="48" height="162" rx="22" fill={p.topShadow} stroke={INK} strokeWidth="5.5" />
+            {/* Forearm */}
+            <g transform={`translate(0, 140) rotate(${leftForearmRot})`}>
+              <rect x="-21" y="-8" width="42" height="152" rx="20" fill={role === "employee" ? p.skin : p.topShadow} stroke={INK} strokeWidth="5.5" />
+              {/* Hand */}
+              <path
+                d="M-18 136 C-18 122 18 122 18 136 L16 168 C16 178 -16 178 -16 168 Z"
+                fill={p.skin}
+                stroke={INK}
+                strokeWidth="5"
+              />
+            </g>
           </g>
 
           {/* Torso Base */}
           <path
-            d="M118 332 C118 292 152 276 210 276 C268 276 302 292 302 332 L310 478 C310 492 298 502 282 502 L138 502 C122 502 110 492 110 478 Z"
-            fill={style.outfitMain}
+            d={`M${sxL} 302 C${sxL} 276 ${sxL + 38} 264 230 264 C${sxR - 38} 264 ${sxR} 276 ${sxR} 302 L${wxR + 12} 612 L${wxL - 12} 612 Z`}
+            fill={p.topMain}
             stroke={INK}
-            strokeWidth="6"
+            strokeWidth="5.5"
             strokeLinejoin="round"
           />
 
-          {/* Side shading */}
+          {/* Cel shadow on left side of torso */}
           <path
-            d="M122 332 L132 496 L154 496 L142 308 Z"
-            fill={style.outfitShadow}
+            d={`M${sxL + 4} 302 L${wxL - 8} 608 L${wxL + 28} 608 L${sxL + 48} 290 Z`}
+            fill={p.topShadow}
             opacity="0.45"
           />
 
-          {/* Inner shirt / collar by role */}
+          {/* Belt (boss & employee; narrator uses high-waisted band below) */}
+          {role !== "narrator" && (
+            <>
+              <rect
+                x={wxL - 12}
+                y="594"
+                width={(wxR - wxL) + 24}
+                height="24"
+                rx="5"
+                fill="#1D1A18"
+                stroke={INK}
+                strokeWidth="4"
+              />
+              <rect x="216" y="592" width="28" height="28" rx="4" fill={p.accent} stroke={INK} strokeWidth="4" />
+            </>
+          )}
+
+          {/* Role-specific outfit details */}
           {role === "narrator" && (
             <g>
-              {/* Cream tee inside cardigan */}
+              {/* Crisp cream mock-neck top inside cropped blazer */}
               <path
-                d="M170 278 L210 388 L250 278 Z"
-                fill={style.innerShirt}
+                d="M192 266 L268 266 L258 518 L202 518 Z"
+                fill={p.innerShirt}
                 stroke={INK}
-                strokeWidth="5"
-                strokeLinejoin="round"
+                strokeWidth="4.5"
               />
-              {/* Cardigan lapels */}
-              <path
-                d="M168 278 L184 360 L158 340 Z"
-                fill={style.outfitShadow}
-                stroke={INK}
-                strokeWidth="5"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M252 278 L236 360 L262 340 Z"
-                fill={style.outfitShadow}
-                stroke={INK}
-                strokeWidth="5"
-                strokeLinejoin="round"
-              />
-              {/* Cute buttons */}
-              <circle cx="210" cy="408" r="6" fill={style.accent} stroke={INK} strokeWidth="3" />
-              <circle cx="210" cy="442" r="6" fill={style.accent} stroke={INK} strokeWidth="3" />
+              {/* Blazer lapels */}
+              <path d="M188 266 L208 424 L162 384 L152 292 Z" fill={p.topShadow} stroke={INK} strokeWidth="4.5" strokeLinejoin="round" />
+              <path d="M272 266 L252 424 L298 384 L308 292 Z" fill={p.topShadow} stroke={INK} strokeWidth="4.5" strokeLinejoin="round" />
+              {/* Gold delicate necklace */}
+              <path d="M204 282 Q230 318 256 282" stroke={p.accent} strokeWidth="3.5" fill="none" />
+              <circle cx="230" cy="306" r="5.5" fill={p.accent} stroke={INK} strokeWidth="2.5" />
+              {/* High-waisted trousers band */}
+              <rect x={wxL - 12} y="538" width={(wxR - wxL) + 24} height="68" fill={p.pantsMain} stroke={INK} strokeWidth="5" />
+              <rect x="214" y="538" width="32" height="22" rx="4" fill={p.accent} stroke={INK} strokeWidth="3.5" />
             </g>
           )}
 
           {role === "boss" && (
             <g>
               {/* White shirt V */}
+              <path d="M188 264 L272 264 L230 478 Z" fill={p.innerShirt} stroke={INK} strokeWidth="4.5" />
+              {/* Gold Silk Tie */}
               <path
-                d="M166 276 L210 398 L254 276 Z"
-                fill={style.innerShirt}
+                d="M218 278 L242 278 L236 306 L246 432 L230 462 L214 432 L224 306 Z"
+                fill={p.accent}
                 stroke={INK}
-                strokeWidth="5"
+                strokeWidth="4"
                 strokeLinejoin="round"
               />
-              {/* Gold Tie */}
-              <path
-                d="M198 286 L222 286 L216 310 L226 392 L210 416 L194 392 L204 310 Z"
-                fill={style.accent}
-                stroke={INK}
-                strokeWidth="5"
-                strokeLinejoin="round"
-              />
-              {/* Blazer lapels */}
-              <path
-                d="M166 276 L198 372 L152 348 L142 300 Z"
-                fill={style.outfitShadow}
-                stroke={INK}
-                strokeWidth="5"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M254 276 L222 372 L268 348 L278 300 Z"
-                fill={style.outfitShadow}
-                stroke={INK}
-                strokeWidth="5"
-                strokeLinejoin="round"
-              />
+              {/* Structured peak lapels */}
+              <path d="M188 264 L224 452 L166 408 L156 320 Z" fill={p.topShadow} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+              <path d="M272 264 L236 452 L294 408 L304 320 Z" fill={p.topShadow} stroke={INK} strokeWidth="5" strokeLinejoin="round" />
               {/* Pocket square */}
-              <path
-                d="M248 376 L266 362 L284 376 Z"
-                fill="#FFFFFF"
-                stroke={INK}
-                strokeWidth="4"
-                strokeLinejoin="round"
-              />
-              <rect
-                x="244"
-                y="376"
-                width="44"
-                height="12"
-                rx="4"
-                fill={style.outfitShadow}
-                stroke={INK}
-                strokeWidth="4"
-              />
+              <path d="M272 396 L292 378 L314 396 Z" fill="#FFFFFF" stroke={INK} strokeWidth="3.5" />
+              <rect x="268" y="396" width="50" height="11" rx="3" fill={p.topShadow} stroke={INK} strokeWidth="3.5" />
+              {/* Suit button */}
+              <circle cx="230" cy="520" r="8" fill={INK} />
             </g>
           )}
 
           {role === "employee" && (
             <g>
-              {/* Shirt collar */}
+              {/* Collared shirt opening */}
+              <path d="M198 264 L230 330 L262 264" stroke={INK} strokeWidth="5" fill={p.innerShirt} strokeLinejoin="round" />
+              {/* Shirt placket */}
+              <line x1="230" y1="330" x2="230" y2="594" stroke={INK} strokeWidth="4" />
+              {/* Yellow ID lanyard */}
               <path
-                d="M168 278 L210 322 L176 330 Z"
-                fill={style.innerShirt}
-                stroke={INK}
-                strokeWidth="5"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M252 278 L210 322 L244 330 Z"
-                fill={style.innerShirt}
-                stroke={INK}
-                strokeWidth="5"
-                strokeLinejoin="round"
-              />
-              {/* Lanyard strap */}
-              <path
-                d="M174 282 L210 374 L246 282"
-                stroke={style.accent}
-                strokeWidth="10"
+                d="M196 270 L230 404 L264 270"
+                stroke={p.accent}
+                strokeWidth="9"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 fill="none"
               />
-              {/* ID badge */}
-              <rect
-                x="184"
-                y="372"
-                width="52"
-                height="68"
-                rx="8"
-                fill="#FFFFFF"
-                stroke={INK}
-                strokeWidth="5"
-              />
-              <rect x="194" y="384" width="32" height="22" rx="4" fill="#94A3B8" />
-              <line x1="194" y1="418" x2="226" y2="418" stroke={INK} strokeWidth="4" strokeLinecap="round" />
-              <line x1="198" y1="428" x2="222" y2="428" stroke="#64748B" strokeWidth="4" strokeLinecap="round" />
+              <rect x="202" y="400" width="56" height="74" rx="8" fill="#FFFFFF" stroke={INK} strokeWidth="4.5" />
+              <rect x="214" y="414" width="32" height="24" rx="4" fill="#94A3B8" />
+              <line x1="212" y1="450" x2="248" y2="450" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+              <line x1="216" y1="461" x2="244" y2="461" stroke="#64748B" strokeWidth="3.5" strokeLinecap="round" />
             </g>
           )}
 
-          {/* RIGHT ARM (with gesture hand!) */}
-          <g transform={`translate(296, 336) rotate(${rightArmAngle})`}>
-            <rect
-              x="-24"
-              y="-12"
-              width="48"
-              height="128"
-              rx="24"
-              fill={style.outfitMain}
-              stroke={INK}
-              strokeWidth="6"
-            />
-            {gesture === "pointing" ? (
-              <g transform="translate(0, 120)">
-                {/* Pointing hand */}
-                <circle
-                  cx="0"
-                  cy="0"
-                  r="21"
-                  fill={style.skin}
-                  stroke={INK}
-                  strokeWidth="6"
-                />
-                {/* Extended index finger */}
-                <rect
-                  x="-9"
-                  y="4"
-                  width="18"
-                  height="42"
-                  rx="9"
-                  fill={style.skin}
-                  stroke={INK}
-                  strokeWidth="6"
-                />
-                {/* Little highlight arc near finger */}
-                <path
-                  d="M-24 44 L-16 54 M24 44 L16 54 M0 56 L0 68"
-                  stroke="#FBBF24"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                />
-              </g>
-            ) : (
-              <circle
-                cx="0"
-                cy="122"
-                r="22"
-                fill={style.skin}
+          {/* FRONT RIGHT ARM (expressive gesturing arm) */}
+          <g transform={`translate(${sxR - 10}, 306) rotate(${rightUpperRot})`}>
+            <rect x="-24" y="-12" width="48" height="162" rx="22" fill={p.topMain} stroke={INK} strokeWidth="5.5" />
+            {/* Rim light along outer sleeve */}
+            <line x1="16" y1="4" x2="16" y2="132" stroke="#FFFFFF" strokeWidth="4" opacity="0.22" strokeLinecap="round" />
+            <g transform={`translate(0, 140) rotate(${rightForearmRot})`}>
+              {/* Rolled sleeve cuff for employee */}
+              {role === "employee" && (
+                <rect x="-24" y="-14" width="48" height="26" rx="8" fill={p.innerShirt} stroke={INK} strokeWidth="4.5" />
+              )}
+              <rect
+                x="-21"
+                y="-8"
+                width="42"
+                height="152"
+                rx="20"
+                fill={role === "employee" ? p.skin : p.topMain}
                 stroke={INK}
-                strokeWidth="6"
+                strokeWidth="5.5"
               />
-            )}
+              {/* Watch for boss */}
+              {role === "boss" && (
+                <rect x="-22" y="114" width="44" height="14" rx="4" fill={p.accent} stroke={INK} strokeWidth="3.5" />
+              )}
+              {/* Hand pose */}
+              {gesture === "pointing" ? (
+                <g transform="translate(0, 142)">
+                  <rect x="-17" y="-6" width="34" height="36" rx="14" fill={p.skin} stroke={INK} strokeWidth="5" />
+                  <rect x="-7" y="18" width="14" height="44" rx="7" fill={p.skin} stroke={INK} strokeWidth="5" />
+                  <path d="M-24 58 L-14 68 M24 58 L14 68 M0 68 L0 80" stroke="#FDE047" strokeWidth="5" strokeLinecap="round" />
+                </g>
+              ) : (
+                <path
+                  d="M-18 136 C-18 122 18 122 18 136 L16 168 C16 178 -16 178 -16 168 Z"
+                  fill={p.skin}
+                  stroke={INK}
+                  strokeWidth="5"
+                />
+              )}
+            </g>
           </g>
         </g>
 
+        {/* ==================== NECK & HEAD ==================== */}
         {/* Neck */}
         <rect
-          x="184"
-          y="246"
-          width="52"
-          height="50"
-          rx="16"
-          fill={style.skinShadow}
+          x="206"
+          y="214"
+          width="48"
+          height="66"
+          rx="14"
+          fill={p.skinShadow}
           stroke={INK}
-          strokeWidth="6"
+          strokeWidth="5"
         />
 
-        {/* HEAD GROUP */}
-        <g
-          transform={`translate(${210 + headTranslateX}, ${176 + breath * 0.4 + headTranslateY}) rotate(${headRotate})`}
-        >
-          {/* Narrator back hair (bob silhouette) */}
+        {/* Head Group */}
+        <g transform={`translate(${230 + headX}, ${148 + breath * 0.35 + headY}) rotate(${headRot})`}>
+          {/* Narrator long sleek shoulder hair behind */}
           {role === "narrator" && (
             <path
-              d="M-104 -18 C-110 -106 -52 -136 0 -136 C52 -136 110 -106 104 -18 L112 78 C112 96 92 108 72 96 L-72 96 C-92 108 -112 96 -112 78 Z"
-              fill={style.hair}
+              d="M-74 -12 C-86 -82 -44 -112 0 -112 C44 -112 86 -82 74 -12 L84 118 C64 134 38 124 22 108 L-22 108 C-38 124 -64 134 -84 118 Z"
+              fill={p.hair}
               stroke={INK}
-              strokeWidth="6"
+              strokeWidth="5.5"
               strokeLinejoin="round"
             />
           )}
 
           {/* Ears */}
-          <circle
-            cx="-88"
-            cy="8"
-            r="22"
-            fill={style.skin}
-            stroke={INK}
-            strokeWidth="6"
-          />
-          <circle
-            cx="88"
-            cy="8"
-            r="22"
-            fill={style.skin}
-            stroke={INK}
-            strokeWidth="6"
-          />
-          {/* Narrator gold hoop earrings */}
+          <ellipse cx="-62" cy="4" rx="14" ry="20" fill={p.skin} stroke={INK} strokeWidth="5" />
+          <ellipse cx="62" cy="4" rx="14" ry="20" fill={p.skin} stroke={INK} strokeWidth="5" />
           {role === "narrator" && (
             <>
-              <circle
-                cx="-92"
-                cy="34"
-                r="11"
-                fill="none"
-                stroke={style.accent}
-                strokeWidth="5"
-              />
-              <circle
-                cx="92"
-                cy="34"
-                r="11"
-                fill="none"
-                stroke={style.accent}
-                strokeWidth="5"
-              />
+              <circle cx="-64" cy="26" r="8" fill="none" stroke={p.accent} strokeWidth="4" />
+              <circle cx="64" cy="26" r="8" fill="none" stroke={p.accent} strokeWidth="4" />
             </>
           )}
 
-          {/* Face shape */}
-          <rect
-            x="-86"
-            y="-98"
-            width="172"
-            height="190"
-            rx="82"
-            fill={style.skin}
+          {/* Sculpted Webtoon Adult Face */}
+          <path
+            d="M-60 -62 C-60 -94 60 -94 60 -62 L58 18 C56 60 22 86 0 88 C-22 86 -56 60 -58 18 Z"
+            fill={p.skin}
             stroke={INK}
-            strokeWidth="6"
+            strokeWidth="5.5"
+            strokeLinejoin="round"
           />
+          {/* Subtle jawline shadow */}
+          <path
+            d="M-46 38 C-28 70 28 70 46 38 C28 58 -28 58 -46 38 Z"
+            fill={p.skinShadow}
+            opacity="0.38"
+          />
+          {/* Cheek blush */}
+          <ellipse cx="-34" cy="26" rx="12" ry="6" fill={p.blush} opacity="0.45" />
+          <ellipse cx="34" cy="26" rx="12" ry="6" fill={p.blush} opacity="0.45" />
 
-          {/* Soft cheek blush */}
-          <ellipse cx="-52" cy="26" rx="16" ry="9" fill={style.blush} opacity="0.55" />
-          <ellipse cx="52" cy="26" rx="16" ry="9" fill={style.blush} opacity="0.55" />
-
-          {/* Sweat drop for shocked / stressed */}
+          {/* Sweat drop on shocked/sad */}
           {(gesture === "shocked" || (role === "employee" && gesture === "sad")) && (
             <path
-              d="M72 -38 C72 -38 88 -12 88 -2 C88 8 80 14 72 14 C64 14 56 8 56 -2 C56 -12 72 -38 72 -38 Z"
+              d="M50 -24 C50 -24 62 -4 62 4 C62 12 56 17 50 17 C44 17 38 12 38 4 C38 -4 50 -24 50 -24 Z"
               fill="#60A5FA"
               stroke={INK}
-              strokeWidth="4.5"
-              transform={`translate(0, ${sweatY * 0.45})`}
+              strokeWidth="3.5"
             />
           )}
 
-          {/* Hair front */}
+          {/* Front Hair */}
           {role === "narrator" && (
             <g>
               <path
-                d="M-88 -22 C-86 -108 -34 -132 0 -132 C42 -132 88 -104 88 -22 C66 -58 32 -66 4 -54 C-18 -64 -58 -62 -88 -22 Z"
-                fill={style.hair}
+                d="M-64 -18 C-66 -92 -22 -114 4 -114 C36 -114 68 -88 64 -18 C48 -58 24 -68 2 -48 C-14 -68 -42 -60 -64 -18 Z"
+                fill={p.hair}
                 stroke={INK}
-                strokeWidth="6"
+                strokeWidth="5.5"
                 strokeLinejoin="round"
               />
-              {/* Soft hair highlight */}
-              <path
-                d="M-48 -98 C-20 -114 22 -114 48 -98"
-                stroke={style.hairHighlight}
-                strokeWidth="8"
-                strokeLinecap="round"
-                fill="none"
-              />
+              <path d="M-32 -86 Q0 -100 32 -86" stroke={p.hairHighlight} strokeWidth="6" strokeLinecap="round" fill="none" />
             </g>
           )}
-
           {role === "boss" && (
             <g>
-              {/* Slicked back boss hair */}
               <path
-                d="M-90 -24 C-94 -116 -38 -134 12 -130 C64 -126 100 -94 92 -24 C74 -62 32 -84 -18 -72 C-52 -64 -76 -52 -90 -24 Z"
-                fill={style.hair}
+                d="M-64 -14 C-72 -88 -26 -116 14 -114 C56 -112 78 -80 66 -12 C50 -52 24 -70 -16 -60 C-40 -54 -56 -40 -64 -14 Z"
+                fill={p.hair}
                 stroke={INK}
-                strokeWidth="6"
+                strokeWidth="5.5"
                 strokeLinejoin="round"
               />
-              <path
-                d="M-36 -106 C0 -122 36 -116 62 -98"
-                stroke={style.hairHighlight}
-                strokeWidth="8"
-                strokeLinecap="round"
-                fill="none"
-              />
+              <path d="M-24 -90 Q10 -102 42 -84" stroke={p.hairHighlight} strokeWidth="6" strokeLinecap="round" fill="none" />
             </g>
           )}
-
           {role === "employee" && (
             <g>
-              {/* Cute messy young employee hair */}
               <path
-                d="M-90 -18 C-98 -96 -46 -132 6 -128 C34 -126 52 -116 68 -124 C78 -108 76 -92 88 -82 C96 -62 94 -38 88 -18 C68 -60 40 -74 16 -52 C0 -74 -28 -78 -52 -52 C-66 -62 -80 -44 -90 -18 Z"
-                fill={style.hair}
+                d="M-64 -10 C-74 -84 -28 -114 8 -112 C34 -110 48 -98 62 -106 C70 -88 68 -72 72 -52 C74 -34 70 -20 64 -10 C48 -50 28 -64 6 -44 C-12 -64 -34 -62 -64 -10 Z"
+                fill={p.hair}
                 stroke={INK}
-                strokeWidth="6"
+                strokeWidth="5.5"
                 strokeLinejoin="round"
               />
-              <path
-                d="M-42 -96 C-12 -114 18 -110 42 -94"
-                stroke={style.hairHighlight}
-                strokeWidth="7"
-                strokeLinecap="round"
-                fill="none"
-              />
+              <path d="M-28 -84 Q8 -98 34 -80" stroke={p.hairHighlight} strokeWidth="5.5" strokeLinecap="round" fill="none" />
             </g>
           )}
 
           {/* Eyebrows */}
           <line
-            x1="-52"
-            y1={-36 + leftBrowY}
-            x2="-18"
-            y2={-36 + leftBrowY}
+            x1="-38"
+            y1={-24 + lBrowY}
+            x2="-12"
+            y2={-24 + lBrowY}
             stroke={INK}
-            strokeWidth={role === "boss" ? 9 : 7}
+            strokeWidth={role === "boss" ? 6.5 : 5}
             strokeLinecap="round"
-            transform={`rotate(${leftBrowRot} -35 ${-36 + leftBrowY})`}
+            transform={`rotate(${lBrowRot} -25 ${-24 + lBrowY})`}
           />
           <line
-            x1="18"
-            y1={-36 + rightBrowY}
-            x2="52"
-            y2={-36 + rightBrowY}
+            x1="12"
+            y1={-24 + rBrowY}
+            x2="38"
+            y2={-24 + rBrowY}
             stroke={INK}
-            strokeWidth={role === "boss" ? 9 : 7}
+            strokeWidth={role === "boss" ? 6.5 : 5}
             strokeLinecap="round"
-            transform={`rotate(${rightBrowRot} 35 ${-36 + rightBrowY})`}
+            transform={`rotate(${rBrowRot} 25 ${-24 + rBrowY})`}
           />
 
-          {/* Eyes */}
-          <g transform={`translate(-35, -8) scale(1, ${eyeScaleY})`}>
-            <ellipse
-              cx="0"
-              cy="0"
-              rx="14"
-              ry="16"
-              fill="#FFFFFF"
-              stroke={INK}
-              strokeWidth="4.5"
-            />
-            <circle cx={gesture === "smug" ? 3 : 0} cy="1" r={pupilRadius} fill={INK} />
-            <circle cx={gesture === "smug" ? 6 : 3} cy="-3" r="2.8" fill="#FFFFFF" />
+          {/* Expressive Anime/Webtoon Eyes */}
+          <g transform={`translate(-25, -4) scale(1, ${eyeScaleY})`}>
+            <ellipse cx="0" cy="0" rx="12" ry="11" fill="#FFFFFF" stroke={INK} strokeWidth="3.5" />
+            <circle cx={gesture === "smug" ? 2.5 : 0} cy="0.5" r={pupilR} fill={p.eyeColor} />
+            <circle cx={gesture === "smug" ? 4.5 : 2.5} cy="-2.5" r="2.6" fill="#FFFFFF" />
+            {/* Upper lash emphasis */}
+            <path d="M-13 -4 Q0 -13 13 -4" stroke={INK} strokeWidth="4.5" fill="none" strokeLinecap="round" />
           </g>
-          <g transform={`translate(35, -8) scale(1, ${eyeScaleY})`}>
-            <ellipse
-              cx="0"
-              cy="0"
-              rx="14"
-              ry="16"
-              fill="#FFFFFF"
-              stroke={INK}
-              strokeWidth="4.5"
-            />
-            <circle cx={gesture === "smug" ? 3 : 0} cy="1" r={pupilRadius} fill={INK} />
-            <circle cx={gesture === "smug" ? 6 : 3} cy="-3" r="2.8" fill="#FFFFFF" />
+          <g transform={`translate(25, -4) scale(1, ${eyeScaleY})`}>
+            <ellipse cx="0" cy="0" rx="12" ry="11" fill="#FFFFFF" stroke={INK} strokeWidth="3.5" />
+            <circle cx={gesture === "smug" ? 2.5 : 0} cy="0.5" r={pupilR} fill={p.eyeColor} />
+            <circle cx={gesture === "smug" ? 4.5 : 2.5} cy="-2.5" r="2.6" fill="#FFFFFF" />
+            <path d="M-13 -4 Q0 -13 13 -4" stroke={INK} strokeWidth="4.5" fill="none" strokeLinecap="round" />
           </g>
 
-          {/* Tired eye bags for employee when sad/shocked */}
+          {/* Tired lines for stressed employee */}
           {role === "employee" && (gesture === "sad" || gesture === "shocked") && (
             <>
-              <path d="M-48 14 Q-35 20 -22 14" stroke="#8C6D62" strokeWidth="3.5" fill="none" strokeLinecap="round" />
-              <path d="M22 14 Q35 20 48 14" stroke="#8C6D62" strokeWidth="3.5" fill="none" strokeLinecap="round" />
+              <path d="M-34 14 Q-25 18 -16 14" stroke="#7A5E56" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+              <path d="M16 14 Q25 18 34 14" stroke="#7A5E56" strokeWidth="2.8" fill="none" strokeLinecap="round" />
             </>
           )}
 
-          {/* Glasses */}
+          {/* Sleek modern glasses */}
           {role === "narrator" && (
-            <g fill="none" stroke={INK} strokeWidth="4.5">
-              <circle cx="-35" cy="-8" r="24" />
-              <circle cx="35" cy="-8" r="24" />
-              <line x1="-11" y1="-8" x2="11" y2="-8" />
+            <g fill="none" stroke={INK} strokeWidth="3.2">
+              <circle cx="-25" cy="-3" r="18" />
+              <circle cx="25" cy="-3" r="18" />
+              <line x1="-7" y1="-3" x2="7" y2="-3" />
             </g>
           )}
           {role === "boss" && (
-            <g fill="none" stroke={INK} strokeWidth="5">
-              <rect x="-62" y="-26" width="52" height="36" rx="8" />
-              <rect x="10" y="-26" width="52" height="36" rx="8" />
-              <line x1="-10" y1="-10" x2="10" y2="-10" />
+            <g fill="none" stroke={INK} strokeWidth="4">
+              <rect x="-46" y="-17" width="41" height="27" rx="6" />
+              <rect x="5" y="-17" width="41" height="27" rx="6" />
+              <line x1="-5" y1="-4" x2="5" y2="-4" />
             </g>
           )}
 
-          {/* Simple cute nose */}
-          <path
-            d="M-4 6 Q0 20 6 16"
-            stroke={INK}
-            strokeWidth="4.5"
-            strokeLinecap="round"
-            fill="none"
-          />
+          {/* Delicate nose bridge */}
+          <path d="M0 4 L-3 22 L4 24" stroke={INK} strokeWidth="3.2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
 
-          {/* Boss mustache */}
+          {/* Boss subtle trimmed mustache */}
           {role === "boss" && (
             <path
-              d="M-28 34 Q-12 22 0 30 Q12 22 28 34 Q14 38 0 35 Q-14 38 -28 34 Z"
-              fill={style.hair}
+              d="M-20 38 Q-9 30 0 35 Q9 30 20 38 Q10 41 0 39 Q-10 41 -20 38 Z"
+              fill={p.hair}
               stroke={INK}
-              strokeWidth="3.5"
-              strokeLinejoin="round"
+              strokeWidth="2.5"
             />
           )}
 
-          {/* MOUTH (expressive + lip-sync talking) */}
-          <g transform="translate(0, 48)">
-            {talking && talkOpen > 0.25 ? (
+          {/* Mouth (expressive + talking lip-sync) */}
+          <g transform="translate(0, 50)">
+            {talking && talkOpen > 0.24 ? (
               <g>
                 <ellipse
                   cx="0"
                   cy="0"
-                  rx={gesture === "shocked" ? 18 : 16 + talkOpen * 6}
-                  ry={8 + talkOpen * 12}
-                  fill="#8C2626"
+                  rx={12 + talkOpen * 5}
+                  ry={6 + talkOpen * 10}
+                  fill="#8C2828"
                   stroke={INK}
-                  strokeWidth="5"
+                  strokeWidth="4"
                 />
-                {/* Tongue */}
-                <ellipse
-                  cx="0"
-                  cy={5 + talkOpen * 5}
-                  rx={9 + talkOpen * 3}
-                  ry={4 + talkOpen * 3}
-                  fill="#F28B82"
-                />
+                <ellipse cx="0" cy={3 + talkOpen * 4} rx={7 + talkOpen * 2} ry={3 + talkOpen * 2} fill="#F28B82" />
               </g>
             ) : gesture === "shocked" ? (
-              <ellipse
-                cx="0"
-                cy="2"
-                rx="14"
-                ry="18"
-                fill="#8C2626"
-                stroke={INK}
-                strokeWidth="5"
-              />
+              <ellipse cx="0" cy="2" rx="11" ry="14" fill="#8C2828" stroke={INK} strokeWidth="4" />
             ) : gesture === "sad" ? (
-              <path
-                d="M-22 10 Q0 -10 22 10"
-                stroke={INK}
-                strokeWidth="5.5"
-                strokeLinecap="round"
-                fill="none"
-              />
+              <path d="M-16 8 Q0 -6 16 8" stroke={INK} strokeWidth="4.2" fill="none" strokeLinecap="round" />
             ) : gesture === "smug" ? (
-              <path
-                d="M-18 4 Q4 14 24 -4"
-                stroke={INK}
-                strokeWidth="5.5"
-                strokeLinecap="round"
-                fill="none"
-              />
+              <path d="M-14 2 Q4 10 18 -4" stroke={INK} strokeWidth="4.2" fill="none" strokeLinecap="round" />
             ) : (
-              <path
-                d="M-20 -2 Q0 14 20 -2"
-                stroke={INK}
-                strokeWidth="5.5"
-                strokeLinecap="round"
-                fill="none"
-              />
+              <path d="M-15 -1 Q0 10 15 -1" stroke={INK} strokeWidth="4.2" fill="none" strokeLinecap="round" />
             )}
           </g>
         </g>

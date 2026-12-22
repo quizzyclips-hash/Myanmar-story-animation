@@ -34,4 +34,20 @@ Topic ရွေးပြီးတာနဲ့ အဲ့ဒီ Topic အတွက
 ၅. အဆုံးသတ် လှည့်ကွက် (The Punchline Twist): ဇာတ်လမ်းအဆုံးမှာ သင်ခန်းစာတွေ လုံးဝမပေးဘဲ ၂ ကြောင်းစာ စကားအပြန်အလှန် (Dialogue) နဲ့ ဖြတ်ချပြီး အဆုံးသတ်ပါ။
 
 ## ၃။ Output ထုတ်ပေးရမည့် ပုံစံ
-ဗီဒီယို ဖန်တီးသူ အလွယ်တကူ အသုံးပြုနိုင်ရန် JSON format (scenes.json) နှင့် ဇယားပုံစံ နှစ်မျိုးလုံး ထုတ်ပေးပါ။
+ဗီဒီယို ဖန်တီးသူ အလွယ်တကူ အသုံးပြုနိုင်ရန် JSON format (`src/data/scenes.json`) နှင့် ဇယားပုံစံ နှစ်မျိုးလုံး ထုတ်ပေးပါ။
+
+## ၄။ Dynamic 2.5D Scene & Visual Format စည်းမျဉ်းများ
+`scenes.json` ထုတ်ပေးတိုင်း မြင်ကွင်း ၄ မျိုးတည်းနဲ့ ကန့်သတ်မထားဘဲ ဇာတ်လမ်းအကြောင်းအရာနဲ့ လိုက်ဖက်မယ့် ဘယ်နေရာမဆို AI ကိုယ်တိုင် အကန့်အသတ်မရှိ စိတ်ကြိုက် ဖန်တီးထည့်သွင်းပေးရမယ် —
+
+- **Dynamic `background` Object အပြည့်အစုံ ထည့်ပါ**:
+  - `sky_mood`: `"day" | "sunset" | "night" | "indoor"`
+  - `far_elements`: (ဥပမာ - `pagoda`, `skyline`, `mountains`, `clouds`, `sun`, `moon`, `stars`, `office_window`, `brick_wall`)
+  - `mid_elements`: (ဥပမာ - `office`, `whiteboard`, `clock`, `teashop`, `shop_row`, `hospital`, `apartment`, `trees`, `street_lamps`)
+  - `near_elements`: (ဥပမာ - `road`, `sidewalk`, `desk_edge`, `table`, `plant`, `bokeh`, `lamp_glow`)
+  - `moving_objects`: (ဥပမာ - `ybs`, `car`, `motorcycle`, `birds`, `rain`)
+  - `camera`: `{ zoomFrom, zoomTo, panXFrom, panXTo, panYFrom, panYTo }`
+- **Scene Types & Big Visual Pop-up**:
+  - `character_talk`, `stat_popup`, `dialogue` တို့ကို အဓိက သုံးပါ။
+  - စာကြောင်းများတဲ့ Viber chat screen များနှင့် Card အရှည်ကြီးများ လုံးဝ မသုံးရ။ အချက်အလက် ပြချင်ပါက `popups` array ဖြင့် ကြီးမားထင်ရှားသော Icon နှင့် စာလုံးအကြီးကြီး (75px+) ၁ ကြောင်း သို့မဟုတ် ကိန်းဂဏန်းအကြီးကြီးကိုသာ ပြပါ။
+  - အပေါ်ထိပ် Series Badge မထည့်ရ။ အောက်ခြေ Glassmorphism စာတန်းဘောက်စ် (`caption`) တစ်နေရာတည်းတွင်သာ စကားစာတန်းကို ရှင်းလင်းစွာ ပြပါ။
+- **Tall Modern Webtoon Characters**: `narrator`, `boss`, `employee` ဇာတ်ကောင်များကို gesture (`neutral`, `pointing`, `shocked`, `sad`, `smug`) နှင့် headMotion (`idle`, `nod`, `shake`) အတိအကျ တွဲပေးပါ။

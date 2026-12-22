@@ -7,202 +7,222 @@
   "height": 1920,
   "scenes": [
     {
-      "id": "scene-1-setup",
+      "id": "scene-1-setup-hledan",
       "stage": "setup",
       "type": "character_talk",
       "durationInFrames": 180,
-      "background": "brick",
-      "topicBadge": "လှည်းတန်းနားက Startup ရုံးခန်း",
+      "background": {
+        "sky_mood": "day",
+        "far_elements": ["sun", "clouds", "pagoda", "skyline"],
+        "mid_elements": ["shop_row", "trees", "street_lamps"],
+        "near_elements": ["road", "sidewalk", "plant"],
+        "moving_objects": ["ybs", "car", "birds"],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.1,
+          "panXFrom": -28,
+          "panXTo": 28,
+          "panYFrom": 0,
+          "panYTo": -12
+        }
+      },
       "character": "narrator",
       "characterName": "Jujue",
+      "characterPosition": "center",
       "gesture": "pointing",
       "headMotion": "nod",
       "talking": true,
-      "quoteBubble": "သူဌေးနာမည်က\nကိုမင်းခန့်တဲ့",
+      "popups": [
+        {
+          "icon": "🏢",
+          "headline": "လှည်းတန်း Startup",
+          "sublabel": "မန်နေဂျာ — ကိုမင်းခန့်တဲ့",
+          "color": "amber",
+          "startFrame": 16
+        }
+      ],
       "caption": "ကျွန်မတို့ လှည်းတန်းနားမှာ Startup အသစ်တစ်ခု ဖွင့်တယ်။ မန်နေဂျာက ကိုမင်းခန့်တဲ့။",
       "captionHighlight": "ကိုမင်းခန့်တဲ့",
       "voiceover": "ကျွန်မတို့ လှည်းတန်းနားမှာ Startup အသစ်တစ်ခု ဖွင့်တယ်။ မန်နေဂျာက ကိုမင်းခန့်တဲ့။"
     },
     {
-      "id": "scene-2-irony-card",
+      "id": "scene-2-irony-office",
       "stage": "irony",
-      "type": "info_card",
-      "durationInFrames": 270,
-      "background": "office",
-      "topicBadge": "အပြောနဲ့ လက်တွေ့",
-      "cardVariant": "job_post",
-      "cardTag": "URGENT HIRING",
-      "cardTitle": "အလုပ်ခေါ်စာ — မနက်ဖြန် အင်တာဗျူး",
-      "cardSubtitle": "ပါးစပ်ကတော့ လူငယ်တွေကို အခွင့်အရေးပေးချင်လို့တဲ့",
-      "items": [
+      "type": "stat_popup",
+      "durationInFrames": 240,
+      "background": {
+        "sky_mood": "indoor",
+        "far_elements": ["office_window", "skyline", "clouds"],
+        "mid_elements": ["office", "whiteboard", "clock"],
+        "near_elements": ["desk_edge", "plant"],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.12,
+          "panXFrom": 24,
+          "panXTo": -24,
+          "panYFrom": 4,
+          "panYTo": -14
+        }
+      },
+      "character": {
+        "role": "narrator",
+        "gesture": "shocked",
+        "headMotion": "shake",
+        "talking": false
+      },
+      "popups": [
         {
-          "label": "လိုအပ်တဲ့ အတွေ့အကြုံ",
-          "value": "၅ နှစ် အထက်",
           "icon": "💼",
-          "highlight": "warning",
-          "appearAtFrame": 20
+          "headline": "၅ နှစ် အထက်",
+          "sublabel": "Design + Video + Ads + HR",
+          "color": "coral",
+          "startFrame": 10,
+          "endFrame": 115
         },
         {
-          "label": "တတ်ရမယ့် ပညာ",
-          "value": "Design + Video\nAds + HR",
-          "icon": "🧩",
-          "highlight": "bad",
-          "appearAtFrame": 60
-        },
-        {
-          "label": "အလုပ်ဆင်းရက်",
-          "value": "တစ်ပတ် ၆ ရက်\n(တနင်္ဂနွေ အွန်လိုင်း)",
-          "icon": "📅",
-          "highlight": "warning",
-          "appearAtFrame": 100
-        },
-        {
-          "label": "ပေးမယ့် လစာ",
-          "value": "၃၀၀,၀၀၀ ကျပ်\n(ကော်ဖီဖိုး မပါ)",
           "icon": "💸",
-          "highlight": "bad",
-          "appearAtFrame": 145
+          "headline": "လစာ ၃ သိန်း",
+          "sublabel": "ကော်ဖီဖိုးတောင် မပါဘူးတဲ့!",
+          "color": "red",
+          "startFrame": 120,
+          "endFrame": 235
         }
       ],
-      "footerLabel": "အနှစ်ချုပ်",
-      "footerValue": "လူတစ်ယောက်စာ လစာနဲ့ ဌာန ၄ ခုစာ ခိုင်းမယ်တဲ့!",
-      "cornerCharacter": {
-        "character": "narrator",
-        "gesture": "shocked"
-      },
       "caption": "လူငယ်တွေကို အခွင့်အရေးပေးချင်လို့တဲ့။ အတွေ့အကြုံ ၅ နှစ်တောင်းပြီး လစာ ၃ သိန်းတဲ့။",
       "captionHighlight": "လစာ ၃ သိန်းတဲ့",
       "voiceover": "လူငယ်တွေကို အခွင့်အရေးပေးချင်လို့တဲ့။ အတွေ့အကြုံ ၅ နှစ်တောင်းပြီး လစာ ၃ သိန်းတဲ့။"
     },
     {
-      "id": "scene-3-boss-speech",
+      "id": "scene-3-boss-teashop",
       "stage": "micro_scene",
       "type": "character_talk",
       "durationInFrames": 180,
-      "background": "office",
-      "topicBadge": "အင်တာဗျူးနေ့ အပြောလေး",
+      "background": {
+        "sky_mood": "sunset",
+        "far_elements": ["sun", "clouds", "pagoda", "skyline"],
+        "mid_elements": ["teashop", "trees", "street_lamps"],
+        "near_elements": ["table", "road", "bokeh"],
+        "moving_objects": ["motorcycle", "car", "birds"],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.1,
+          "panXFrom": -26,
+          "panXTo": 30,
+          "panYFrom": 0,
+          "panYTo": -10
+        }
+      },
       "character": "boss",
       "characterName": "ကိုမင်းခန့်",
+      "characterPosition": "center",
       "gesture": "smug",
       "headMotion": "nod",
       "talking": true,
-      "quoteBubble": "လစာထက် ပညာက\nပိုအရေးကြီးတယ်ကွ",
+      "popups": [
+        {
+          "icon": "✨",
+          "headline": "ပညာ > လစာ",
+          "sublabel": "“မိသားစုလို နေရမယ်တဲ့”",
+          "color": "amber",
+          "startFrame": 18
+        }
+      ],
       "caption": "ငွေထက် ပညာက ပိုအရေးကြီးတယ်တဲ့။ ဒီမှာ လုပ်ရင် မိသားစုလို နေရမယ်တဲ့။",
       "captionHighlight": "မိသားစုလို နေရမယ်တဲ့",
       "voiceover": "ငွေထက် ပညာက ပိုအရေးကြီးတယ်တဲ့။ ဒီမှာ လုပ်ရင် မိသားစုလို နေရမယ်တဲ့။"
     },
     {
-      "id": "scene-4-viber-chat",
+      "id": "scene-4-midnight-seen",
       "stage": "micro_scene",
-      "type": "chat_ui",
-      "durationInFrames": 300,
-      "background": "brick",
-      "topicBadge": "ည ၁၁ နာရီခွဲ Viber Chat",
-      "app": "viber",
-      "chatTitle": "Boss ကိုမင်းခန့်",
-      "chatSubtitle": "online • အခု စာရိုက်နေတယ်",
-      "contactRole": "boss",
-      "messages": [
+      "type": "stat_popup",
+      "durationInFrames": 240,
+      "background": {
+        "sky_mood": "night",
+        "far_elements": ["moon", "stars", "skyline", "pagoda"],
+        "mid_elements": ["apartment", "street_lamps", "trees"],
+        "near_elements": ["road", "bokeh", "lamp_glow"],
+        "moving_objects": ["car", "ybs", "bokeh"],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.13,
+          "panXFrom": 30,
+          "panXTo": -24,
+          "panYFrom": 0,
+          "panYTo": -16
+        }
+      },
+      "character": {
+        "role": "employee",
+        "gesture": "sad",
+        "headMotion": "shake",
+        "talking": false
+      },
+      "popups": [
         {
-          "id": "m1",
-          "sender": "boss",
-          "senderName": "ကိုမင်းခန့်",
-          "text": "ညီလေး အောင်အောင် အိပ်ပြီလား",
-          "time": "11:32 PM",
-          "appearAtFrame": 12
+          "icon": "🌙",
+          "headline": "11:32 PM",
+          "sublabel": "မနက် ၈ နာရီ အမီပြင်ပေးပါ",
+          "color": "purple",
+          "startFrame": 10,
+          "endFrame": 115
         },
         {
-          "id": "m2",
-          "sender": "employee",
-          "senderName": "အောင်အောင်",
-          "text": "ဟုတ် မအိပ်သေးဘူး အစ်ကို",
-          "time": "11:33 PM",
-          "appearAtFrame": 55,
-          "status": "seen"
-        },
-        {
-          "id": "m3",
-          "sender": "boss",
-          "senderName": "ကိုမင်းခန့်",
-          "text": "ဒီပို့စ်လေး မနက် ၈ နာရီ အမီပြင်ပေးဦးနော်",
-          "time": "11:34 PM",
-          "appearAtFrame": 100,
-          "typingDurationFrames": 18
-        },
-        {
-          "id": "m4",
-          "sender": "boss",
-          "senderName": "ကိုမင်းခန့်",
-          "text": "မိသားစုလို သဘောထားပြီး ကူပေးပါ ❤️",
-          "time": "11:34 PM",
-          "appearAtFrame": 150,
-          "typingDurationFrames": 14
-        },
-        {
-          "id": "m5",
-          "sender": "employee",
-          "senderName": "အောင်အောင်",
-          "text": "OT ကြေးလေး ရမလား အစ်ကို",
-          "time": "11:36 PM",
-          "appearAtFrame": 205,
-          "status": "seen"
+          "icon": "👀",
+          "headline": "Seen ✓✓",
+          "sublabel": "OT ကြေးမေးတော့ ပျောက်သွားတယ်",
+          "color": "purple",
+          "startFrame": 120,
+          "endFrame": 235
         }
       ],
-      "sideReaction": {
-        "character": "employee",
-        "gesture": "sad"
-      },
       "caption": "ည ၁၁ နာရီခွဲ Viber ပို့တယ်။ OT မေးလိုက်တော့ Seen ပြပြီး ပျောက်သွားတယ်တဲ့။",
       "captionHighlight": "Seen ပြပြီး ပျောက်သွားတယ်တဲ့",
       "voiceover": "ည ၁၁ နာရီခွဲ Viber ပို့တယ်။ OT မေးလိုက်တော့ Seen ပြပြီး ပျောက်သွားတယ်တဲ့။"
     },
     {
-      "id": "scene-5-payslip-escalation",
+      "id": "scene-5-escalation-rain",
       "stage": "escalation",
-      "type": "info_card",
-      "durationInFrames": 270,
-      "background": "warm",
-      "topicBadge": "လကုန် လစာဖြတ်ပိုင်း",
-      "cardVariant": "payslip",
-      "cardTag": "PAYSLIP • DEC",
-      "cardTitle": "အောင်အောင်ရဲ့ လစာရှင်းတမ်း",
-      "cardSubtitle": "မိသားစု ဆိုပေမဲ့ စည်းကမ်းက အရမ်းတင်းကျပ်တယ်တဲ့",
-      "items": [
+      "type": "stat_popup",
+      "durationInFrames": 240,
+      "background": {
+        "sky_mood": "night",
+        "far_elements": ["moon", "skyline", "clouds"],
+        "mid_elements": ["shop_row", "street_lamps", "trees"],
+        "near_elements": ["road", "sidewalk", "bokeh"],
+        "moving_objects": ["rain", "motorcycle", "ybs", "bokeh"],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.14,
+          "panXFrom": -32,
+          "panXTo": 22,
+          "panYFrom": 0,
+          "panYTo": -12
+        }
+      },
+      "character": {
+        "role": "employee",
+        "gesture": "sad",
+        "headMotion": "nod",
+        "talking": false
+      },
+      "popups": [
         {
-          "label": "အခြေခံလစာ",
-          "value": "+ 300,000 Ks",
-          "icon": "📄",
-          "highlight": "good",
-          "appearAtFrame": 18
-        },
-        {
-          "label": "မနက် ၂ မိနစ် နောက်ကျကြေး",
-          "value": "- 20,000 Ks",
           "icon": "⏰",
-          "highlight": "bad",
-          "appearAtFrame": 58
+          "headline": "−20,000 Ks",
+          "sublabel": "မနက် ၂ မိနစ် နောက်ကျကြေး",
+          "color": "red",
+          "startFrame": 10,
+          "endFrame": 115
         },
         {
-          "label": "မီးပျက်လို့ သုံးရတဲ့ ဖုန်းဒေတာ",
-          "value": "ကိုယ့်ဘာသာ စိုက်",
-          "icon": "📶",
-          "highlight": "warning",
-          "appearAtFrame": 98
-        },
-        {
-          "label": "ပွဲတော်ရက် ဆုကြေး",
-          "value": "မုန့်ဟင်းခါး ၁ ပွဲ",
           "icon": "🍜",
-          "highlight": "warning",
-          "appearAtFrame": 138
+          "headline": "ကျန် 30,000",
+          "sublabel": "ကားခနုတ်ပြီး လက်ကျန်ငွေ",
+          "color": "amber",
+          "startFrame": 120,
+          "endFrame": 235
         }
       ],
-      "footerLabel": "ဘတ်စ်ကားဖိုး နုတ်ပြီး လက်ကျန်",
-      "footerValue": "၃၀,၀၀၀ ကျပ် (နေထိုင်စားသောက် ကိုယ့်တာဝန်)",
-      "cornerCharacter": {
-        "character": "employee",
-        "gesture": "sad"
-      },
       "caption": "မနက် ၂ မိနစ် နောက်ကျလို့ နှစ်သောင်းဖြတ်တယ်။ ကားခနုတ်ပြီး လက်ထဲ သုံးသောင်းပဲ ကျန်တယ်။",
       "captionHighlight": "လက်ထဲ သုံးသောင်းပဲ ကျန်တယ်။",
       "voiceover": "မနက် ၂ မိနစ် နောက်ကျလို့ နှစ်သောင်းဖြတ်တယ်။ ကားခနုတ်ပြီး လက်ထဲ သုံးသောင်းပဲ ကျန်တယ်။"
@@ -212,8 +232,20 @@
       "stage": "punchline",
       "type": "dialogue",
       "durationInFrames": 240,
-      "background": "office",
-      "topicBadge": "နောက်ဆုံး အဖြေ",
+      "background": {
+        "sky_mood": "sunset",
+        "far_elements": ["office_window", "sun", "pagoda", "skyline"],
+        "mid_elements": ["office", "clock", "whiteboard"],
+        "near_elements": ["desk_edge", "bokeh", "plant"],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.09,
+          "panXFrom": -18,
+          "panXTo": 18,
+          "panYFrom": 0,
+          "panYTo": -10
+        }
+      },
       "leftCharacter": {
         "role": "boss",
         "name": "ကိုမင်းခန့်",
@@ -228,20 +260,30 @@
         {
           "speaker": "boss",
           "speakerName": "ကိုမင်းခန့်",
-          "text": "ညီလေး အလုပ်ထွက်စာ တင်တာလား။\nပညာရနေပြီလေကွာ!",
+          "text": "ညီလေး အလုပ်ထွက်တာလား။ ပညာရနေပြီလေကွာ!",
           "gesture": "shocked",
           "headMotion": "shake",
           "startFrame": 10,
-          "endFrame": 115
+          "endFrame": 115,
+          "popup": {
+            "icon": "😱",
+            "headline": "ထွက်စာ?!",
+            "color": "red"
+          }
         },
         {
           "speaker": "employee",
           "speakerName": "အောင်အောင်",
-          "text": "ဟုတ် အစ်ကို။\nအိမ်ရှင်ကို ပညာနဲ့\nလခပေးလို့ မရဘူးတဲ့။",
+          "text": "ဟုတ် အစ်ကို။ အိမ်ရှင်ကို ပညာနဲ့ လခပေးလို့ မရဘူးတဲ့။",
           "gesture": "smug",
           "headMotion": "nod",
           "startFrame": 120,
-          "endFrame": 230
+          "endFrame": 230,
+          "popup": {
+            "icon": "🏠",
+            "headline": "ပညာ ≠ အိမ်လခ",
+            "color": "teal"
+          }
         }
       ],
       "caption": "အိမ်ရှင်ကို ပညာနဲ့ လခပေးလို့ မရဘူးတဲ့။",

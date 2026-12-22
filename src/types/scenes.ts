@@ -38,11 +38,14 @@ export interface DynamicBackgroundConfig {
   wall_color?: string;
 }
 
+export type SfxType = "pop" | "whoosh" | "ding" | "twist" | "none";
+
 export interface VisualPopupItem {
   icon: string;
   headline: string;
   sublabel?: string;
   color?: "amber" | "coral" | "red" | "teal" | "purple" | "green" | "slate";
+  sfx?: SfxType;
   startFrame: number;
   endFrame?: number;
 }
@@ -58,6 +61,8 @@ export interface BaseScene {
   voiceRate?: string;
   audioFile?: string;
   audioDurationSec?: number;
+  transitionSfx?: SfxType;
+  engagementQuestion?: string;
   background: DynamicBackgroundConfig;
 }
 
@@ -95,10 +100,12 @@ export interface DialogueTurn {
   voiceRate?: string;
   audioFile?: string;
   audioDurationSec?: number;
+  sfx?: SfxType;
   popup?: {
     icon: string;
     headline: string;
     color?: VisualPopupItem["color"];
+    sfx?: SfxType;
   };
 }
 
@@ -156,5 +163,6 @@ export interface StoryData {
   height: number;
   bgm_mood?: BgmMood;
   voiceRate?: string;
+  engagementQuestion?: string;
   scenes: StoryScene[];
 }

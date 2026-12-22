@@ -15,12 +15,37 @@ import type {
   DialogueScene,
   LegacyCardScene,
   LegacyChatScene,
+  SfxType,
   StatPopupScene,
   StoryScene,
   VisualPopupItem,
 } from "../types/scenes";
 import { Background25D } from "./Background25D";
 import { Character } from "./Character";
+
+const SFX_VOLUME = 0.12;
+const AUDIO_LEAD_IN_SEC = 0.05;
+
+const SFX_FILE_MAP: Record<Exclude<SfxType, "none">, string> = {
+  pop: "sfx/pop.wav",
+  whoosh: "sfx/whoosh.wav",
+  ding: "sfx/ding.wav",
+  twist: "sfx/twist.wav",
+};
+
+const SfxClip: React.FC<{ sfx?: SfxType; from?: number }> = ({
+  sfx,
+  from = 0,
+}) => {
+  if (!sfx || sfx === "none") return null;
+  const file = SFX_FILE_MAP[sfx];
+  if (!file) return null;
+  return (
+    <Sequence from={Math.max(0, Math.round(from))}>
+      <Audio src={staticFile(file)} volume={SFX_VOLUME} />
+    </Sequence>
+  );
+};
 
 /* -------------------------------------------------------------------------- */
 /* Color Accent Map for Big Visual Pop-ups                                    */
@@ -89,24 +114,24 @@ const BigVisualPopup: React.FC<{
   item: VisualPopupItem;
   top: number;
   compact?: boolean;
-}> = ({ item, top, compact = false }) => {
+  defaultSfx?: SfxType;
+}> = ({ item, top, compact = false, defaultSfx = "pop" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  if (frame < item.startFrame) {
-    return null;
-  }
-  if (item.endFrame !== undefined && frame > item.endFrame) {
-    return null;
-  }
+  const resolvedSfx: SfxType = item.sfx ?? defaultSfx;
 
-  const theme = POPUP_THEMES[item.color ?? "amber"];
+  const isVisible =
+    frame >= item.startFrame &&
+    (item.endFrame === undefined || frame <= item.endFrame);
 
-  const enter = spring({
-    frame: frame - item.startFrame,
-    fps,
-    config: { damping: 12, stiffness: 165, mass: 0.85 },
-  });
+  const enter = isVisible
+    ? spring({
+        frame: frame - item.startFrame,
+        fps,
+        config: { damping: 12, stiffness: 165, mass: 0.85 },
+      })
+    : 0;
 
   const exitOpacity =
     item.endFrame !== undefined
@@ -116,67 +141,130 @@ const BigVisualPopup: React.FC<{
         })
       : 1;
 
+  const theme = POPUP_THEMES[item.color ?? "amber"];
+
   return (
-    <div
-      className="absolute left-0 right-0 flex justify-center px-10 z-30 pointer-events-none"
-      style={{
-        top,
-        scale: `${0.72 + 0.28 * enter}`,
-        translate: `0px ${(1 - enter) * 26}px`,
-        opacity: Math.min(1, enter * 1.4) * exitOpacity,
-        fontFamily: RELIABLE_MYANMAR_FONT,
-      }}
-    >
+    <>
+      <SfxClip sfx={resolvedSfx} from={item.startFrame} />
+      {isVisible && (
+        <div
+          className="absolute left-0 right-0 flex justify-center px-10 z-30 pointer-events-none"
+          style={{
+            top,
+            scale: `${0.72 + 0.28 * enter}`,
+            translate: `0px ${(1 - enter) * 26}px`,
+            opacity: Math.min(1, enter * 1.4) * exitOpacity,
+            fontFamily: RELIABLE_MYANMAR_FONT,
+          }}
+        >
+          <div
+            className={`flex flex-col items-center text-center ${
+              compact
+                ? "rounded-[36px] px-10 py-6"
+                : "rounded-[44px] px-12 py-8"
+            }`}
+            style={{
+              backgroundColor: theme.bg,
+              backdropFilter: "blur(18px)",
+              WebkitBackdropFilter: "blur(18px)",
+              border: `3px solid ${theme.border}`,
+              boxShadow: `${theme.glow}, inset 0 1px 0 rgba(255,255,255,0.28)`,
+              maxWidth: 920,
+            }}
+          >
+            {/* Giant Icon Emblem */}
+            <div
+              className={`flex items-center justify-center rounded-full mb-3 ${
+                compact ? "h-24 w-24 text-[62px]" : "h-32 w-32 text-[86px]"
+              }`}
+              style={{
+                backgroundColor: theme.badge,
+                border: `2px solid ${theme.border}`,
+              }}
+            >
+              {item.icon}
+            </div>
+
+            {/* 1 Giant Punchy Headline or Number (75px+) */}
+            <div
+              className="font-black tracking-tight"
+              style={{
+                fontSize: compact ? 76 : 86,
+                lineHeight: 1.18,
+                color: theme.headline,
+                textShadow: "0 4px 20px rgba(0,0,0,0.45)",
+              }}
+            >
+              {item.headline}
+            </div>
+
+            {/* Optional concise 1-line sublabel */}
+            {item.sublabel && (
+              <div
+                className="mt-3 text-[34px] font-bold text-white/95"
+                style={{ lineHeight: 1.4 }}
+              >
+                {item.sublabel}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+/* -------------------------------------------------------------------------- */
+/* Bottom Comment Engagement Prompt (shown at the end of the final scene)     */
+/* -------------------------------------------------------------------------- */
+
+const CommentPromptCard: React.FC<{ question: string }> = ({ question }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+
+  const appearFrame = Math.max(12, durationInFrames - Math.round(2.8 * fps));
+
+  if (frame < appearFrame) {
+    return <SfxClip sfx="ding" from={appearFrame} />;
+  }
+
+  const enter = spring({
+    frame: frame - appearFrame,
+    fps,
+    config: { damping: 13, stiffness: 170 },
+  });
+
+  return (
+    <>
+      <SfxClip sfx="ding" from={appearFrame} />
       <div
-        className={`flex flex-col items-center text-center ${
-          compact ? "rounded-[36px] px-10 py-6" : "rounded-[44px] px-12 py-8"
-        }`}
+        className="absolute left-0 right-0 flex justify-center px-12 z-40 pointer-events-none"
         style={{
-          backgroundColor: theme.bg,
-          backdropFilter: "blur(18px)",
-          WebkitBackdropFilter: "blur(18px)",
-          border: `3px solid ${theme.border}`,
-          boxShadow: `${theme.glow}, inset 0 1px 0 rgba(255,255,255,0.28)`,
-          maxWidth: 920,
+          bottom: 300,
+          scale: `${0.8 + 0.2 * enter}`,
+          translate: `0px ${(1 - enter) * 28}px`,
+          opacity: Math.min(1, enter * 1.4),
+          fontFamily: RELIABLE_MYANMAR_FONT,
         }}
       >
-        {/* Giant Icon Emblem */}
         <div
-          className={`flex items-center justify-center rounded-full mb-3 ${
-            compact ? "h-24 w-24 text-[62px]" : "h-32 w-32 text-[86px]"
-          }`}
+          className="inline-flex items-center gap-4 rounded-full px-8 py-4 text-center"
           style={{
-            backgroundColor: theme.badge,
-            border: `2px solid ${theme.border}`,
+            backgroundColor: "rgba(251, 191, 36, 0.94)",
+            border: "3px solid #1E1B18",
+            boxShadow: "0 12px 32px rgba(0, 0, 0, 0.42)",
           }}
         >
-          {item.icon}
-        </div>
-
-        {/* 1 Giant Punchy Headline or Number (75px+) */}
-        <div
-          className="font-black tracking-tight"
-          style={{
-            fontSize: compact ? 76 : 86,
-            lineHeight: 1.18,
-            color: theme.headline,
-            textShadow: "0 4px 20px rgba(0,0,0,0.45)",
-          }}
-        >
-          {item.headline}
-        </div>
-
-        {/* Optional concise 1-line sublabel */}
-        {item.sublabel && (
-          <div
-            className="mt-3 text-[34px] font-bold text-white/95"
-            style={{ lineHeight: 1.4 }}
+          <span className="text-[38px] shrink-0">💬</span>
+          <span
+            className="text-[31px] font-extrabold text-zinc-950"
+            style={{ lineHeight: 1.35 }}
           >
-            {item.sublabel}
-          </div>
-        )}
+            {question}
+          </span>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 
@@ -215,9 +303,9 @@ const GlassCaptionBox: React.FC<{
   const { fps } = useVideoConfig();
 
   const enter = spring({
-    frame: Math.max(0, frame - 2),
+    frame: Math.max(0, frame - 1),
     fps,
-    config: { damping: 16, stiffness: 160 },
+    config: { damping: 16, stiffness: 170 },
   });
 
   return (
@@ -225,7 +313,7 @@ const GlassCaptionBox: React.FC<{
       className="absolute left-0 right-0 flex justify-center px-11 z-40"
       style={{
         bottom: 112,
-        translate: `0px ${(1 - enter) * 32}px`,
+        translate: `0px ${(1 - enter) * 28}px`,
         opacity: enter,
         fontFamily: RELIABLE_MYANMAR_FONT,
       }}
@@ -267,6 +355,19 @@ const GlassCaptionBox: React.FC<{
 };
 
 /* -------------------------------------------------------------------------- */
+/* Helper: Choose default SFX by scene stage / popup accent                   */
+/* -------------------------------------------------------------------------- */
+
+function pickDefaultPopupSfx(
+  stage: StoryScene["stage"],
+  color?: VisualPopupItem["color"]
+): SfxType {
+  if (stage === "punchline") return "twist";
+  if (color === "green" || color === "amber") return "ding";
+  return "pop";
+}
+
+/* -------------------------------------------------------------------------- */
 /* 1. character_talk Layout (Tall ~60% Webtoon Character + Big Pop-up)        */
 /* -------------------------------------------------------------------------- */
 
@@ -276,7 +377,7 @@ const CharacterTalkLayout: React.FC<{ scene: CharacterTalkScene }> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const audioStartFrame = Math.round(0.2 * fps);
+  const audioStartFrame = Math.round(AUDIO_LEAD_IN_SEC * fps);
   const audioEndFrame = scene.audioDurationSec
     ? audioStartFrame + Math.floor(scene.audioDurationSec * fps)
     : Infinity;
@@ -303,7 +404,13 @@ const CharacterTalkLayout: React.FC<{ scene: CharacterTalkScene }> = ({
 
       {/* Big Visual Pop-up cleanly above character face */}
       {scene.popups?.map((popup, idx) => (
-        <BigVisualPopup key={idx} item={popup} top={140} compact />
+        <BigVisualPopup
+          key={idx}
+          item={popup}
+          top={140}
+          compact
+          defaultSfx={pickDefaultPopupSfx(scene.stage, popup.color)}
+        />
       ))}
 
       {/* Tall Modern Webtoon Character (~60% of 1920px height = ~1165px) */}
@@ -339,7 +446,7 @@ const StatPopupLayout: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const audioStartFrame = Math.round(0.2 * fps);
+  const audioStartFrame = Math.round(AUDIO_LEAD_IN_SEC * fps);
   const audioEndFrame = scene.audioDurationSec
     ? audioStartFrame + Math.floor(scene.audioDurationSec * fps)
     : Infinity;
@@ -367,7 +474,12 @@ const StatPopupLayout: React.FC<{
 
       {/* Huge Centered Big Visual Pop-up */}
       {scene.popups?.map((popup, idx) => (
-        <BigVisualPopup key={idx} item={popup} top={175} />
+        <BigVisualPopup
+          key={idx}
+          item={popup}
+          top={175}
+          defaultSfx={pickDefaultPopupSfx(scene.stage, popup.color)}
+        />
       ))}
 
       {/* Tall Expressive Character standing below pop-up */}
@@ -429,6 +541,8 @@ const DialogueLayout: React.FC<{ scene: DialogueScene }> = ({ scene }) => {
   const leftScale = interpolate(isLeftActive ? 1 : 0, [0, 1], [0.82, 0.9]);
   const rightScale = interpolate(isRightActive ? 1 : 0, [0, 1], [0.82, 0.9]);
 
+  const lastTurnIndex = scene.turns.length - 1;
+
   return (
     <AbsoluteFill>
       <Background25D config={scene.background} />
@@ -443,20 +557,29 @@ const DialogueLayout: React.FC<{ scene: DialogueScene }> = ({ scene }) => {
           )
       )}
 
-      {/* Big punchline visual pop-up above facing characters */}
-      {activeTurn?.popup && frame >= activeTurn.startFrame && (
-        <BigVisualPopup
-          item={{
-            icon: activeTurn.popup.icon,
-            headline: activeTurn.popup.headline,
-            color: activeTurn.popup.color ?? "amber",
-            startFrame: activeTurn.startFrame,
-            endFrame: activeTurn.endFrame,
-          }}
-          top={150}
-          compact
-        />
-      )}
+      {/* Per-turn Big Visual Pop-ups with automatic twist SFX on punchline finale */}
+      {scene.turns.map((turn, idx) => {
+        if (!turn.popup) return null;
+        const isPunchFinale =
+          scene.stage === "punchline" && idx === lastTurnIndex;
+        const defaultSfx: SfxType = isPunchFinale ? "twist" : "pop";
+        return (
+          <BigVisualPopup
+            key={`popup-${idx}`}
+            item={{
+              icon: turn.popup.icon,
+              headline: turn.popup.headline,
+              color: turn.popup.color ?? "amber",
+              sfx: turn.popup.sfx ?? turn.sfx,
+              startFrame: turn.startFrame,
+              endFrame: turn.endFrame,
+            }}
+            top={150}
+            compact
+            defaultSfx={defaultSfx}
+          />
+        );
+      })}
 
       {/* Two Tall Facing Webtoon Characters */}
       <div
@@ -513,20 +636,38 @@ const DialogueLayout: React.FC<{ scene: DialogueScene }> = ({ scene }) => {
 
 export interface SceneRendererProps {
   scene: StoryScene;
+  sceneIndex?: number;
+  isLastScene?: boolean;
+  engagementQuestion?: string;
   seriesTitle?: string;
 }
 
-export const SceneRenderer: React.FC<SceneRendererProps> = ({ scene }) => {
-  switch (scene.type) {
-    case "character_talk":
-      return <CharacterTalkLayout scene={scene} />;
-    case "stat_popup":
-    case "info_card":
-    case "chat_ui":
-      return <StatPopupLayout scene={scene} />;
-    case "dialogue":
-      return <DialogueLayout scene={scene} />;
-    default:
-      return null;
-  }
+export const SceneRenderer: React.FC<SceneRendererProps> = ({
+  scene,
+  sceneIndex = 0,
+  isLastScene = false,
+  engagementQuestion,
+}) => {
+  const transitionSfx: SfxType =
+    scene.transitionSfx ?? (sceneIndex > 0 ? "whoosh" : "none");
+
+  return (
+    <AbsoluteFill>
+      {/* Automatic subtle whoosh transition SFX between scenes (volume 12%) */}
+      <SfxClip sfx={transitionSfx} from={0} />
+
+      {scene.type === "character_talk" && (
+        <CharacterTalkLayout scene={scene} />
+      )}
+      {(scene.type === "stat_popup" ||
+        scene.type === "info_card" ||
+        scene.type === "chat_ui") && <StatPopupLayout scene={scene} />}
+      {scene.type === "dialogue" && <DialogueLayout scene={scene} />}
+
+      {/* Ending Comment Engagement Question on the final scene */}
+      {isLastScene && engagementQuestion && (
+        <CommentPromptCard question={engagementQuestion} />
+      )}
+    </AbsoluteFill>
+  );
 };

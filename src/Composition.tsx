@@ -53,6 +53,7 @@ const ThinTopProgressBar: React.FC = () => {
 export const MyanmarStory: React.FC<MyanmarStoryProps> = ({ story }) => {
   const bgmMood: BgmMood = story.bgm_mood ?? "emotional";
   const bgmPath = BGM_FILE_MAP[bgmMood] ?? BGM_FILE_MAP.emotional;
+  const lastIndex = story.scenes.length - 1;
 
   return (
     <AbsoluteFill className="bg-zinc-950 overflow-hidden">
@@ -60,15 +61,27 @@ export const MyanmarStory: React.FC<MyanmarStoryProps> = ({ story }) => {
       <Audio src={staticFile(bgmPath)} volume={BGM_VOLUME} loop />
 
       <Series>
-        {story.scenes.map((scene) => (
-          <Series.Sequence
-            key={scene.id}
-            name={scene.id}
-            durationInFrames={scene.durationInFrames}
-          >
-            <SceneRenderer scene={scene} />
-          </Series.Sequence>
-        ))}
+        {story.scenes.map((scene, index) => {
+          const isLastScene = index === lastIndex;
+          const engagementQuestion =
+            scene.engagementQuestion ??
+            (isLastScene ? story.engagementQuestion : undefined);
+
+          return (
+            <Series.Sequence
+              key={scene.id}
+              name={scene.id}
+              durationInFrames={scene.durationInFrames}
+            >
+              <SceneRenderer
+                scene={scene}
+                sceneIndex={index}
+                isLastScene={isLastScene}
+                engagementQuestion={engagementQuestion}
+              />
+            </Series.Sequence>
+          );
+        })}
       </Series>
       <ThinTopProgressBar />
     </AbsoluteFill>

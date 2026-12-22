@@ -8,6 +8,7 @@
     "studio": "remotion studio",
     "build": "remotion bundle",
     "render": "remotion render MyanmarStory out/video.mp4",
+    "auto-video": "node scripts/auto-video.mjs",
     "typecheck": "tsc --noEmit",
     "upgrade": "remotion upgrade"
   },

@@ -54,6 +54,10 @@ export interface BaseScene {
   caption: string;
   captionHighlight?: string;
   voiceover?: string;
+  voice?: string;
+  voiceRate?: string;
+  audioFile?: string;
+  audioDurationSec?: number;
   background: DynamicBackgroundConfig;
 }
 
@@ -87,6 +91,10 @@ export interface DialogueTurn {
   headMotion?: HeadMotion;
   startFrame: number;
   endFrame: number;
+  voice?: string;
+  voiceRate?: string;
+  audioFile?: string;
+  audioDurationSec?: number;
   popup?: {
     icon: string;
     headline: string;

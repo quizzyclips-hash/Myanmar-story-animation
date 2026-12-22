@@ -1,200 +1,288 @@
 {
-  "seriesTitle": "Jujue ပြောပြမယ်",
-  "episodeTitle": "အတွေ့အကြုံ ၅ နှစ်၊ လစာ ၃ သိန်း",
-  "topic": "လုပ်ငန်းခွင် သရော်ချက် — Startup အလုပ်ခေါ်စာ",
+  "seriesTitle": "ဘဝနှင့် စိတ်ပညာ",
+  "episodeTitle": "တကယ်စိတ်ပင်ပန်းနေတဲ့ လူတွေရဲ့ လက္ခဏာ ၃ ချက်",
+  "topic": "စိတ်ပညာ — Quiet Burnout & Overthinking",
   "fps": 30,
   "width": 1080,
   "height": 1920,
+  "voiceRate": "-2%",
   "scenes": [
     {
-      "id": "scene-1-setup-hledan",
+      "id": "scene-01-hook",
       "stage": "setup",
       "type": "character_talk",
-      "durationInFrames": 180,
+      "durationInFrames": 204,
+      "voice": "my-MM-NilarNeural",
       "background": {
-        "sky_mood": "day",
-        "far_elements": ["sun", "clouds", "pagoda", "skyline"],
-        "mid_elements": ["shop_row", "trees", "street_lamps"],
-        "near_elements": ["road", "sidewalk", "plant"],
-        "moving_objects": ["ybs", "car", "birds"],
+        "sky_mood": "night",
+        "far_elements": [
+          "moon",
+          "stars",
+          "skyline",
+          "pagoda"
+        ],
+        "mid_elements": [
+          "apartment",
+          "street_lamps",
+          "trees"
+        ],
+        "near_elements": [
+          "road",
+          "bokeh",
+          "lamp_glow"
+        ],
+        "moving_objects": [
+          "rain",
+          "car"
+        ],
         "camera": {
-          "zoomFrom": 1.0,
+          "zoomFrom": 1,
           "zoomTo": 1.1,
-          "panXFrom": -28,
-          "panXTo": 28,
+          "panXFrom": -22,
+          "panXTo": 22,
           "panYFrom": 0,
           "panYTo": -12
         }
       },
       "character": "narrator",
-      "characterName": "Jujue",
       "characterPosition": "center",
-      "gesture": "pointing",
+      "gesture": "neutral",
       "headMotion": "nod",
       "talking": true,
       "popups": [
         {
-          "icon": "🏢",
-          "headline": "လှည်းတန်း Startup",
-          "sublabel": "မန်နေဂျာ — ကိုမင်းခန့်တဲ့",
-          "color": "amber",
-          "startFrame": 16
+          "icon": "🌙",
+          "headline": "စိတ်ပင်ပန်းနေလား",
+          "sublabel": "ဘယ်သူ့ကိုမှ မပြောဖြစ်တဲ့ ညတွေ",
+          "color": "purple",
+          "startFrame": 10
         }
       ],
-      "caption": "ကျွန်မတို့ လှည်းတန်းနားမှာ Startup အသစ်တစ်ခု ဖွင့်တယ်။ မန်နေဂျာက ကိုမင်းခန့်တဲ့။",
-      "captionHighlight": "ကိုမင်းခန့်တဲ့",
-      "voiceover": "ကျွန်မတို့ လှည်းတန်းနားမှာ Startup အသစ်တစ်ခု ဖွင့်တယ်။ မန်နေဂျာက ကိုမင်းခန့်တဲ့။"
+      "caption": "မင်းသတိထားမိလား... တကယ်စိတ်ပင်ပန်းနေတဲ့ လူတွေက ဘယ်သူ့ကိုမှ မပြောပြတတ်ကြဘူး။",
+      "captionHighlight": "ဘယ်သူ့ကိုမှ မပြောပြတတ်ကြဘူး",
+      "voiceover": "မင်းသတိထားမိလား။ တကယ်စိတ်ပင်ပန်းနေတဲ့ လူတွေက ဘယ်သူ့ကိုမှ မပြောပြတတ်ကြဘူး။",
+      "audioFile": "audio/scene-01-hook.mp3",
+      "audioDurationSec": 6.12
     },
     {
-      "id": "scene-2-irony-office",
-      "stage": "irony",
+      "id": "scene-02-intro",
+      "stage": "setup",
       "type": "stat_popup",
-      "durationInFrames": 240,
+      "durationInFrames": 228,
+      "voice": "my-MM-NilarNeural",
       "background": {
         "sky_mood": "indoor",
-        "far_elements": ["office_window", "skyline", "clouds"],
-        "mid_elements": ["office", "whiteboard", "clock"],
-        "near_elements": ["desk_edge", "plant"],
+        "far_elements": [
+          "office_window",
+          "clouds",
+          "skyline"
+        ],
+        "mid_elements": [
+          "office",
+          "clock"
+        ],
+        "near_elements": [
+          "table",
+          "plant",
+          "bokeh"
+        ],
         "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.12,
-          "panXFrom": 24,
-          "panXTo": -24,
-          "panYFrom": 4,
-          "panYTo": -14
-        }
-      },
-      "character": {
-        "role": "narrator",
-        "gesture": "shocked",
-        "headMotion": "shake",
-        "talking": false
-      },
-      "popups": [
-        {
-          "icon": "💼",
-          "headline": "၅ နှစ် အထက်",
-          "sublabel": "Design + Video + Ads + HR",
-          "color": "coral",
-          "startFrame": 10,
-          "endFrame": 115
-        },
-        {
-          "icon": "💸",
-          "headline": "လစာ ၃ သိန်း",
-          "sublabel": "ကော်ဖီဖိုးတောင် မပါဘူးတဲ့!",
-          "color": "red",
-          "startFrame": 120,
-          "endFrame": 235
-        }
-      ],
-      "caption": "လူငယ်တွေကို အခွင့်အရေးပေးချင်လို့တဲ့။ အတွေ့အကြုံ ၅ နှစ်တောင်းပြီး လစာ ၃ သိန်းတဲ့။",
-      "captionHighlight": "လစာ ၃ သိန်းတဲ့",
-      "voiceover": "လူငယ်တွေကို အခွင့်အရေးပေးချင်လို့တဲ့။ အတွေ့အကြုံ ၅ နှစ်တောင်းပြီး လစာ ၃ သိန်းတဲ့။"
-    },
-    {
-      "id": "scene-3-boss-teashop",
-      "stage": "micro_scene",
-      "type": "character_talk",
-      "durationInFrames": 180,
-      "background": {
-        "sky_mood": "sunset",
-        "far_elements": ["sun", "clouds", "pagoda", "skyline"],
-        "mid_elements": ["teashop", "trees", "street_lamps"],
-        "near_elements": ["table", "road", "bokeh"],
-        "moving_objects": ["motorcycle", "car", "birds"],
-        "camera": {
-          "zoomFrom": 1.0,
+          "zoomFrom": 1,
           "zoomTo": 1.1,
-          "panXFrom": -26,
-          "panXTo": 30,
+          "panXFrom": 20,
+          "panXTo": -18,
           "panYFrom": 0,
           "panYTo": -10
         }
       },
-      "character": "boss",
-      "characterName": "ကိုမင်းခန့်",
+      "character": {
+        "role": "narrator",
+        "gesture": "pointing",
+        "headMotion": "nod",
+        "talking": true
+      },
+      "popups": [
+        {
+          "icon": "🧠",
+          "headline": "လက္ခဏာ ၃ ချက်",
+          "sublabel": "ကိုယ့်ကိုယ်ကိုယ် ပြန်ကြည့်ရအောင်",
+          "color": "amber",
+          "startFrame": 10
+        }
+      ],
+      "caption": "ပြင်ပမှာ ပုံမှန်ပြုံးနေပေမဲ့ ရင်ထဲမှာ အားကုန်နေပြီဆိုတာ ဒီလက္ခဏာ ၃ ချက်နဲ့ သိနိုင်တယ်။",
+      "captionHighlight": "လက္ခဏာ ၃ ချက်",
+      "voiceover": "ပြင်ပမှာ ပုံမှန်ပြုံးနေပေမဲ့ ရင်ထဲမှာ အားကုန်နေပြီဆိုတာ ဒီလက္ခဏာ သုံးချက်နဲ့ သိနိုင်တယ်။",
+      "audioFile": "audio/scene-02-intro.mp3",
+      "audioDurationSec": 6.936
+    },
+    {
+      "id": "scene-03-sign1-dialogue",
+      "stage": "irony",
+      "type": "dialogue",
+      "durationInFrames": 325,
+      "background": {
+        "sky_mood": "sunset",
+        "far_elements": [
+          "sun",
+          "clouds",
+          "pagoda",
+          "skyline"
+        ],
+        "mid_elements": [
+          "teashop",
+          "trees",
+          "street_lamps"
+        ],
+        "near_elements": [
+          "table",
+          "bokeh"
+        ],
+        "moving_objects": [
+          "birds"
+        ],
+        "camera": {
+          "zoomFrom": 1,
+          "zoomTo": 1.09,
+          "panXFrom": -18,
+          "panXTo": 18,
+          "panYFrom": 0,
+          "panYTo": -8
+        }
+      },
+      "leftCharacter": {
+        "role": "employee",
+        "name": "သူငယ်ချင်း",
+        "defaultGesture": "neutral"
+      },
+      "rightCharacter": {
+        "role": "narrator",
+        "name": "ကိုယ်",
+        "defaultGesture": "neutral"
+      },
+      "turns": [
+        {
+          "speaker": "employee",
+          "speakerName": "သူငယ်ချင်း",
+          "text": "နင် အဆင်ပြေရဲ့လား၊ ဒီရက်ပိုင်း နည်းနည်းပင်ပန်းနေသလိုပဲ။",
+          "gesture": "neutral",
+          "headMotion": "nod",
+          "voice": "my-MM-ThihaNeural",
+          "startFrame": 6,
+          "endFrame": 132,
+          "popup": {
+            "icon": "☕",
+            "headline": "အဆင်ပြေရဲ့လား",
+            "color": "amber"
+          },
+          "audioFile": "audio/scene-03-sign1-dialogue-turn-0.mp3",
+          "audioDurationSec": 3.984
+        },
+        {
+          "speaker": "narrator",
+          "speakerName": "ကိုယ်",
+          "text": "အဆင်ပြေပါတယ်... လို့ ပြုံးပြီး ဖြေလိုက်မိတာ များလာတယ်။",
+          "gesture": "sad",
+          "headMotion": "nod",
+          "voice": "my-MM-NilarNeural",
+          "startFrame": 143,
+          "endFrame": 303,
+          "popup": {
+            "icon": "🎭",
+            "headline": "အဆင်ပြေပါတယ်",
+            "color": "coral"
+          },
+          "audioFile": "audio/scene-03-sign1-dialogue-turn-1.mp3",
+          "audioDurationSec": 5.112
+        }
+      ],
+      "caption": "ပထမတစ်ချက်ကတော့... ဘာဖြစ်နေလဲ မေးတိုင်း အဆင်ပြေပါတယ်လို့ပဲ မြန်မြန်ဖြေတတ်တာပါ။",
+      "captionHighlight": "အဆင်ပြေပါတယ်",
+      "voiceover": "ပထမတစ်ချက်ကတော့ ဘာဖြစ်နေလဲ မေးတိုင်း အဆင်ပြေပါတယ်လို့ပဲ မြန်မြန်ဖြေတတ်တာပါ။"
+    },
+    {
+      "id": "scene-04-sign1-why",
+      "stage": "micro_scene",
+      "type": "character_talk",
+      "durationInFrames": 186,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "sunset",
+        "far_elements": [
+          "sun",
+          "clouds",
+          "mountains"
+        ],
+        "mid_elements": [
+          "street_lamps",
+          "trees"
+        ],
+        "near_elements": [
+          "road",
+          "bokeh"
+        ],
+        "moving_objects": [
+          "car",
+          "birds"
+        ],
+        "camera": {
+          "zoomFrom": 1,
+          "zoomTo": 1.11,
+          "panXFrom": 22,
+          "panXTo": -22,
+          "panYFrom": 0,
+          "panYTo": -10
+        }
+      },
+      "character": "narrator",
       "characterPosition": "center",
-      "gesture": "smug",
-      "headMotion": "nod",
+      "gesture": "sad",
+      "headMotion": "shake",
       "talking": true,
       "popups": [
         {
-          "icon": "✨",
-          "headline": "ပညာ > လစာ",
-          "sublabel": "“မိသားစုလို နေရမယ်တဲ့”",
-          "color": "amber",
-          "startFrame": 18
+          "icon": "🤍",
+          "headline": "ရှင်းမပြချင်ဘူး",
+          "sublabel": "သူများကို ဝန်ထုပ်မဖြစ်စေချင်လို့",
+          "color": "coral",
+          "startFrame": 10
         }
       ],
-      "caption": "ငွေထက် ပညာက ပိုအရေးကြီးတယ်တဲ့။ ဒီမှာ လုပ်ရင် မိသားစုလို နေရမယ်တဲ့။",
-      "captionHighlight": "မိသားစုလို နေရမယ်တဲ့",
-      "voiceover": "ငွေထက် ပညာက ပိုအရေးကြီးတယ်တဲ့။ ဒီမှာ လုပ်ရင် မိသားစုလို နေရမယ်တဲ့။"
+      "caption": "တကယ်တော့ မပြောပြချင်တာ မဟုတ်ဘူး။ ကိုယ့်ဒုက္ခကြောင့် သူများ စိတ်ညစ်မှာ စိုးလို့ပါ။",
+      "captionHighlight": "စိတ်ညစ်မှာ စိုးလို့ပါ",
+      "voiceover": "တကယ်တော့ မပြောပြချင်တာ မဟုတ်ဘူး။ ကိုယ့်ဒုက္ခကြောင့် သူများ စိတ်ညစ်မှာ စိုးလို့ပါ။",
+      "audioFile": "audio/scene-04-sign1-why.mp3",
+      "audioDurationSec": 5.544
     },
     {
-      "id": "scene-4-midnight-seen",
+      "id": "scene-05-sign2",
       "stage": "micro_scene",
       "type": "stat_popup",
-      "durationInFrames": 240,
+      "durationInFrames": 212,
+      "voice": "my-MM-NilarNeural",
       "background": {
         "sky_mood": "night",
-        "far_elements": ["moon", "stars", "skyline", "pagoda"],
-        "mid_elements": ["apartment", "street_lamps", "trees"],
-        "near_elements": ["road", "bokeh", "lamp_glow"],
-        "moving_objects": ["car", "ybs", "bokeh"],
+        "far_elements": [
+          "moon",
+          "stars",
+          "skyline"
+        ],
+        "mid_elements": [
+          "apartment",
+          "street_lamps"
+        ],
+        "near_elements": [
+          "road",
+          "bokeh"
+        ],
+        "moving_objects": [
+          "rain"
+        ],
         "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.13,
-          "panXFrom": 30,
-          "panXTo": -24,
-          "panYFrom": 0,
-          "panYTo": -16
-        }
-      },
-      "character": {
-        "role": "employee",
-        "gesture": "sad",
-        "headMotion": "shake",
-        "talking": false
-      },
-      "popups": [
-        {
-          "icon": "🌙",
-          "headline": "11:32 PM",
-          "sublabel": "မနက် ၈ နာရီ အမီပြင်ပေးပါ",
-          "color": "purple",
-          "startFrame": 10,
-          "endFrame": 115
-        },
-        {
-          "icon": "👀",
-          "headline": "Seen ✓✓",
-          "sublabel": "OT ကြေးမေးတော့ ပျောက်သွားတယ်",
-          "color": "purple",
-          "startFrame": 120,
-          "endFrame": 235
-        }
-      ],
-      "caption": "ည ၁၁ နာရီခွဲ Viber ပို့တယ်။ OT မေးလိုက်တော့ Seen ပြပြီး ပျောက်သွားတယ်တဲ့။",
-      "captionHighlight": "Seen ပြပြီး ပျောက်သွားတယ်တဲ့",
-      "voiceover": "ည ၁၁ နာရီခွဲ Viber ပို့တယ်။ OT မေးလိုက်တော့ Seen ပြပြီး ပျောက်သွားတယ်တဲ့။"
-    },
-    {
-      "id": "scene-5-escalation-rain",
-      "stage": "escalation",
-      "type": "stat_popup",
-      "durationInFrames": 240,
-      "background": {
-        "sky_mood": "night",
-        "far_elements": ["moon", "skyline", "clouds"],
-        "mid_elements": ["shop_row", "street_lamps", "trees"],
-        "near_elements": ["road", "sidewalk", "bokeh"],
-        "moving_objects": ["rain", "motorcycle", "ybs", "bokeh"],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.14,
-          "panXFrom": -32,
-          "panXTo": 22,
+          "zoomFrom": 1,
+          "zoomTo": 1.12,
+          "panXFrom": -24,
+          "panXTo": 18,
           "panYFrom": 0,
           "panYTo": -12
         }
@@ -207,88 +295,282 @@
       },
       "popups": [
         {
-          "icon": "⏰",
-          "headline": "−20,000 Ks",
-          "sublabel": "မနက် ၂ မိနစ် နောက်ကျကြေး",
-          "color": "red",
-          "startFrame": 10,
-          "endFrame": 115
-        },
-        {
-          "icon": "🍜",
-          "headline": "ကျန် 30,000",
-          "sublabel": "ကားခနုတ်ပြီး လက်ကျန်ငွေ",
-          "color": "amber",
-          "startFrame": 120,
-          "endFrame": 235
+          "icon": "💬",
+          "headline": "Reply ကြာခြင်း",
+          "sublabel": "ဖုန်းကိုင်နေပေမဲ့ ပြန်မဖြေနိုင်ဘူး",
+          "color": "purple",
+          "startFrame": 10
         }
       ],
-      "caption": "မနက် ၂ မိနစ် နောက်ကျလို့ နှစ်သောင်းဖြတ်တယ်။ ကားခနုတ်ပြီး လက်ထဲ သုံးသောင်းပဲ ကျန်တယ်။",
-      "captionHighlight": "လက်ထဲ သုံးသောင်းပဲ ကျန်တယ်။",
-      "voiceover": "မနက် ၂ မိနစ် နောက်ကျလို့ နှစ်သောင်းဖြတ်တယ်။ ကားခနုတ်ပြီး လက်ထဲ သုံးသောင်းပဲ ကျန်တယ်။"
+      "caption": "ဒုတိယတစ်ချက်... ဖုန်းထဲ မက်ဆေ့ချ်တွေ ဝင်လာပေမဲ့ ပြန်ဖြေဖို့တောင် အားမရှိသလို ဖြစ်လာတယ်။",
+      "captionHighlight": "ပြန်ဖြေဖို့တောင် အားမရှိ",
+      "voiceover": "ဒုတိယတစ်ချက်။ ဖုန်းထဲ မက်ဆေ့ချ်တွေ ဝင်လာပေမဲ့ ပြန်ဖြေဖို့တောင် အားမရှိသလို ဖြစ်လာတယ်။",
+      "audioFile": "audio/scene-05-sign2.mp3",
+      "audioDurationSec": 6.384
     },
     {
-      "id": "scene-6-punchline-dialogue",
-      "stage": "punchline",
-      "type": "dialogue",
-      "durationInFrames": 240,
+      "id": "scene-06-sign2-detail",
+      "stage": "micro_scene",
+      "type": "character_talk",
+      "durationInFrames": 208,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "night",
+        "far_elements": [
+          "stars",
+          "skyline",
+          "pagoda"
+        ],
+        "mid_elements": [
+          "shop_row",
+          "street_lamps",
+          "trees"
+        ],
+        "near_elements": [
+          "road",
+          "bokeh"
+        ],
+        "moving_objects": [
+          "ybs",
+          "rain"
+        ],
+        "camera": {
+          "zoomFrom": 1,
+          "zoomTo": 1.1,
+          "panXFrom": 20,
+          "panXTo": -20,
+          "panYFrom": 0,
+          "panYTo": -8
+        }
+      },
+      "character": "narrator",
+      "characterPosition": "center",
+      "gesture": "neutral",
+      "headMotion": "nod",
+      "talking": true,
+      "popups": [
+        {
+          "icon": "🔋",
+          "headline": "စိတ်ဓာတ်ကုန်နေပြီ",
+          "sublabel": "တစ်ယောက်တည်း တိတ်ဆိတ်ချင်တာပါ",
+          "color": "teal",
+          "startFrame": 10
+        }
+      ],
+      "caption": "သူငယ်ချင်းတွေကို မခင်တော့တာ မဟုတ်ဘူး။ ကိုယ့်စိတ်ထဲမှာ အားကုန်ပြီး တိတ်ဆိတ်ချင်နေတာပါ။",
+      "captionHighlight": "တိတ်ဆိတ်ချင်နေတာပါ",
+      "voiceover": "သူငယ်ချင်းတွေကို မခင်တော့တာ မဟုတ်ဘူး။ ကိုယ့်စိတ်ထဲမှာ အားကုန်ပြီး တိတ်ဆိတ်ချင်နေတာပါ။",
+      "audioFile": "audio/scene-06-sign2-detail.mp3",
+      "audioDurationSec": 6.264
+    },
+    {
+      "id": "scene-07-sign3",
+      "stage": "escalation",
+      "type": "stat_popup",
+      "durationInFrames": 224,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "night",
+        "far_elements": [
+          "moon",
+          "stars",
+          "clouds"
+        ],
+        "mid_elements": [
+          "office",
+          "clock"
+        ],
+        "near_elements": [
+          "desk_edge",
+          "bokeh"
+        ],
+        "camera": {
+          "zoomFrom": 1,
+          "zoomTo": 1.14,
+          "panXFrom": -26,
+          "panXTo": 26,
+          "panYFrom": 0,
+          "panYTo": -14
+        }
+      },
+      "character": {
+        "role": "employee",
+        "gesture": "shocked",
+        "headMotion": "shake",
+        "talking": false
+      },
+      "popups": [
+        {
+          "icon": "🌀",
+          "headline": "Overthinking",
+          "sublabel": "ခန္ဓာကိုယ် ပင်ပန်းပေမဲ့ စိတ်က မနားဘူး",
+          "color": "purple",
+          "startFrame": 10
+        }
+      ],
+      "caption": "တတိယတစ်ချက်... တစ်နေကုန် ပင်ပန်းနေပေမဲ့ ညဘက်ကျရင် အိပ်မပျော်ဘဲ အတွေးတွေ လွန်နေတတ်တယ်။",
+      "captionHighlight": "အတွေးတွေ လွန်နေတတ်တယ်",
+      "voiceover": "တတိယတစ်ချက်။ တစ်နေကုန် ပင်ပန်းနေပေမဲ့ ညဘက်ကျရင် အိပ်မပျော်ဘဲ အတွေးတွေ လွန်နေတတ်တယ်။",
+      "audioFile": "audio/scene-07-sign3.mp3",
+      "audioDurationSec": 6.792
+    },
+    {
+      "id": "scene-08-insight",
+      "stage": "escalation",
+      "type": "character_talk",
+      "durationInFrames": 216,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "indoor",
+        "far_elements": [
+          "office_window",
+          "moon",
+          "skyline"
+        ],
+        "mid_elements": [
+          "office",
+          "clock"
+        ],
+        "near_elements": [
+          "table",
+          "plant",
+          "bokeh"
+        ],
+        "camera": {
+          "zoomFrom": 1,
+          "zoomTo": 1.08,
+          "panXFrom": 16,
+          "panXTo": -16,
+          "panYFrom": 0,
+          "panYTo": -8
+        }
+      },
+      "character": "narrator",
+      "characterPosition": "center",
+      "gesture": "pointing",
+      "headMotion": "nod",
+      "talking": true,
+      "popups": [
+        {
+          "icon": "🌧️",
+          "headline": "စိတ်ပညာ အမှန်",
+          "sublabel": "ကိုယ့်ကိုယ်ကိုယ် အပြစ်မတင်ပါနဲ့",
+          "color": "amber",
+          "startFrame": 10
+        }
+      ],
+      "caption": "စိတ်ပညာအရ ဒါဟာ ပျင်းနေတာ မဟုတ်ဘူး။ ကိုယ်အကြာကြီး သည်းခံခဲ့လို့ ပင်ပန်းသွားတာပါ။",
+      "captionHighlight": "အကြာကြီး သည်းခံခဲ့လို့",
+      "voiceover": "စိတ်ပညာအရ ဒါဟာ ပျင်းနေတာ မဟုတ်ဘူး။ ကိုယ်အကြာကြီး သည်းခံခဲ့လို့ ပင်ပန်းသွားတာပါ။",
+      "audioFile": "audio/scene-08-insight.mp3",
+      "audioDurationSec": 6.528
+    },
+    {
+      "id": "scene-09-pause",
+      "stage": "escalation",
+      "type": "stat_popup",
+      "durationInFrames": 214,
+      "voice": "my-MM-NilarNeural",
       "background": {
         "sky_mood": "sunset",
-        "far_elements": ["office_window", "sun", "pagoda", "skyline"],
-        "mid_elements": ["office", "clock", "whiteboard"],
-        "near_elements": ["desk_edge", "bokeh", "plant"],
+        "far_elements": [
+          "sun",
+          "pagoda",
+          "mountains",
+          "clouds"
+        ],
+        "mid_elements": [
+          "trees",
+          "street_lamps"
+        ],
+        "near_elements": [
+          "sidewalk",
+          "bokeh"
+        ],
+        "moving_objects": [
+          "birds"
+        ],
         "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.09,
-          "panXFrom": -18,
-          "panXTo": 18,
+          "zoomFrom": 1,
+          "zoomTo": 1.1,
+          "panXFrom": -20,
+          "panXTo": 20,
           "panYFrom": 0,
           "panYTo": -10
         }
       },
-      "leftCharacter": {
-        "role": "boss",
-        "name": "ကိုမင်းခန့်",
-        "defaultGesture": "shocked"
+      "character": {
+        "role": "narrator",
+        "gesture": "neutral",
+        "headMotion": "nod",
+        "talking": true
       },
-      "rightCharacter": {
-        "role": "employee",
-        "name": "အောင်အောင်",
-        "defaultGesture": "neutral"
-      },
-      "turns": [
+      "popups": [
         {
-          "speaker": "boss",
-          "speakerName": "ကိုမင်းခန့်",
-          "text": "ညီလေး အလုပ်ထွက်တာလား။ ပညာရနေပြီလေကွာ!",
-          "gesture": "shocked",
-          "headMotion": "shake",
-          "startFrame": 10,
-          "endFrame": 115,
-          "popup": {
-            "icon": "😱",
-            "headline": "ထွက်စာ?!",
-            "color": "red"
-          }
-        },
-        {
-          "speaker": "employee",
-          "speakerName": "အောင်အောင်",
-          "text": "ဟုတ် အစ်ကို။ အိမ်ရှင်ကို ပညာနဲ့ လခပေးလို့ မရဘူးတဲ့။",
-          "gesture": "smug",
-          "headMotion": "nod",
-          "startFrame": 120,
-          "endFrame": 230,
-          "popup": {
-            "icon": "🏠",
-            "headline": "ပညာ ≠ အိမ်လခ",
-            "color": "teal"
-          }
+          "icon": "🌿",
+          "headline": "ခဏ နားလိုက်ပါ",
+          "sublabel": "အားလုံးကို တစ်ခါတည်း မပြီးလည်း ရတယ်",
+          "color": "green",
+          "startFrame": 10
         }
       ],
-      "caption": "အိမ်ရှင်ကို ပညာနဲ့ လခပေးလို့ မရဘူးတဲ့။",
-      "captionHighlight": "ပညာနဲ့ လခပေးလို့ မရဘူးတဲ့",
-      "voiceover": "ညီလေး အလုပ်ထွက်စာ တင်တာလား၊ ပညာရနေပြီလေကွာ။ ဟုတ် အစ်ကို၊ အိမ်ရှင်ကို ပညာနဲ့ လခပေးလို့ မရဘူးတဲ့။"
+      "caption": "ကိုယ်တွေ မေ့နေတတ်တာက... စက်ရုပ်မဟုတ်တဲ့ ကိုယ့်နှလုံးသားလည်း အနားယူဖို့ လိုနေတယ်ဆိုတာပါ။",
+      "captionHighlight": "အနားယူဖို့ လိုနေတယ်",
+      "voiceover": "ကိုယ်တွေ မေ့နေတတ်တာက စက်ရုပ်မဟုတ်တဲ့ ကိုယ့်နှလုံးသားလည်း အနားယူဖို့ လိုနေတယ်ဆိုတာပါ။",
+      "audioFile": "audio/scene-09-pause.mp3",
+      "audioDurationSec": 6.456
+    },
+    {
+      "id": "scene-10-warm-ending",
+      "stage": "punchline",
+      "type": "character_talk",
+      "durationInFrames": 194,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "sunset",
+        "far_elements": [
+          "office_window",
+          "sun",
+          "pagoda",
+          "skyline"
+        ],
+        "mid_elements": [
+          "office",
+          "clock"
+        ],
+        "near_elements": [
+          "table",
+          "plant",
+          "bokeh"
+        ],
+        "camera": {
+          "zoomFrom": 1,
+          "zoomTo": 1.09,
+          "panXFrom": -14,
+          "panXTo": 14,
+          "panYFrom": 0,
+          "panYTo": -8
+        }
+      },
+      "character": "narrator",
+      "characterPosition": "center",
+      "gesture": "neutral",
+      "headMotion": "nod",
+      "talking": true,
+      "popups": [
+        {
+          "icon": "✨",
+          "headline": "ကိုယ့်ကိုယ်ကိုယ် ချစ်ပါ",
+          "sublabel": "ဒီညတော့ ကောင်းကောင်း အိပ်လိုက်ပါ",
+          "color": "amber",
+          "startFrame": 10
+        }
+      ],
+      "caption": "ဒီနေ့ တော်တော်ကြိုးစားခဲ့ပြီနော်။ ဒီညတော့ ဘာမှ မစဉ်းစားဘဲ ကောင်းကောင်း အိပ်လိုက်ပါ။",
+      "captionHighlight": "ကောင်းကောင်း အိပ်လိုက်ပါ",
+      "voiceover": "ဒီနေ့ တော်တော်ကြိုးစားခဲ့ပြီနော်။ ဒီညတော့ ဘာမှ မစဉ်းစားဘဲ ကောင်းကောင်း အိပ်လိုက်ပါ။",
+      "audioFile": "audio/scene-10-warm-ending.mp3",
+      "audioDurationSec": 5.784
     }
   ]
 }

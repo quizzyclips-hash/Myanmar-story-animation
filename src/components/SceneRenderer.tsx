@@ -1,8 +1,11 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Audio,
   interpolate,
+  Sequence,
   spring,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -270,6 +273,17 @@ const GlassCaptionBox: React.FC<{
 const CharacterTalkLayout: React.FC<{ scene: CharacterTalkScene }> = ({
   scene,
 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const audioStartFrame = Math.round(0.2 * fps);
+  const audioEndFrame = scene.audioDurationSec
+    ? audioStartFrame + Math.floor(scene.audioDurationSec * fps)
+    : Infinity;
+  const isSpeaking =
+    scene.talking &&
+    (!scene.audioFile || (frame >= audioStartFrame && frame <= audioEndFrame));
+
   const posClass =
     scene.characterPosition === "left"
       ? "justify-start pl-8"
@@ -280,6 +294,12 @@ const CharacterTalkLayout: React.FC<{ scene: CharacterTalkScene }> = ({
   return (
     <AbsoluteFill>
       <Background25D config={scene.background} />
+
+      {scene.audioFile && (
+        <Sequence from={audioStartFrame}>
+          <Audio src={staticFile(scene.audioFile)} />
+        </Sequence>
+      )}
 
       {/* Big Visual Pop-up cleanly above character face */}
       {scene.popups?.map((popup, idx) => (
@@ -294,7 +314,7 @@ const CharacterTalkLayout: React.FC<{ scene: CharacterTalkScene }> = ({
         <Character
           role={scene.character}
           gesture={scene.gesture}
-          talking={scene.talking}
+          talking={isSpeaking}
           headMotion={scene.headMotion ?? "nod"}
           scale={1.04}
         />
@@ -316,17 +336,34 @@ const CharacterTalkLayout: React.FC<{ scene: CharacterTalkScene }> = ({
 const StatPopupLayout: React.FC<{
   scene: StatPopupScene | LegacyCardScene | LegacyChatScene;
 }> = ({ scene }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const audioStartFrame = Math.round(0.2 * fps);
+  const audioEndFrame = scene.audioDurationSec
+    ? audioStartFrame + Math.floor(scene.audioDurationSec * fps)
+    : Infinity;
+
   const charConfig = scene.character;
-  const isTalking =
+  const wantsTalking =
     "character" in scene &&
     scene.character &&
     "talking" in scene.character
       ? Boolean(scene.character.talking)
       : false;
+  const isSpeaking =
+    wantsTalking &&
+    (!scene.audioFile || (frame >= audioStartFrame && frame <= audioEndFrame));
 
   return (
     <AbsoluteFill>
       <Background25D config={scene.background} />
+
+      {scene.audioFile && (
+        <Sequence from={audioStartFrame}>
+          <Audio src={staticFile(scene.audioFile)} />
+        </Sequence>
+      )}
 
       {/* Huge Centered Big Visual Pop-up */}
       {scene.popups?.map((popup, idx) => (
@@ -343,7 +380,7 @@ const StatPopupLayout: React.FC<{
             role={charConfig.role}
             gesture={charConfig.gesture}
             headMotion={charConfig.headMotion ?? "shake"}
-            talking={isTalking}
+            talking={isSpeaking}
             scale={0.96}
           />
         </div>
@@ -363,6 +400,7 @@ const StatPopupLayout: React.FC<{
 
 const DialogueLayout: React.FC<{ scene: DialogueScene }> = ({ scene }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
 
   const activeTurn =
     scene.turns.find(
@@ -371,16 +409,22 @@ const DialogueLayout: React.FC<{ scene: DialogueScene }> = ({ scene }) => {
     scene.turns.find((turn) => frame < turn.startFrame) ??
     scene.turns[scene.turns.length - 1];
 
+  const isInTurn =
+    activeTurn &&
+    frame >= activeTurn.startFrame &&
+    frame <= activeTurn.endFrame;
+  const activeAudioEnd =
+    activeTurn?.audioDurationSec !== undefined
+      ? activeTurn.startFrame + Math.floor(activeTurn.audioDurationSec * fps)
+      : activeTurn?.endFrame ?? 0;
+
   const isLeftActive =
-    activeTurn &&
-    activeTurn.speaker === scene.leftCharacter.role &&
-    frame >= activeTurn.startFrame &&
-    frame <= activeTurn.endFrame;
+    isInTurn && activeTurn.speaker === scene.leftCharacter.role;
   const isRightActive =
-    activeTurn &&
-    activeTurn.speaker === scene.rightCharacter.role &&
-    frame >= activeTurn.startFrame &&
-    frame <= activeTurn.endFrame;
+    isInTurn && activeTurn.speaker === scene.rightCharacter.role;
+
+  const isLeftTalking = Boolean(isLeftActive && frame <= activeAudioEnd);
+  const isRightTalking = Boolean(isRightActive && frame <= activeAudioEnd);
 
   const leftScale = interpolate(isLeftActive ? 1 : 0, [0, 1], [0.82, 0.9]);
   const rightScale = interpolate(isRightActive ? 1 : 0, [0, 1], [0.82, 0.9]);
@@ -388,6 +432,16 @@ const DialogueLayout: React.FC<{ scene: DialogueScene }> = ({ scene }) => {
   return (
     <AbsoluteFill>
       <Background25D config={scene.background} />
+
+      {/* Per-turn Edge TTS audio tracks */}
+      {scene.turns.map(
+        (turn, idx) =>
+          turn.audioFile && (
+            <Sequence key={idx} from={turn.startFrame}>
+              <Audio src={staticFile(turn.audioFile)} />
+            </Sequence>
+          )
+      )}
 
       {/* Big punchline visual pop-up above facing characters */}
       {activeTurn?.popup && frame >= activeTurn.startFrame && (
@@ -416,7 +470,7 @@ const DialogueLayout: React.FC<{ scene: DialogueScene }> = ({ scene }) => {
               ? activeTurn.gesture
               : scene.leftCharacter.defaultGesture
           }
-          talking={Boolean(isLeftActive)}
+          talking={isLeftTalking}
           headMotion={isLeftActive ? activeTurn.headMotion ?? "nod" : "idle"}
           scale={leftScale}
           dimmed={!isLeftActive && Boolean(isRightActive)}
@@ -428,7 +482,7 @@ const DialogueLayout: React.FC<{ scene: DialogueScene }> = ({ scene }) => {
               ? activeTurn.gesture
               : scene.rightCharacter.defaultGesture
           }
-          talking={Boolean(isRightActive)}
+          talking={isRightTalking}
           headMotion={isRightActive ? activeTurn.headMotion ?? "nod" : "idle"}
           scale={rightScale}
           flipX

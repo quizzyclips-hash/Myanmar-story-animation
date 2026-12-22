@@ -1,18 +1,18 @@
 {
   "seriesTitle": "ရပ်ကွက်ထဲက သရော်ချက်",
-  "episodeTitle": "စပေါ်ပြန်မအမ်းချင်တဲ့ အိမ်ရှင် ဦးတင်ထွန်း",
-  "topic": "အိမ်ရှင်နှင့် အိမ်ငှား — စပေါ် ၂၄ သိန်း ဖြတ်တောက်ဇာတ်လမ်း",
+  "episodeTitle": "သင်တန်းကြေး ၅ သိန်းတန် AI Guru",
+  "topic": "နည်းပညာနှင့် ခေတ်ရေစီးကြောင်း — YouTube ကဟာတွေ ပြန်သင်ပေးတဲ့ AI Guru",
   "fps": 30,
   "width": 1080,
   "height": 1920,
   "bgm_mood": "comedy",
-  "voiceRate": "+5%",
+  "voiceRate": "+6%",
   "scenes": [
     {
       "id": "scene-01-setup",
       "stage": "setup",
       "type": "character_talk",
-      "durationInFrames": 211,
+      "durationInFrames": 132,
       "voice": "my-MM-NilarNeural",
       "background": {
         "sky_mood": "day",
@@ -38,10 +38,10 @@
           "birds"
         ],
         "camera": {
-          "zoomFrom": 1,
-          "zoomTo": 1.1,
-          "panXFrom": -28,
-          "panXTo": 24,
+          "zoomFrom": 1.0,
+          "zoomTo": 1.09,
+          "panXFrom": -24,
+          "panXTo": 22,
           "panYFrom": 0,
           "panYTo": -10
         }
@@ -53,80 +53,25 @@
       "talking": true,
       "popups": [
         {
-          "icon": "🏠",
-          "headline": "စမ်းချောင်း အိမ်ရှင်",
-          "sublabel": "အိမ်ငှားတိုင်း ၆ လ မခံဘူးတဲ့",
+          "icon": "🤖",
+          "headline": "AI ဆရာကြီး",
+          "sublabel": "အွန်လိုင်းပေါ်က ကိုထက်အောင်တဲ့",
           "color": "amber",
-          "startFrame": 10
+          "startFrame": 4
         }
       ],
-      "caption": "ကျွန်မတို့ စမ်းချောင်းလမ်းသွယ်ထဲမှာ ဦးတင်ထွန်းဆိုတဲ့ အိမ်ရှင်ရှိတယ်။ အိမ်ငှားတိုင်း ၆ လ မခံဘူးတဲ့။",
-      "captionHighlight": "၆ လ မခံဘူးတဲ့",
-      "voiceover": "ကျွန်မတို့ စမ်းချောင်းလမ်းသွယ်ထဲမှာ ဦးတင်ထွန်းဆိုတဲ့ အိမ်ရှင်ရှိတယ်။ အိမ်ငှားတိုင်း ခြောက်လ မခံဘူးတဲ့။",
+      "caption": "အွန်လိုင်းပေါ်မှာ ကိုထက်အောင်ဆိုတဲ့ AI ဆရာကြီး ရှိတယ်။",
+      "captionHighlight": "AI ဆရာကြီး",
+      "voiceover": "အွန်လိုင်းပေါ်မှာ ကိုထက်အောင်ဆိုတဲ့ အေအိုင် ဆရာကြီး ရှိတယ်။",
       "audioFile": "audio/scene-01-setup.mp3",
-      "audioDurationSec": 6.36
+      "audioDurationSec": 4.128
     },
     {
-      "id": "scene-02-promise",
-      "stage": "irony",
-      "type": "character_talk",
-      "durationInFrames": 172,
-      "voice": "my-MM-ThihaNeural",
-      "background": {
-        "sky_mood": "day",
-        "far_elements": [
-          "sun",
-          "clouds",
-          "skyline"
-        ],
-        "mid_elements": [
-          "apartment",
-          "trees",
-          "street_lamps"
-        ],
-        "near_elements": [
-          "sidewalk",
-          "road"
-        ],
-        "moving_objects": [
-          "motorcycle",
-          "birds"
-        ],
-        "camera": {
-          "zoomFrom": 1,
-          "zoomTo": 1.11,
-          "panXFrom": 24,
-          "panXTo": -20,
-          "panYFrom": 0,
-          "panYTo": -12
-        }
-      },
-      "character": "boss",
-      "characterPosition": "center",
-      "gesture": "smug",
-      "headMotion": "nod",
-      "talking": true,
-      "popups": [
-        {
-          "icon": "🤝",
-          "headline": "သားသမီးလိုပဲတဲ့",
-          "sublabel": "စပေါ်လည်း အေးဆေးပြန်အမ်းမယ်တဲ့",
-          "color": "green",
-          "startFrame": 10
-        }
-      ],
-      "caption": "စစငှားတုန်းကတော့ သားသမီးလိုပဲ နေပါတဲ့။ စပေါ်ငွေလည်း အပြည့်ပြန်အမ်းမယ်တဲ့။",
-      "captionHighlight": "အပြည့်ပြန်အမ်းမယ်တဲ့",
-      "voiceover": "စစငှားတုန်းကတော့ သားသမီးလိုပဲ နေပါတဲ့။ စပေါ်ငွေလည်း အပြည့်ပြန်အမ်းမယ်တဲ့။",
-      "audioFile": "audio/scene-02-promise.mp3",
-      "audioDurationSec": 5.064
-    },
-    {
-      "id": "scene-03-deposit",
+      "id": "scene-02-bio",
       "stage": "irony",
       "type": "stat_popup",
-      "durationInFrames": 196,
-      "voice": "my-MM-NilarNeural",
+      "durationInFrames": 101,
+      "voice": "my-MM-ThihaNeural",
       "background": {
         "sky_mood": "indoor",
         "far_elements": [
@@ -136,6 +81,7 @@
         ],
         "mid_elements": [
           "office",
+          "whiteboard",
           "clock"
         ],
         "near_elements": [
@@ -143,304 +89,40 @@
           "plant"
         ],
         "camera": {
-          "zoomFrom": 1,
-          "zoomTo": 1.12,
-          "panXFrom": -20,
-          "panXTo": 20,
-          "panYFrom": 0,
-          "panYTo": -12
-        }
-      },
-      "character": {
-        "role": "narrator",
-        "gesture": "shocked",
-        "headMotion": "shake",
-        "talking": false
-      },
-      "popups": [
-        {
-          "icon": "💰",
-          "headline": "စပေါ် ၂၄ သိန်း",
-          "sublabel": "တစ်လ ၄ သိန်း × ၆ လစာ",
-          "color": "coral",
-          "startFrame": 10
-        }
-      ],
-      "caption": "တစ်လ လေးသိန်းနဲ့ စပေါ် ၂၄ သိန်းတဲ့။ ပိုက်ဆံလက်ထဲရောက်မှ ပြန်ထွက်ဖို့ မလွယ်တော့ဘူး။",
-      "captionHighlight": "စပေါ် ၂၄ သိန်းတဲ့",
-      "voiceover": "တစ်လ လေးသိန်းနဲ့ စပေါ် နှစ်ဆယ့်လေးသိန်းတဲ့။ ပိုက်ဆံလက်ထဲရောက်မှ ပြန်ထွက်ဖို့ မလွယ်တော့ဘူး။",
-      "audioFile": "audio/scene-03-deposit.mp3",
-      "audioDurationSec": 5.88
-    },
-    {
-      "id": "scene-04-no-water",
-      "stage": "micro_scene",
-      "type": "stat_popup",
-      "durationInFrames": 178,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "sunset",
-        "far_elements": [
-          "sun",
-          "clouds",
-          "pagoda",
-          "skyline"
-        ],
-        "mid_elements": [
-          "apartment",
-          "street_lamps",
-          "trees"
-        ],
-        "near_elements": [
-          "road",
-          "bokeh"
-        ],
-        "moving_objects": [
-          "car",
-          "birds"
-        ],
-        "camera": {
-          "zoomFrom": 1,
+          "zoomFrom": 1.0,
           "zoomTo": 1.11,
           "panXFrom": 22,
-          "panXTo": -22,
-          "panYFrom": 0,
-          "panYTo": -10
-        }
-      },
-      "character": {
-        "role": "narrator",
-        "gesture": "sad",
-        "headMotion": "shake",
-        "talking": false
-      },
-      "popups": [
-        {
-          "icon": "🚿",
-          "headline": "ရေမလာဘူး",
-          "sublabel": "နေမွန်းတည့်ရင် စောင့်သုံးပါတဲ့",
-          "color": "teal",
-          "startFrame": 10
-        }
-      ],
-      "caption": "မနက် ၆ နာရီ ရေမလာလို့ ဖုန်းဆက်တယ်။ နေမွန်းတည့်ရင် စောင့်သုံးလိုက်ပါတဲ့။",
-      "captionHighlight": "နေမွန်းတည့်ရင် စောင့်သုံး",
-      "voiceover": "မနက် ခြောက်နာရီ ရေမလာလို့ ဖုန်းဆက်တယ်။ နေမွန်းတည့်ရင် စောင့်သုံးလိုက်ပါတဲ့။",
-      "audioFile": "audio/scene-04-no-water.mp3",
-      "audioDurationSec": 5.256
-    },
-    {
-      "id": "scene-05-blackout-hike",
-      "stage": "micro_scene",
-      "type": "stat_popup",
-      "durationInFrames": 186,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "night",
-        "far_elements": [
-          "moon",
-          "stars",
-          "skyline"
-        ],
-        "mid_elements": [
-          "apartment",
-          "street_lamps"
-        ],
-        "near_elements": [
-          "road",
-          "bokeh",
-          "lamp_glow"
-        ],
-        "moving_objects": [
-          "rain",
-          "car"
-        ],
-        "camera": {
-          "zoomFrom": 1,
-          "zoomTo": 1.13,
-          "panXFrom": -24,
-          "panXTo": 20,
-          "panYFrom": 0,
-          "panYTo": -14
-        }
-      },
-      "character": {
-        "role": "employee",
-        "gesture": "sad",
-        "headMotion": "shake",
-        "talking": false
-      },
-      "popups": [
-        {
-          "icon": "📈",
-          "headline": "+၅၀,၀၀၀ Ks",
-          "sublabel": "မီးပျက်ပေမဲ့ အိမ်လခ တက်မယ်တဲ့",
-          "color": "purple",
-          "startFrame": 10
-        }
-      ],
-      "caption": "မီးပျက်လို့ ပန်ကာတောင် မလည်ဘူး။ ဒါပေမဲ့ နောက်လကစပြီး ငါးသောင်း တက်မယ်တဲ့။",
-      "captionHighlight": "ငါးသောင်း တက်မယ်တဲ့",
-      "voiceover": "မီးပျက်လို့ ပန်ကာတောင် မလည်ဘူး။ ဒါပေမဲ့ နောက်လကစပြီး ငါးသောင်း တက်မယ်တဲ့။",
-      "audioFile": "audio/scene-05-blackout-hike.mp3",
-      "audioDurationSec": 5.544
-    },
-    {
-      "id": "scene-06-moveout",
-      "stage": "micro_scene",
-      "type": "character_talk",
-      "durationInFrames": 187,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "day",
-        "far_elements": [
-          "clouds",
-          "skyline",
-          "mountains"
-        ],
-        "mid_elements": [
-          "shop_row",
-          "trees"
-        ],
-        "near_elements": [
-          "road",
-          "sidewalk"
-        ],
-        "moving_objects": [
-          "ybs",
-          "motorcycle"
-        ],
-        "camera": {
-          "zoomFrom": 1,
-          "zoomTo": 1.09,
-          "panXFrom": 20,
-          "panXTo": -20,
-          "panYFrom": 0,
-          "panYTo": -8
-        }
-      },
-      "character": "narrator",
-      "characterPosition": "center",
-      "gesture": "pointing",
-      "headMotion": "nod",
-      "talking": true,
-      "popups": [
-        {
-          "icon": "📦",
-          "headline": "အိမ်ပြောင်းပြီ!",
-          "sublabel": "မေသူ သည်းမခံနိုင်တော့ဘူး",
-          "color": "amber",
-          "startFrame": 10
-        }
-      ],
-      "caption": "အိမ်ငှား မေသူလည်း သည်းမခံနိုင်တော့ဘူး။ စာချုပ်ပြည့်တော့ အိမ်ပြောင်းမယ်လို့ ပြောလိုက်တယ်။",
-      "captionHighlight": "အိမ်ပြောင်းမယ်",
-      "voiceover": "အိမ်ငှား မေသူလည်း သည်းမခံနိုင်တော့ဘူး။ စာချုပ်ပြည့်တော့ အိမ်ပြောင်းမယ်လို့ ပြောလိုက်တယ်။",
-      "audioFile": "audio/scene-06-moveout.mp3",
-      "audioDurationSec": 5.568
-    },
-    {
-      "id": "scene-07-inspect",
-      "stage": "micro_scene",
-      "type": "character_talk",
-      "durationInFrames": 199,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "indoor",
-        "far_elements": [
-          "brick_wall"
-        ],
-        "mid_elements": [
-          "office",
-          "clock"
-        ],
-        "near_elements": [
-          "plant",
-          "table"
-        ],
-        "camera": {
-          "zoomFrom": 1,
-          "zoomTo": 1.13,
-          "panXFrom": -24,
-          "panXTo": 24,
-          "panYFrom": 0,
-          "panYTo": -12
-        }
-      },
-      "character": "boss",
-      "characterPosition": "center",
-      "gesture": "pointing",
-      "headMotion": "shake",
-      "talking": true,
-      "popups": [
-        {
-          "icon": "🔍",
-          "headline": "အပ်ပေါက် ၁ ပေါက်",
-          "sublabel": "မှန်ဘီလူးနဲ့ ရှာတွေ့သွားတယ်တဲ့",
-          "color": "coral",
-          "startFrame": 10
-        }
-      ],
-      "caption": "အခန်းစစ်တော့ ဦးတင်ထွန်း မှန်ဘီလူးနဲ့ ကြည့်တယ်။ နံရံမှာ အပ်ပေါက်လေး တစ်ပေါက် တွေ့သွားတယ်တဲ့။",
-      "captionHighlight": "အပ်ပေါက်လေး တစ်ပေါက်",
-      "voiceover": "အခန်းစစ်တော့ ဦးတင်ထွန်း မှန်ဘီလူးနဲ့ ကြည့်တယ်။ နံရံမှာ အပ်ပေါက်လေး တစ်ပေါက် တွေ့သွားတယ်တဲ့။",
-      "audioFile": "audio/scene-07-inspect.mp3",
-      "audioDurationSec": 5.952
-    },
-    {
-      "id": "scene-08-nail-fine",
-      "stage": "micro_scene",
-      "type": "stat_popup",
-      "durationInFrames": 187,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "indoor",
-        "far_elements": [
-          "brick_wall"
-        ],
-        "mid_elements": [
-          "whiteboard",
-          "clock"
-        ],
-        "near_elements": [
-          "desk_edge",
-          "bokeh"
-        ],
-        "camera": {
-          "zoomFrom": 1,
-          "zoomTo": 1.12,
-          "panXFrom": 24,
           "panXTo": -18,
           "panYFrom": 0,
           "panYTo": -10
         }
       },
       "character": {
-        "role": "narrator",
-        "gesture": "shocked",
-        "headMotion": "shake",
-        "talking": false
+        "role": "boss",
+        "gesture": "smug",
+        "headMotion": "nod",
+        "talking": true
       },
       "popups": [
         {
-          "icon": "🎨",
-          "headline": "−300,000 Ks",
-          "sublabel": "သံရိုက်ရာ ၁ ပေါက် ဆေးသုတ်ခတဲ့",
-          "color": "red",
-          "startFrame": 10
+          "icon": "💎",
+          "headline": "သိန်း ၁၀၀/လ",
+          "sublabel": "ပရိုဖိုင်မှာ အဲ့လိုရေးထားတယ်တဲ့",
+          "color": "green",
+          "startFrame": 4
         }
       ],
-      "caption": "သံရိုက်ရာ တစ်ပေါက်ကို ဆေးသုတ်ခ သုံးသိန်းတဲ့။ အဲ့ဈေးနဲ့ တစ်ခန်းလုံး သုတ်လို့ရနေပြီ။",
-      "captionHighlight": "ဆေးသုတ်ခ သုံးသိန်းတဲ့",
-      "voiceover": "သံရိုက်ရာ တစ်ပေါက်ကို ဆေးသုတ်ခ သုံးသိန်းတဲ့။ အဲ့ဈေးနဲ့ တစ်ခန်းလုံး သုတ်လို့ရနေပြီ။",
-      "audioFile": "audio/scene-08-nail-fine.mp3",
-      "audioDurationSec": 5.568
+      "caption": "ပရိုဖိုင်မှာတော့ တစ်လ သိန်းတစ်ရာ ရှာနည်းတဲ့။",
+      "captionHighlight": "သိန်းတစ်ရာ",
+      "voiceover": "ပရိုဖိုင်မှာတော့ တစ်လ သိန်းတစ်ရာ ရှာနည်းတဲ့။",
+      "audioFile": "audio/scene-02-bio.mp3",
+      "audioDurationSec": 3.096
     },
     {
-      "id": "scene-09-dust-fee",
-      "stage": "micro_scene",
+      "id": "scene-03-fee",
+      "stage": "irony",
       "type": "stat_popup",
-      "durationInFrames": 170,
+      "durationInFrames": 112,
       "voice": "my-MM-NilarNeural",
       "background": {
         "sky_mood": "sunset",
@@ -460,43 +142,456 @@
         ],
         "moving_objects": [
           "motorcycle",
-          "car"
+          "birds"
         ],
         "camera": {
-          "zoomFrom": 1,
-          "zoomTo": 1.11,
-          "panXFrom": -22,
+          "zoomFrom": 1.0,
+          "zoomTo": 1.1,
+          "panXFrom": -20,
+          "panXTo": 20,
+          "panYFrom": 0,
+          "panYTo": -8
+        }
+      },
+      "character": {
+        "role": "narrator",
+        "gesture": "shocked",
+        "headMotion": "shake",
+        "talking": false
+      },
+      "popups": [
+        {
+          "icon": "💸",
+          "headline": "၅ သိန်း!",
+          "sublabel": "နောက်ဆုံး ၂ ယောက်ပဲ ကျန်တယ်တဲ့",
+          "color": "coral",
+          "startFrame": 4
+        }
+      ],
+      "caption": "သင်တန်းကြေး ငါးသိန်းတဲ့။ နောက်ဆုံး ၂ ယောက်ပဲ ကျန်တယ်တဲ့။",
+      "captionHighlight": "ငါးသိန်းတဲ့",
+      "voiceover": "သင်တန်းကြေး ငါးသိန်းတဲ့။ နောက်ဆုံး နှစ်ယောက်ပဲ ကျန်တယ်တဲ့။",
+      "audioFile": "audio/scene-03-fee.mp3",
+      "audioDurationSec": 3.456
+    },
+    {
+      "id": "scene-04-promise",
+      "stage": "irony",
+      "type": "character_talk",
+      "durationInFrames": 105,
+      "voice": "my-MM-ThihaNeural",
+      "background": {
+        "sky_mood": "indoor",
+        "far_elements": [
+          "brick_wall"
+        ],
+        "mid_elements": [
+          "office",
+          "whiteboard",
+          "clock"
+        ],
+        "near_elements": [
+          "desk_edge",
+          "bokeh"
+        ],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.12,
+          "panXFrom": -18,
           "panXTo": 22,
           "panYFrom": 0,
           "panYTo": -10
+        }
+      },
+      "character": "boss",
+      "characterPosition": "center",
+      "gesture": "pointing",
+      "headMotion": "nod",
+      "talking": true,
+      "popups": [
+        {
+          "icon": "🔑",
+          "headline": "Secret Prompt",
+          "sublabel": "အိပ်နေရင်း ဒေါ်လာဝင်မယ်တဲ့",
+          "color": "amber",
+          "startFrame": 4
+        }
+      ],
+      "caption": "အိပ်နေရင်း ဒေါ်လာဝင်မယ့် လျှို့ဝှက်နည်း ပေးမယ်တဲ့။",
+      "captionHighlight": "ဒေါ်လာဝင်မယ့်",
+      "voiceover": "အိပ်နေရင်း ဒေါ်လာဝင်မယ့် လျှို့ဝှက်နည်း ပေးမယ်တဲ့။",
+      "audioFile": "audio/scene-04-promise.mp3",
+      "audioDurationSec": 3.24
+    },
+    {
+      "id": "scene-05-join",
+      "stage": "micro_scene",
+      "type": "character_talk",
+      "durationInFrames": 143,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "day",
+        "far_elements": [
+          "clouds",
+          "skyline",
+          "mountains"
+        ],
+        "mid_elements": [
+          "apartment",
+          "trees",
+          "street_lamps"
+        ],
+        "near_elements": [
+          "sidewalk",
+          "road"
+        ],
+        "moving_objects": [
+          "motorcycle",
+          "car"
+        ],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.09,
+          "panXFrom": 22,
+          "panXTo": -18,
+          "panYFrom": 0,
+          "panYTo": -8
+        }
+      },
+      "character": "narrator",
+      "characterPosition": "center",
+      "gesture": "neutral",
+      "headMotion": "nod",
+      "talking": true,
+      "popups": [
+        {
+          "icon": "💻",
+          "headline": "Zoom 8 PM",
+          "sublabel": "မေသူ ချေးငှားပြီး တက်လိုက်တယ်",
+          "color": "teal",
+          "startFrame": 4
+        }
+      ],
+      "caption": "မေသူလည်း ချေးငှားပြီး တက်လိုက်တယ်။ ည ၈ နာရီ Zoom ဖွင့်တယ်။",
+      "captionHighlight": "ချေးငှားပြီး",
+      "voiceover": "မေသူလည်း ချေးငှားပြီး တက်လိုက်တယ်။ ည ရှစ်နာရီ ဇွန်း ဖွင့်တယ်။",
+      "audioFile": "audio/scene-05-join.mp3",
+      "audioDurationSec": 4.512
+    },
+    {
+      "id": "scene-06-slide1",
+      "stage": "micro_scene",
+      "type": "stat_popup",
+      "durationInFrames": 140,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "night",
+        "far_elements": [
+          "moon",
+          "stars",
+          "clouds"
+        ],
+        "mid_elements": [
+          "office",
+          "clock"
+        ],
+        "near_elements": [
+          "desk_edge",
+          "bokeh"
+        ],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.12,
+          "panXFrom": -22,
+          "panXTo": 20,
+          "panYFrom": 0,
+          "panYTo": -12
+        }
+      },
+      "character": {
+        "role": "narrator",
+        "gesture": "shocked",
+        "headMotion": "shake",
+        "talking": false
+      },
+      "popups": [
+        {
+          "icon": "🌐",
+          "headline": "ChatGPT ရှာပါ",
+          "sublabel": "ပထမဆုံးနေ့ သင်ခန်းစာတဲ့",
+          "color": "purple",
+          "startFrame": 4
+        }
+      ],
+      "caption": "ပထမဆုံးနေ့ သင်တာ... ဂူဂဲလ်မှာ ChatGPT ရိုက်ရှာပါတဲ့။",
+      "captionHighlight": "ChatGPT ရိုက်ရှာပါတဲ့",
+      "voiceover": "ပထမဆုံးနေ့ သင်တာ၊ ဂူဂဲလ်မှာ ချက်ဂျီပီတီ ရိုက်ရှာပါတဲ့။",
+      "audioFile": "audio/scene-06-slide1.mp3",
+      "audioDurationSec": 4.416
+    },
+    {
+      "id": "scene-07-prompt",
+      "stage": "micro_scene",
+      "type": "stat_popup",
+      "durationInFrames": 130,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "night",
+        "far_elements": [
+          "stars",
+          "skyline"
+        ],
+        "mid_elements": [
+          "apartment",
+          "street_lamps"
+        ],
+        "near_elements": [
+          "road",
+          "bokeh"
+        ],
+        "moving_objects": [
+          "rain",
+          "car"
+        ],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.13,
+          "panXFrom": 24,
+          "panXTo": -20,
+          "panYFrom": 0,
+          "panYTo": -12
+        }
+      },
+      "character": {
+        "role": "employee",
+        "gesture": "sad",
+        "headMotion": "shake",
+        "talking": false
+      },
+      "popups": [
+        {
+          "icon": "⌨️",
+          "headline": "Write a post",
+          "sublabel": "ဒါပဲ လျှို့ဝှက် Prompt တဲ့!",
+          "color": "purple",
+          "startFrame": 4
+        }
+      ],
+      "caption": "လျှို့ဝှက် Prompt ဆိုတာ 'Write a caption' ဆိုတဲ့ စာကြောင်းလေးတဲ့။",
+      "captionHighlight": "Write a caption",
+      "voiceover": "လျှို့ဝှက် ပရောမ့် ဆိုတာ၊ ရိုက် အေ ကက်ပ်ရှင် ဆိုတဲ့ စာကြောင်းလေးတဲ့။",
+      "audioFile": "audio/scene-07-prompt.mp3",
+      "audioDurationSec": 4.08
+    },
+    {
+      "id": "scene-08-pdf",
+      "stage": "micro_scene",
+      "type": "stat_popup",
+      "durationInFrames": 140,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "indoor",
+        "far_elements": [
+          "brick_wall"
+        ],
+        "mid_elements": [
+          "whiteboard",
+          "clock"
+        ],
+        "near_elements": [
+          "table",
+          "plant"
+        ],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.11,
+          "panXFrom": -20,
+          "panXTo": 20,
+          "panYFrom": 0,
+          "panYTo": -10
+        }
+      },
+      "character": {
+        "role": "narrator",
+        "gesture": "shocked",
+        "headMotion": "shake",
+        "talking": false
+      },
+      "popups": [
+        {
+          "icon": "📺",
+          "headline": "YouTube လင့်ခ်",
+          "sublabel": "ပေးတဲ့ PDF ထဲ အဲ့ဒါတွေချည်းပဲ",
+          "color": "red",
+          "startFrame": 4
+        }
+      ],
+      "caption": "ပေးတဲ့ PDF ထဲမှာလည်း YouTube လင့်ခ်တွေချည်းပဲ ပါနေတယ်တဲ့။",
+      "captionHighlight": "YouTube လင့်ခ်",
+      "voiceover": "ပေးတဲ့ ပီဒီအက်ဖ် ထဲမှာလည်း ယူကျူ့ လင့်ခ်တွေချည်းပဲ ပါနေတယ်တဲ့။",
+      "audioFile": "audio/scene-08-pdf.mp3",
+      "audioDurationSec": 4.416
+    },
+    {
+      "id": "scene-09-qa-dialogue",
+      "stage": "micro_scene",
+      "type": "dialogue",
+      "durationInFrames": 307,
+      "background": {
+        "sky_mood": "indoor",
+        "far_elements": [
+          "office_window",
+          "clouds",
+          "skyline"
+        ],
+        "mid_elements": [
+          "office",
+          "clock"
+        ],
+        "near_elements": [
+          "desk_edge",
+          "plant"
+        ],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.08,
+          "panXFrom": -16,
+          "panXTo": 16,
+          "panYFrom": 0,
+          "panYTo": -8
+        }
+      },
+      "leftCharacter": {
+        "role": "narrator",
+        "name": "မေသူ",
+        "defaultGesture": "neutral"
+      },
+      "rightCharacter": {
+        "role": "boss",
+        "name": "ကိုထက်အောင်",
+        "defaultGesture": "smug"
+      },
+      "turns": [
+        {
+          "speaker": "narrator",
+          "speakerName": "မေသူ",
+          "text": "ဆရာ၊ ဒါ YouTube မှာ အလကား ကြည့်ရတယ်လေ။",
+          "gesture": "pointing",
+          "headMotion": "shake",
+          "voice": "my-MM-NilarNeural",
+          "startFrame": 2,
+          "endFrame": 106,
+          "popup": {
+            "icon": "❓",
+            "headline": "အလကားရတယ်လေ",
+            "color": "amber",
+            "sfx": "pop"
+          },
+          "audioFile": "audio/scene-09-qa-dialogue-turn-0.mp3",
+          "audioDurationSec": 3.384
+        },
+        {
+          "speaker": "boss",
+          "speakerName": "ကိုထက်အောင်",
+          "text": "ငါက မြန်မာလို ပြန်ရှင်းပြထားတာလေ!",
+          "gesture": "smug",
+          "headMotion": "nod",
+          "voice": "my-MM-ThihaNeural",
+          "startFrame": 114,
+          "endFrame": 202,
+          "popup": {
+            "icon": "😎",
+            "headline": "မြန်မာလိုပြန်ထားတာ",
+            "color": "teal",
+            "sfx": "ding"
+          },
+          "audioFile": "audio/scene-09-qa-dialogue-turn-1.mp3",
+          "audioDurationSec": 2.856
+        },
+        {
+          "speaker": "narrator",
+          "speakerName": "မေသူ",
+          "text": "Google Translate နဲ့ ကူးထည့်ထားတာကြီး!",
+          "gesture": "shocked",
+          "headMotion": "shake",
+          "voice": "my-MM-NilarNeural",
+          "startFrame": 210,
+          "endFrame": 301,
+          "popup": {
+            "icon": "🤦",
+            "headline": "Copy-Paste ကြီး!",
+            "color": "red",
+            "sfx": "pop"
+          },
+          "audioFile": "audio/scene-09-qa-dialogue-turn-2.mp3",
+          "audioDurationSec": 2.952
+        }
+      ],
+      "caption": "Google Translate နဲ့ ကူးထည့်ထားတာကြီး!",
+      "captionHighlight": "Google Translate",
+      "voiceover": "ဆရာ၊ ဒါ ယူကျူ့မှာ အလကား ကြည့်ရတယ်လေ။ ငါက မြန်မာလို ပြန်ရှင်းပြထားတာလေ။ ဂူဂဲလ် ထရန်းစလိတ် နဲ့ ကူးထည့်ထားတာကြီး။"
+    },
+    {
+      "id": "scene-10-bonus",
+      "stage": "micro_scene",
+      "type": "stat_popup",
+      "durationInFrames": 117,
+      "voice": "my-MM-ThihaNeural",
+      "background": {
+        "sky_mood": "sunset",
+        "far_elements": [
+          "sun",
+          "pagoda",
+          "skyline"
+        ],
+        "mid_elements": [
+          "shop_row",
+          "trees",
+          "street_lamps"
+        ],
+        "near_elements": [
+          "road",
+          "bokeh"
+        ],
+        "moving_objects": [
+          "ybs",
+          "car"
+        ],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.1,
+          "panXFrom": 20,
+          "panXTo": -20,
+          "panYFrom": 0,
+          "panYTo": -8
         }
       },
       "character": {
         "role": "boss",
         "gesture": "smug",
         "headMotion": "nod",
-        "talking": false
+        "talking": true
       },
       "popups": [
         {
-          "icon": "🧹",
-          "headline": "−15 သိန်း!",
-          "sublabel": "ဖုန်ကပ် ၅ သိန်း + ကြမ်းခင်း ၁၀ သိန်း",
-          "color": "red",
-          "startFrame": 10
+          "icon": "👑",
+          "headline": "VIP Group",
+          "sublabel": "နည်းအစစ်လိုချင်ရင် ဝင်ပါတဲ့",
+          "color": "amber",
+          "startFrame": 4
         }
       ],
-      "caption": "နံရံမှာ ဖုန်ကပ်လို့ ငါးသိန်းတဲ့။ ရေချိုးခန်း ကြမ်းခင်းမှိန်လို့ ဆယ်သိန်းတဲ့။",
-      "captionHighlight": "ဆယ်သိန်းတဲ့",
-      "voiceover": "နံရံမှာ ဖုန်ကပ်လို့ ငါးသိန်းတဲ့။ ရေချိုးခန်း ကြမ်းခင်းမှိန်လို့ ဆယ်သိန်းတဲ့။",
-      "audioFile": "audio/scene-09-dust-fee.mp3",
-      "audioDurationSec": 4.992
+      "caption": "နည်းအစစ် သိချင်ရင် VIP Group ဝင်ရမယ်တဲ့။",
+      "captionHighlight": "VIP Group",
+      "voiceover": "နည်းအစစ် သိချင်ရင် ဗွီအိုင်ပီ ဂရု ဝင်ရမယ်တဲ့။",
+      "audioFile": "audio/scene-10-bonus.mp3",
+      "audioDurationSec": 3.648
     },
     {
-      "id": "scene-10-escalation",
+      "id": "scene-11-vip-fee",
       "stage": "escalation",
       "type": "stat_popup",
-      "durationInFrames": 191,
+      "durationInFrames": 110,
       "voice": "my-MM-NilarNeural",
       "background": {
         "sky_mood": "night",
@@ -508,8 +603,7 @@
         ],
         "mid_elements": [
           "shop_row",
-          "street_lamps",
-          "trees"
+          "street_lamps"
         ],
         "near_elements": [
           "road",
@@ -517,44 +611,155 @@
         ],
         "moving_objects": [
           "rain",
-          "ybs",
-          "motorcycle"
+          "ybs"
         ],
         "camera": {
-          "zoomFrom": 1,
-          "zoomTo": 1.14,
-          "panXFrom": 26,
-          "panXTo": -26,
+          "zoomFrom": 1.0,
+          "zoomTo": 1.13,
+          "panXFrom": -24,
+          "panXTo": 24,
           "panYFrom": 0,
-          "panYTo": -14
+          "panYTo": -12
         }
       },
       "character": {
         "role": "narrator",
+        "gesture": "shocked",
+        "headMotion": "shake",
+        "talking": false
+      },
+      "popups": [
+        {
+          "icon": "🚨",
+          "headline": "+၁၀ သိန်း!",
+          "sublabel": "ဒေါ်လာရှာနည်း မဟုတ်ဘဲ ဆရာ့ကိုပေးနည်း",
+          "color": "red",
+          "startFrame": 4
+        }
+      ],
+      "caption": "VIP ကြေးက ဆယ်သိန်း ထပ်တောင်းတယ်တဲ့။",
+      "captionHighlight": "ဆယ်သိန်း",
+      "voiceover": "ဗွီအိုင်ပီ ကြေးက ဆယ်သိန်း ထပ်တောင်းတယ်တဲ့။",
+      "audioFile": "audio/scene-11-vip-fee.mp3",
+      "audioDurationSec": 3.384
+    },
+    {
+      "id": "scene-12-escalation",
+      "stage": "escalation",
+      "type": "stat_popup",
+      "durationInFrames": 131,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "night",
+        "far_elements": [
+          "moon",
+          "skyline"
+        ],
+        "mid_elements": [
+          "apartment",
+          "street_lamps",
+          "trees"
+        ],
+        "near_elements": [
+          "road",
+          "bokeh",
+          "lamp_glow"
+        ],
+        "moving_objects": [
+          "car",
+          "motorcycle"
+        ],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.14,
+          "panXFrom": 22,
+          "panXTo": -22,
+          "panYFrom": 0,
+          "panYTo": -12
+        }
+      },
+      "character": {
+        "role": "employee",
         "gesture": "sad",
         "headMotion": "shake",
         "talking": false
       },
       "popups": [
         {
-          "icon": "💸",
-          "headline": "ကျန် ၀ ကျပ်!",
-          "sublabel": "စပေါ် ၂၄ သိန်း ပြောင်သွားပြီ",
+          "icon": "🚗",
+          "headline": "ဝင်ငွေ ၀ ကျပ်",
+          "sublabel": "ဆရာပဲ ကားအသစ် စီးသွားတယ်တဲ့",
           "color": "red",
-          "startFrame": 10
+          "startFrame": 4
         }
       ],
-      "caption": "ပေါင်းချလိုက်တော့ စပေါ် ၂၄ သိန်းလုံး ပြောင်သွားတယ်။ ကျန်တာ အကြွေးတောင် ထပ်တင်မလိုတဲ့။",
-      "captionHighlight": "၂၄ သိန်းလုံး ပြောင်သွားတယ်",
-      "voiceover": "ပေါင်းချလိုက်တော့ စပေါ် နှစ်ဆယ့်လေးသိန်းလုံး ပြောင်သွားတယ်။ ကျန်တာ အကြွေးတောင် ထပ်တင်မလိုတဲ့။",
-      "audioFile": "audio/scene-10-escalation.mp3",
-      "audioDurationSec": 5.688
+      "caption": "ကျောင်းသားတွေ ၀ ကျပ်။ ဆရာပဲ ကားအသစ် စီးသွားတယ်တဲ့။",
+      "captionHighlight": "ကားအသစ် စီးသွားတယ်",
+      "voiceover": "ကျောင်းသားတွေ သုည ကျပ်။ ဆရာပဲ ကားအသစ် စီးသွားတယ်တဲ့။",
+      "audioFile": "audio/scene-12-escalation.mp3",
+      "audioDurationSec": 4.104
     },
     {
-      "id": "scene-11-punchline",
+      "id": "scene-13-refund",
+      "stage": "escalation",
+      "type": "character_talk",
+      "durationInFrames": 122,
+      "voice": "my-MM-NilarNeural",
+      "background": {
+        "sky_mood": "sunset",
+        "far_elements": [
+          "sun",
+          "clouds",
+          "pagoda",
+          "skyline"
+        ],
+        "mid_elements": [
+          "teashop",
+          "trees",
+          "street_lamps"
+        ],
+        "near_elements": [
+          "table",
+          "bokeh"
+        ],
+        "moving_objects": [
+          "birds",
+          "car"
+        ],
+        "camera": {
+          "zoomFrom": 1.0,
+          "zoomTo": 1.09,
+          "panXFrom": -18,
+          "panXTo": 18,
+          "panYFrom": 0,
+          "panYTo": -8
+        }
+      },
+      "character": "narrator",
+      "characterPosition": "center",
+      "gesture": "pointing",
+      "headMotion": "nod",
+      "talking": true,
+      "popups": [
+        {
+          "icon": "📩",
+          "headline": "Refund တောင်းပြီ",
+          "sublabel": "မေသူ မက်ဆေ့ချ် ပို့လိုက်တယ်",
+          "color": "amber",
+          "startFrame": 4
+        }
+      ],
+      "caption": "ဒါနဲ့ မေသူလည်း ငွေပြန်တောင်းဖို့ စာပို့လိုက်တယ်။",
+      "captionHighlight": "ငွေပြန်တောင်းဖို့",
+      "voiceover": "ဒါနဲ့ မေသူလည်း ငွေပြန်တောင်းဖို့ စာပို့လိုက်တယ်။",
+      "audioFile": "audio/scene-13-refund.mp3",
+      "audioDurationSec": 3.792
+    },
+    {
+      "id": "scene-14-punchline",
       "stage": "punchline",
       "type": "dialogue",
-      "durationInFrames": 309,
+      "durationInFrames": 348,
       "background": {
         "sky_mood": "sunset",
         "far_elements": [
@@ -573,8 +778,8 @@
           "plant"
         ],
         "camera": {
-          "zoomFrom": 1,
-          "zoomTo": 1.09,
+          "zoomFrom": 1.0,
+          "zoomTo": 1.1,
           "panXFrom": -18,
           "panXTo": 18,
           "panYFrom": 0,
@@ -582,55 +787,75 @@
         }
       },
       "leftCharacter": {
-        "role": "boss",
-        "name": "ဦးတင်ထွန်း",
-        "defaultGesture": "smug"
-      },
-      "rightCharacter": {
         "role": "narrator",
         "name": "မေသူ",
         "defaultGesture": "neutral"
       },
+      "rightCharacter": {
+        "role": "boss",
+        "name": "ကိုထက်အောင်",
+        "defaultGesture": "smug"
+      },
       "turns": [
         {
+          "speaker": "narrator",
+          "speakerName": "မေသူ",
+          "text": "ဆရာ၊ သိန်းတစ်ရာ ရှာနည်းက အလုပ်မဖြစ်ဘူးရှင့်!",
+          "gesture": "pointing",
+          "headMotion": "shake",
+          "voice": "my-MM-NilarNeural",
+          "startFrame": 2,
+          "endFrame": 112,
+          "popup": {
+            "icon": "😤",
+            "headline": "အလုပ်မဖြစ်ဘူး!",
+            "color": "coral",
+            "sfx": "pop"
+          },
+          "audioFile": "audio/scene-14-punchline-turn-0.mp3",
+          "audioDurationSec": 3.576
+        },
+        {
           "speaker": "boss",
-          "speakerName": "ဦးတင်ထွန်း",
-          "text": "နင်နေသွားလို့ အခန်းထဲက လေတောင် ဟောင်းသွားပြီ။ ငါးသိန်း ထပ်ပေးဦး!",
+          "speakerName": "ကိုထက်အောင်",
+          "text": "ဖြစ်တာပေါ့၊ အခု ငါ သင်တန်းကြေးနဲ့ ရနေပြီလေ!",
           "gesture": "smug",
           "headMotion": "nod",
           "voice": "my-MM-ThihaNeural",
-          "startFrame": 6,
-          "endFrame": 146,
+          "startFrame": 120,
+          "endFrame": 218,
           "popup": {
-            "icon": "💨",
-            "headline": "လေဟောင်းခ ၅ သိန်း",
-            "color": "amber"
+            "icon": "😏",
+            "headline": "ငါရနေပြီလေ!",
+            "color": "amber",
+            "sfx": "pop"
           },
-          "audioFile": "audio/scene-11-punchline-turn-0.mp3",
-          "audioDurationSec": 4.464
+          "audioFile": "audio/scene-14-punchline-turn-1.mp3",
+          "audioDurationSec": 3.192
         },
         {
           "speaker": "narrator",
           "speakerName": "မေသူ",
-          "text": "ဟုတ် ဦးလေး၊ အဲ့လေကို ထုပ်ပိုးပြီး ပြန်ယူသွားပေးပါ့မယ်!",
-          "gesture": "pointing",
+          "text": "အော်... ကိုယ်တိုင် သင်တန်းပြန်ဖွင့်ခိုင်းတာပေါ့!",
+          "gesture": "shocked",
           "headMotion": "shake",
           "voice": "my-MM-NilarNeural",
-          "startFrame": 157,
-          "endFrame": 287,
+          "startFrame": 226,
+          "endFrame": 342,
           "popup": {
-            "icon": "🧳",
-            "headline": "ထုပ်ပိုးယူသွားမယ်",
-            "color": "teal"
+            "icon": "💀",
+            "headline": "သင်တန်းပြန်ဖွင့်!",
+            "color": "red",
+            "sfx": "twist"
           },
-          "audioFile": "audio/scene-11-punchline-turn-1.mp3",
-          "audioDurationSec": 4.104
+          "audioFile": "audio/scene-14-punchline-turn-2.mp3",
+          "audioDurationSec": 3.792
         }
       ],
-      "caption": "ဟုတ် ဦးလေး၊ အဲ့လေကို ထုပ်ပိုးပြီး ပြန်ယူသွားပေးပါ့မယ်!",
-      "captionHighlight": "ထုပ်ပိုးပြီး ပြန်ယူသွား",
-      "engagementQuestion": "မင်းတို့ရော စပေါ်ပြန်ရခဲ့လား? Comment မှာ ရေးခဲ့ဦး!",
-      "voiceover": "နင်နေသွားလို့ အခန်းထဲက လေတောင် ဟောင်းသွားပြီ၊ ငါးသိန်း ထပ်ပေးဦး။ ဟုတ် ဦးလေး၊ အဲ့လေကို ထုပ်ပိုးပြီး ပြန်ယူသွားပေးပါ့မယ်!"
+      "caption": "အော်... ကိုယ်တိုင် သင်တန်းပြန်ဖွင့်ခိုင်းတာပေါ့!",
+      "captionHighlight": "သင်တန်းပြန်ဖွင့်",
+      "engagementQuestion": "မင်းတို့ရော ဒီလို သင်တန်းမျိုး ကြုံဖူးလား? Comment မှာ ရေးခဲ့ဦး!",
+      "voiceover": "ဆရာ၊ သိန်းတစ်ရာ ရှာနည်းက အလုပ်မဖြစ်ဘူးရှင့်။ ဖြစ်တာပေါ့၊ အခု ငါ သင်တန်းကြေးနဲ့ ရနေပြီလေ။ အော်၊ ကိုယ်တိုင် သင်တန်းပြန်ဖွင့်ခိုင်းတာပေါ့။"
     }
   ]
 }

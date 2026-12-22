@@ -145,6 +145,8 @@ export type StoryScene =
   | LegacyCardScene
   | LegacyChatScene;
 
+export type BgmMood = "emotional" | "calm" | "comedy";
+
 export interface StoryData {
   seriesTitle: string;
   episodeTitle: string;
@@ -152,5 +154,7 @@ export interface StoryData {
   fps: number;
   width: number;
   height: number;
+  bgm_mood?: BgmMood;
+  voiceRate?: string;
   scenes: StoryScene[];
 }

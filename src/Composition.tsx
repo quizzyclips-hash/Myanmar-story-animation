@@ -1,17 +1,27 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Audio,
   interpolate,
   Series,
+  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
 import { SceneRenderer } from "./components/SceneRenderer";
-import type { StoryData } from "./types/scenes";
+import type { BgmMood, StoryData } from "./types/scenes";
 
 export type MyanmarStoryProps = {
   story: StoryData;
 };
+
+const BGM_FILE_MAP: Record<BgmMood, string> = {
+  emotional: "bgm/emotional_lofi.wav",
+  calm: "bgm/calm_rain.wav",
+  comedy: "bgm/upbeat_comedy.wav",
+};
+
+const BGM_VOLUME = 0.08;
 
 const ThinTopProgressBar: React.FC = () => {
   const frame = useCurrentFrame();
@@ -41,8 +51,14 @@ const ThinTopProgressBar: React.FC = () => {
 };
 
 export const MyanmarStory: React.FC<MyanmarStoryProps> = ({ story }) => {
+  const bgmMood: BgmMood = story.bgm_mood ?? "emotional";
+  const bgmPath = BGM_FILE_MAP[bgmMood] ?? BGM_FILE_MAP.emotional;
+
   return (
     <AbsoluteFill className="bg-zinc-950 overflow-hidden">
+      {/* Subtle copyright-free ambient BGM looped at 8% so voiceover stays crisp */}
+      <Audio src={staticFile(bgmPath)} volume={BGM_VOLUME} loop />
+
       <Series>
         {story.scenes.map((scene) => (
           <Series.Sequence

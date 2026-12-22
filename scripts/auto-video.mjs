@@ -72,10 +72,33 @@ function syncPopupsToDuration(popups, durationInFrames) {
   });
 }
 
+const BGM_DIR = path.join(ROOT, "public", "bgm");
+const REQUIRED_BGM_FILES = [
+  "emotional_lofi.wav",
+  "calm_rain.wav",
+  "upbeat_comedy.wav",
+];
+
+function ensureBgmFiles() {
+  const missing = REQUIRED_BGM_FILES.filter(
+    (name) => !fs.existsSync(path.join(BGM_DIR, name))
+  );
+  if (missing.length === 0) return;
+  console.log(
+    `🎵 Missing BGM files (${missing.join(", ")}) — running scripts/generate-bgm.py...`
+  );
+  execFileSync("python3", [path.join(ROOT, "scripts", "generate-bgm.py")], {
+    stdio: "inherit",
+  });
+}
+
 function main() {
   if (!fs.existsSync(SCENES_PATH)) {
     throw new Error(`Missing scenes file: ${SCENES_PATH}`);
   }
+
+  // Ensure copyright-free ambient BGM tracks exist before rendering
+  ensureBgmFiles();
 
   // Clean and recreate public/audio
   fs.rmSync(AUDIO_DIR, { recursive: true, force: true });
@@ -84,9 +107,10 @@ function main() {
   const story = JSON.parse(fs.readFileSync(SCENES_PATH, "utf8"));
   const fps = Number(story.fps) || 30;
   const defaultRate = story.voiceRate || "-4%";
+  const bgmMood = story.bgm_mood || "emotional";
 
   console.log(`\n🎙️  Generating Myanmar Edge TTS audio for: ${story.episodeTitle || story.topic}`);
-  console.log(`   FPS: ${fps} | Default rate: ${defaultRate}\n`);
+  console.log(`   FPS: ${fps} | Default rate: ${defaultRate} | BGM mood: ${bgmMood} (volume 8%)\n`);
 
   let totalFrames = 0;
 

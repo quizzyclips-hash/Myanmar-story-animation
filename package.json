@@ -1,0 +1,28 @@
+{
+  "name": "myanmar-story-animation",
+  "version": "1.0.0",
+  "description": "Remotion project for Myanmar TikTok/Reels vertical storytelling animations (1080x1920, 30fps)",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "build": "remotion bundle",
+    "render": "remotion render MyanmarStory out/video.mp4",
+    "typecheck": "tsc --noEmit",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/tailwind-v4": "4.0.551",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.551",
+    "tailwindcss": "4.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3"
+  }
+}

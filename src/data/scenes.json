@@ -1,0 +1,252 @@
+{
+  "seriesTitle": "Jujue ပြောပြမယ်",
+  "episodeTitle": "အတွေ့အကြုံ ၅ နှစ်၊ လစာ ၃ သိန်း",
+  "topic": "လုပ်ငန်းခွင် သရော်ချက် — Startup အလုပ်ခေါ်စာ",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "scenes": [
+    {
+      "id": "scene-1-setup",
+      "stage": "setup",
+      "type": "character_talk",
+      "durationInFrames": 180,
+      "background": "brick",
+      "topicBadge": "လှည်းတန်းနားက Startup ရုံးခန်း",
+      "character": "narrator",
+      "characterName": "Jujue",
+      "gesture": "pointing",
+      "headMotion": "nod",
+      "talking": true,
+      "quoteBubble": "သူဌေးနာမည်က\nကိုမင်းခန့်တဲ့",
+      "caption": "ကျွန်မတို့ လှည်းတန်းနားမှာ Startup အသစ်တစ်ခု ဖွင့်တယ်။ မန်နေဂျာက ကိုမင်းခန့်တဲ့။",
+      "captionHighlight": "ကိုမင်းခန့်တဲ့",
+      "voiceover": "ကျွန်မတို့ လှည်းတန်းနားမှာ Startup အသစ်တစ်ခု ဖွင့်တယ်။ မန်နေဂျာက ကိုမင်းခန့်တဲ့။"
+    },
+    {
+      "id": "scene-2-irony-card",
+      "stage": "irony",
+      "type": "info_card",
+      "durationInFrames": 270,
+      "background": "office",
+      "topicBadge": "အပြောနဲ့ လက်တွေ့",
+      "cardVariant": "job_post",
+      "cardTag": "URGENT HIRING",
+      "cardTitle": "အလုပ်ခေါ်စာ — မနက်ဖြန် အင်တာဗျူး",
+      "cardSubtitle": "ပါးစပ်ကတော့ လူငယ်တွေကို အခွင့်အရေးပေးချင်လို့တဲ့",
+      "items": [
+        {
+          "label": "လိုအပ်တဲ့ အတွေ့အကြုံ",
+          "value": "၅ နှစ် အထက်",
+          "icon": "💼",
+          "highlight": "warning",
+          "appearAtFrame": 20
+        },
+        {
+          "label": "တတ်ရမယ့် ပညာ",
+          "value": "Design + Video\nAds + HR",
+          "icon": "🧩",
+          "highlight": "bad",
+          "appearAtFrame": 60
+        },
+        {
+          "label": "အလုပ်ဆင်းရက်",
+          "value": "တစ်ပတ် ၆ ရက်\n(တနင်္ဂနွေ အွန်လိုင်း)",
+          "icon": "📅",
+          "highlight": "warning",
+          "appearAtFrame": 100
+        },
+        {
+          "label": "ပေးမယ့် လစာ",
+          "value": "၃၀၀,၀၀၀ ကျပ်\n(ကော်ဖီဖိုး မပါ)",
+          "icon": "💸",
+          "highlight": "bad",
+          "appearAtFrame": 145
+        }
+      ],
+      "footerLabel": "အနှစ်ချုပ်",
+      "footerValue": "လူတစ်ယောက်စာ လစာနဲ့ ဌာန ၄ ခုစာ ခိုင်းမယ်တဲ့!",
+      "cornerCharacter": {
+        "character": "narrator",
+        "gesture": "shocked"
+      },
+      "caption": "လူငယ်တွေကို အခွင့်အရေးပေးချင်လို့တဲ့။ အတွေ့အကြုံ ၅ နှစ်တောင်းပြီး လစာ ၃ သိန်းတဲ့။",
+      "captionHighlight": "လစာ ၃ သိန်းတဲ့",
+      "voiceover": "လူငယ်တွေကို အခွင့်အရေးပေးချင်လို့တဲ့။ အတွေ့အကြုံ ၅ နှစ်တောင်းပြီး လစာ ၃ သိန်းတဲ့။"
+    },
+    {
+      "id": "scene-3-boss-speech",
+      "stage": "micro_scene",
+      "type": "character_talk",
+      "durationInFrames": 180,
+      "background": "office",
+      "topicBadge": "အင်တာဗျူးနေ့ အပြောလေး",
+      "character": "boss",
+      "characterName": "ကိုမင်းခန့်",
+      "gesture": "smug",
+      "headMotion": "nod",
+      "talking": true,
+      "quoteBubble": "လစာထက် ပညာက\nပိုအရေးကြီးတယ်ကွ",
+      "caption": "ငွေထက် ပညာက ပိုအရေးကြီးတယ်တဲ့။ ဒီမှာ လုပ်ရင် မိသားစုလို နေရမယ်တဲ့။",
+      "captionHighlight": "မိသားစုလို နေရမယ်တဲ့",
+      "voiceover": "ငွေထက် ပညာက ပိုအရေးကြီးတယ်တဲ့။ ဒီမှာ လုပ်ရင် မိသားစုလို နေရမယ်တဲ့။"
+    },
+    {
+      "id": "scene-4-viber-chat",
+      "stage": "micro_scene",
+      "type": "chat_ui",
+      "durationInFrames": 300,
+      "background": "brick",
+      "topicBadge": "ည ၁၁ နာရီခွဲ Viber Chat",
+      "app": "viber",
+      "chatTitle": "Boss ကိုမင်းခန့်",
+      "chatSubtitle": "online • အခု စာရိုက်နေတယ်",
+      "contactRole": "boss",
+      "messages": [
+        {
+          "id": "m1",
+          "sender": "boss",
+          "senderName": "ကိုမင်းခန့်",
+          "text": "ညီလေး အောင်အောင် အိပ်ပြီလား",
+          "time": "11:32 PM",
+          "appearAtFrame": 12
+        },
+        {
+          "id": "m2",
+          "sender": "employee",
+          "senderName": "အောင်အောင်",
+          "text": "ဟုတ် မအိပ်သေးဘူး အစ်ကို",
+          "time": "11:33 PM",
+          "appearAtFrame": 55,
+          "status": "seen"
+        },
+        {
+          "id": "m3",
+          "sender": "boss",
+          "senderName": "ကိုမင်းခန့်",
+          "text": "ဒီပို့စ်လေး မနက် ၈ နာရီ အမီပြင်ပေးဦးနော်",
+          "time": "11:34 PM",
+          "appearAtFrame": 100,
+          "typingDurationFrames": 18
+        },
+        {
+          "id": "m4",
+          "sender": "boss",
+          "senderName": "ကိုမင်းခန့်",
+          "text": "မိသားစုလို သဘောထားပြီး ကူပေးပါ ❤️",
+          "time": "11:34 PM",
+          "appearAtFrame": 150,
+          "typingDurationFrames": 14
+        },
+        {
+          "id": "m5",
+          "sender": "employee",
+          "senderName": "အောင်အောင်",
+          "text": "OT ကြေးလေး ရမလား အစ်ကို",
+          "time": "11:36 PM",
+          "appearAtFrame": 205,
+          "status": "seen"
+        }
+      ],
+      "sideReaction": {
+        "character": "employee",
+        "gesture": "sad"
+      },
+      "caption": "ည ၁၁ နာရီခွဲ Viber ပို့တယ်။ OT မေးလိုက်တော့ Seen ပြပြီး ပျောက်သွားတယ်တဲ့။",
+      "captionHighlight": "Seen ပြပြီး ပျောက်သွားတယ်တဲ့",
+      "voiceover": "ည ၁၁ နာရီခွဲ Viber ပို့တယ်။ OT မေးလိုက်တော့ Seen ပြပြီး ပျောက်သွားတယ်တဲ့။"
+    },
+    {
+      "id": "scene-5-payslip-escalation",
+      "stage": "escalation",
+      "type": "info_card",
+      "durationInFrames": 270,
+      "background": "warm",
+      "topicBadge": "လကုန် လစာဖြတ်ပိုင်း",
+      "cardVariant": "payslip",
+      "cardTag": "PAYSLIP • DEC",
+      "cardTitle": "အောင်အောင်ရဲ့ လစာရှင်းတမ်း",
+      "cardSubtitle": "မိသားစု ဆိုပေမဲ့ စည်းကမ်းက အရမ်းတင်းကျပ်တယ်တဲ့",
+      "items": [
+        {
+          "label": "အခြေခံလစာ",
+          "value": "+ 300,000 Ks",
+          "icon": "📄",
+          "highlight": "good",
+          "appearAtFrame": 18
+        },
+        {
+          "label": "မနက် ၂ မိနစ် နောက်ကျကြေး",
+          "value": "- 20,000 Ks",
+          "icon": "⏰",
+          "highlight": "bad",
+          "appearAtFrame": 58
+        },
+        {
+          "label": "မီးပျက်လို့ သုံးရတဲ့ ဖုန်းဒေတာ",
+          "value": "ကိုယ့်ဘာသာ စိုက်",
+          "icon": "📶",
+          "highlight": "warning",
+          "appearAtFrame": 98
+        },
+        {
+          "label": "ပွဲတော်ရက် ဆုကြေး",
+          "value": "မုန့်ဟင်းခါး ၁ ပွဲ",
+          "icon": "🍜",
+          "highlight": "warning",
+          "appearAtFrame": 138
+        }
+      ],
+      "footerLabel": "ဘတ်စ်ကားဖိုး နုတ်ပြီး လက်ကျန်",
+      "footerValue": "၃၀,၀၀၀ ကျပ် (နေထိုင်စားသောက် ကိုယ့်တာဝန်)",
+      "cornerCharacter": {
+        "character": "employee",
+        "gesture": "sad"
+      },
+      "caption": "မနက် ၂ မိနစ် နောက်ကျလို့ နှစ်သောင်းဖြတ်တယ်။ ကားခနုတ်ပြီး လက်ထဲ သုံးသောင်းပဲ ကျန်တယ်။",
+      "captionHighlight": "လက်ထဲ သုံးသောင်းပဲ ကျန်တယ်။",
+      "voiceover": "မနက် ၂ မိနစ် နောက်ကျလို့ နှစ်သောင်းဖြတ်တယ်။ ကားခနုတ်ပြီး လက်ထဲ သုံးသောင်းပဲ ကျန်တယ်။"
+    },
+    {
+      "id": "scene-6-punchline-dialogue",
+      "stage": "punchline",
+      "type": "dialogue",
+      "durationInFrames": 240,
+      "background": "office",
+      "topicBadge": "နောက်ဆုံး အဖြေ",
+      "leftCharacter": {
+        "role": "boss",
+        "name": "ကိုမင်းခန့်",
+        "defaultGesture": "shocked"
+      },
+      "rightCharacter": {
+        "role": "employee",
+        "name": "အောင်အောင်",
+        "defaultGesture": "neutral"
+      },
+      "turns": [
+        {
+          "speaker": "boss",
+          "speakerName": "ကိုမင်းခန့်",
+          "text": "ညီလေး အလုပ်ထွက်စာ တင်တာလား။\nပညာရနေပြီလေကွာ!",
+          "gesture": "shocked",
+          "headMotion": "shake",
+          "startFrame": 10,
+          "endFrame": 115
+        },
+        {
+          "speaker": "employee",
+          "speakerName": "အောင်အောင်",
+          "text": "ဟုတ် အစ်ကို။\nအိမ်ရှင်ကို ပညာနဲ့\nလခပေးလို့ မရဘူးတဲ့။",
+          "gesture": "smug",
+          "headMotion": "nod",
+          "startFrame": 120,
+          "endFrame": 230
+        }
+      ],
+      "caption": "အိမ်ရှင်ကို ပညာနဲ့ လခပေးလို့ မရဘူးတဲ့။",
+      "captionHighlight": "ပညာနဲ့ လခပေးလို့ မရဘူးတဲ့",
+      "voiceover": "ညီလေး အလုပ်ထွက်စာ တင်တာလား၊ ပညာရနေပြီလေကွာ။ ဟုတ် အစ်ကို၊ အိမ်ရှင်ကို ပညာနဲ့ လခပေးလို့ မရဘူးတဲ့။"
+    }
+  ]
+}

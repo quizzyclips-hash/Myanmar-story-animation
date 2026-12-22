@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root {
+  --font-myanmar: "Pyidaungsu", "Noto Sans Myanmar", "Padauk", "Myanmar Text",
+    system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-myanmar);
+  background-color: #1e1b18;
+  color: #fafafa;
+}

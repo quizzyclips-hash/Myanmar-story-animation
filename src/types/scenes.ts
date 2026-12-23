@@ -1,44 +1,54 @@
-export type CharacterRole = "boss" | "narrator" | "employee";
+export type CameraMotionType =
+  | "zoom_in"
+  | "zoom_out"
+  | "pan_left"
+  | "pan_right"
+  | "shake";
 
-export type CharacterGesture =
-  | "neutral"
-  | "pointing"
-  | "shocked"
-  | "sad"
-  | "smug";
+export type ParticleOverlayType =
+  | "none"
+  | "rain"
+  | "dust"
+  | "sparkles"
+  | "bokeh";
 
-export type HeadMotion = "idle" | "nod" | "shake";
+export type SfxType = "pop" | "whoosh" | "ding" | "twist" | "none";
 
-export type SkyMood = "day" | "sunset" | "night" | "indoor";
+export type BgmMood = "emotional" | "calm" | "comedy";
 
 export type StoryStage =
+  | "hook"
   | "setup"
   | "irony"
   | "micro_scene"
   | "escalation"
-  | "punchline";
+  | "punchline"
+  | "ending";
 
-export interface CameraMotion {
-  zoomFrom?: number;
-  zoomTo?: number;
-  panXFrom?: number;
-  panXTo?: number;
-  panYFrom?: number;
-  panYTo?: number;
+export type SpeakerRole =
+  | "narrator"
+  | "male"
+  | "female"
+  | "boss"
+  | "employee";
+
+export interface RedCircleHighlight {
+  /** Horizontal center position as percentage of frame width (0 - 100). */
+  x: number;
+  /** Vertical center position as percentage of frame height (0 - 100). */
+  y: number;
+  /** Circle radius in pixels on 1080x1920 canvas (default: 120). */
+  radius?: number;
+  /** Optional short pill label beside the red circle. */
+  label?: string;
+  /** Frame offset within the scene when the red circle starts drawing. */
+  startFrame?: number;
+  /** Optional frame offset when the highlight fades out. */
+  endFrame?: number;
+  /** Optional stroke color override (default: #EF4444). */
+  color?: string;
+  sfx?: SfxType;
 }
-
-export interface DynamicBackgroundConfig {
-  sky_mood: SkyMood;
-  far_elements: string[];
-  mid_elements: string[];
-  near_elements: string[];
-  moving_objects?: string[];
-  camera?: CameraMotion;
-  accent_color?: string;
-  wall_color?: string;
-}
-
-export type SfxType = "pop" | "whoosh" | "ding" | "twist" | "none";
 
 export interface VisualPopupItem {
   icon: string;
@@ -46,60 +56,20 @@ export interface VisualPopupItem {
   sublabel?: string;
   color?: "amber" | "coral" | "red" | "teal" | "purple" | "green" | "slate";
   sfx?: SfxType;
-  startFrame: number;
+  startFrame?: number;
   endFrame?: number;
 }
 
-export interface BaseScene {
-  id: string;
-  stage: StoryStage;
-  durationInFrames: number;
-  caption: string;
-  captionHighlight?: string;
-  voiceover?: string;
-  voice?: string;
-  voiceRate?: string;
-  audioFile?: string;
-  audioDurationSec?: number;
-  transitionSfx?: SfxType;
-  engagementQuestion?: string;
-  background: DynamicBackgroundConfig;
-}
-
-export interface CharacterTalkScene extends BaseScene {
-  type: "character_talk";
-  character: CharacterRole;
-  characterName?: string;
-  gesture: CharacterGesture;
-  talking: boolean;
-  headMotion?: HeadMotion;
-  characterPosition?: "center" | "left" | "right";
-  popups?: VisualPopupItem[];
-}
-
-export interface StatPopupScene extends BaseScene {
-  type: "stat_popup";
-  popups: VisualPopupItem[];
-  character?: {
-    role: CharacterRole;
-    gesture: CharacterGesture;
-    headMotion?: HeadMotion;
-    talking?: boolean;
-  };
-}
-
 export interface DialogueTurn {
-  speaker: CharacterRole;
+  speaker: SpeakerRole;
   speakerName: string;
   text: string;
-  gesture: CharacterGesture;
-  headMotion?: HeadMotion;
-  startFrame: number;
-  endFrame: number;
   voice?: string;
   voiceRate?: string;
   audioFile?: string;
   audioDurationSec?: number;
+  startFrame: number;
+  endFrame: number;
   sfx?: SfxType;
   popup?: {
     icon: string;
@@ -109,50 +79,41 @@ export interface DialogueTurn {
   };
 }
 
-export interface DialogueScene extends BaseScene {
-  type: "dialogue";
-  leftCharacter: {
-    role: CharacterRole;
-    name: string;
-    defaultGesture: CharacterGesture;
-  };
-  rightCharacter: {
-    role: CharacterRole;
-    name: string;
-    defaultGesture: CharacterGesture;
-  };
-  turns: DialogueTurn[];
+export interface StoryScene {
+  id: string;
+  stage: StoryStage;
+  durationInFrames: number;
+  /** English prompt sent to Pollinations.ai; style suffix is auto-appended. */
+  image_prompt: string;
+  /** Relative path under public/, e.g. "scenes/scene_0.jpg". */
+  imageFile?: string;
+  seed?: number;
+  camera_motion: CameraMotionType;
+  particles?: ParticleOverlayType;
+  red_circle?: RedCircleHighlight;
+  caption: string;
+  captionHighlight?: string;
+  speakerLabel?: string;
+  voiceover?: string;
+  voice?: string;
+  voiceRate?: string;
+  audioFile?: string;
+  audioDurationSec?: number;
+  audioStartFrame?: number;
+  sfx?: SfxType;
+  transitionSfx?: SfxType;
+  popups?: VisualPopupItem[];
+  turns?: DialogueTurn[];
 }
 
-// Legacy optional types kept compatible — rendered through Big Visual Pop-up UI
-export interface LegacyCardScene extends BaseScene {
-  type: "info_card";
-  popups: VisualPopupItem[];
-  character?: {
-    role: CharacterRole;
-    gesture: CharacterGesture;
-    headMotion?: HeadMotion;
-  };
+export interface OutroConfig {
+  /** Duration in frames (defaults to 2 * fps = 60 frames = 2 seconds). */
+  durationInFrames?: number;
+  headline: string;
+  sublabel?: string;
+  cta?: string;
+  accentColor?: string;
 }
-
-export interface LegacyChatScene extends BaseScene {
-  type: "chat_ui";
-  popups: VisualPopupItem[];
-  character?: {
-    role: CharacterRole;
-    gesture: CharacterGesture;
-    headMotion?: HeadMotion;
-  };
-}
-
-export type StoryScene =
-  | CharacterTalkScene
-  | StatPopupScene
-  | DialogueScene
-  | LegacyCardScene
-  | LegacyChatScene;
-
-export type BgmMood = "emotional" | "calm" | "comedy";
 
 export interface StoryData {
   seriesTitle: string;
@@ -164,5 +125,6 @@ export interface StoryData {
   bgm_mood?: BgmMood;
   voiceRate?: string;
   engagementQuestion?: string;
+  outro?: OutroConfig;
   scenes: StoryScene[];
 }

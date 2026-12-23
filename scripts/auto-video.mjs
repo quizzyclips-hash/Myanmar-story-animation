@@ -6,7 +6,11 @@ const ROOT = process.cwd();
 const SCENES_PATH = path.join(ROOT, "src", "data", "scenes.json");
 const BGM_DIR = path.join(ROOT, "public", "bgm");
 const SFX_DIR = path.join(ROOT, "public", "sfx");
-const NO_RENDER = process.argv.includes("--no-render");
+
+const args = process.argv.slice(2);
+const NO_RENDER = args.includes("--no-render");
+const SKIP_IMAGES = args.includes("--skip-images");
+const FORCE_IMAGES = args.includes("--force-images") || args.includes("--force");
 
 const REQUIRED_BGM_FILES = [
   "emotional_lofi.wav",
@@ -45,20 +49,38 @@ function main() {
   const story = JSON.parse(fs.readFileSync(SCENES_PATH, "utf8"));
   const bgmMood = story.bgm_mood || "emotional";
   console.log(
-    `\n🚀 Auto-Video Pipeline: ${story.episodeTitle || story.topic} | BGM: ${bgmMood} (8%) | SFX: 12%\n`
+    `\n🚀 Auto-Video Pipeline (3D Pixar + Remotion Motion)\n` +
+      `   Episode: ${story.episodeTitle || story.topic}\n` +
+      `   BGM: ${bgmMood} (8%) | SFX: 12% | TTS gap: 0.05s (+12%)\n`
   );
 
-  // Single source of truth for snappy Myanmar Edge TTS with 0.25s silent pause
+  // Step 1: Generate 3D Pixar scene images via Pollinations.ai
+  if (!SKIP_IMAGES) {
+    console.log("🖼️  Step 1/3: scripts/generate-images.py");
+    const imgArgs = [path.join(ROOT, "scripts", "generate-images.py")];
+    if (FORCE_IMAGES) imgArgs.push("--force");
+    execFileSync("python3", imgArgs, { stdio: "inherit" });
+  } else {
+    console.log("⏭️  Step 1/3: Skipped image generation (--skip-images)");
+  }
+
+  // Step 2: Generate snappy Myanmar Edge TTS audio (0.05s gap, +12%, phonetic EN->MY)
+  console.log("\n🎙️  Step 2/3: scripts/generate-tts.py");
   execFileSync("python3", [path.join(ROOT, "scripts", "generate-tts.py")], {
     stdio: "inherit",
   });
 
+  // Step 3: Render final vertical MP4 with Remotion
   if (!NO_RENDER) {
-    console.log("\n🎬 Rendering out/video.mp4 with Remotion...\n");
-    execFileSync("npx", ["remotion", "render", "MyanmarStory", "out/video.mp4"], {
-      stdio: "inherit",
-    });
+    console.log("\n🎬 Step 3/3: remotion render MyanmarStory out/video.mp4\n");
+    execFileSync(
+      "npx",
+      ["remotion", "render", "MyanmarStory", "out/video.mp4", "--concurrency=2"],
+      { stdio: "inherit" }
+    );
     console.log("\n🎉 Done! Output saved to out/video.mp4");
+  } else {
+    console.log("\n⏭️  Step 3/3: Skipped render (--no-render)");
   }
 }
 

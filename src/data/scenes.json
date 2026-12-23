@@ -6,856 +6,365 @@
   "width": 1080,
   "height": 1920,
   "bgm_mood": "comedy",
-  "voiceRate": "+6%",
+  "voiceRate": "+12%",
+  "engagementQuestion": "မင်းတို့ရော ဒီလို သင်တန်းမျိုး ကြုံဖူးလား?",
+  "outro": {
+    "durationInFrames": 60,
+    "headline": "မင်းတို့ရော ဒီလို သင်တန်းမျိုး ကြုံဖူးလား?",
+    "sublabel": "Comment မှာ ဖောက်သည်ချခဲ့ဦးနော်! 👇",
+    "cta": "Like • Save • Follow",
+    "accentColor": "#FBBF24"
+  },
   "scenes": [
+    {
+      "id": "scene-00-climax-hook",
+      "stage": "hook",
+      "durationInFrames": 105,
+      "image_prompt": "Shocked crowd of young Myanmar office workers and students in modern casual outfits staring furiously at a glowing laptop screen inside a crowded Yangon teashop, dramatic golden dusk lighting, one stunned woman holding her head while friends point angrily at a printed receipt showing 500000 Kyats, extreme expressive faces",
+      "camera_motion": "shake",
+      "particles": "sparkles",
+      "red_circle": {
+        "x": 54,
+        "y": 48,
+        "radius": 135,
+        "label": "၅ သိန်း!",
+        "startFrame": 10,
+        "sfx": "ding"
+      },
+      "popups": [
+        {
+          "icon": "🚨",
+          "headline": "၅ သိန်း ဆုံးပြီ!",
+          "color": "red",
+          "startFrame": 2,
+          "sfx": "twist"
+        }
+      ],
+      "caption": "ငါးသိန်းပေးပြီး YouTube လင့်ခ်ပဲ ပြန်ရလိုက်တာ!",
+      "captionHighlight": "YouTube လင့်ခ်",
+      "voiceover": "ငါးသိန်းပေးပြီး YouTube လင့်ခ်ပဲ ပြန်ရလိုက်တာ!"
+    },
     {
       "id": "scene-01-setup",
       "stage": "setup",
-      "type": "character_talk",
-      "durationInFrames": 132,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "day",
-        "far_elements": [
-          "sun",
-          "clouds",
-          "pagoda",
-          "skyline"
-        ],
-        "mid_elements": [
-          "shop_row",
-          "trees",
-          "street_lamps"
-        ],
-        "near_elements": [
-          "road",
-          "sidewalk",
-          "plant"
-        ],
-        "moving_objects": [
-          "ybs",
-          "car",
-          "birds"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.09,
-          "panXFrom": -24,
-          "panXTo": 22,
-          "panYFrom": 0,
-          "panYTo": -10
-        }
-      },
-      "character": "narrator",
-      "characterPosition": "center",
-      "gesture": "pointing",
-      "headMotion": "nod",
-      "talking": true,
+      "durationInFrames": 115,
+      "image_prompt": "Confident smug young Myanmar tech influencer wearing stylish glasses and tailored navy blazer standing onstage in front of a cheering crowd of young Yangon students, giant holographic AI brain floating behind him, busy modern Yangon seminar hall with bright spotlights",
+      "camera_motion": "zoom_in",
+      "particles": "dust",
       "popups": [
         {
           "icon": "🤖",
           "headline": "AI ဆရာကြီး",
-          "sublabel": "အွန်လိုင်းပေါ်က ကိုထက်အောင်တဲ့",
           "color": "amber",
           "startFrame": 4
         }
       ],
       "caption": "အွန်လိုင်းပေါ်မှာ ကိုထက်အောင်ဆိုတဲ့ AI ဆရာကြီး ရှိတယ်။",
       "captionHighlight": "AI ဆရာကြီး",
-      "voiceover": "အွန်လိုင်းပေါ်မှာ ကိုထက်အောင်ဆိုတဲ့ အေအိုင် ဆရာကြီး ရှိတယ်။",
-      "audioFile": "audio/scene-01-setup.mp3",
-      "audioDurationSec": 4.128
+      "voiceover": "အွန်လိုင်းပေါ်မှာ ကိုထက်အောင်ဆိုတဲ့ AI ဆရာကြီး ရှိတယ်။"
     },
     {
       "id": "scene-02-bio",
       "stage": "irony",
-      "type": "stat_popup",
-      "durationInFrames": 101,
-      "voice": "my-MM-ThihaNeural",
-      "background": {
-        "sky_mood": "indoor",
-        "far_elements": [
-          "office_window",
-          "skyline",
-          "clouds"
-        ],
-        "mid_elements": [
-          "office",
-          "whiteboard",
-          "clock"
-        ],
-        "near_elements": [
-          "desk_edge",
-          "plant"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.11,
-          "panXFrom": 22,
-          "panXTo": -18,
-          "panYFrom": 0,
-          "panYTo": -10
-        }
-      },
-      "character": {
-        "role": "boss",
-        "gesture": "smug",
-        "headMotion": "nod",
-        "talking": true
-      },
+      "durationInFrames": 105,
+      "image_prompt": "Flashy Myanmar self-proclaimed guru posing smugly with sunglasses beside a gleaming luxury white SUV parked on a bustling downtown Yangon street near golden Shwedagon Pagoda in background, amazed group of pedestrians looking up and taking photos on smartphones",
+      "camera_motion": "pan_right",
+      "particles": "sparkles",
       "popups": [
         {
           "icon": "💎",
           "headline": "သိန်း ၁၀၀/လ",
-          "sublabel": "ပရိုဖိုင်မှာ အဲ့လိုရေးထားတယ်တဲ့",
           "color": "green",
-          "startFrame": 4
+          "startFrame": 4,
+          "sfx": "ding"
         }
       ],
       "caption": "ပရိုဖိုင်မှာတော့ တစ်လ သိန်းတစ်ရာ ရှာနည်းတဲ့။",
       "captionHighlight": "သိန်းတစ်ရာ",
-      "voiceover": "ပရိုဖိုင်မှာတော့ တစ်လ သိန်းတစ်ရာ ရှာနည်းတဲ့။",
-      "audioFile": "audio/scene-02-bio.mp3",
-      "audioDurationSec": 3.096
+      "voiceover": "ပရိုဖိုင်မှာတော့ တစ်လ သိန်းတစ်ရာ ရှာနည်းတဲ့။"
     },
     {
       "id": "scene-03-fee",
       "stage": "irony",
-      "type": "stat_popup",
-      "durationInFrames": 112,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "sunset",
-        "far_elements": [
-          "sun",
-          "pagoda",
-          "skyline"
-        ],
-        "mid_elements": [
-          "teashop",
-          "trees",
-          "street_lamps"
-        ],
-        "near_elements": [
-          "table",
-          "bokeh"
-        ],
-        "moving_objects": [
-          "motorcycle",
-          "birds"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.1,
-          "panXFrom": -20,
-          "panXTo": 20,
-          "panYFrom": 0,
-          "panYTo": -8
-        }
-      },
-      "character": {
-        "role": "narrator",
-        "gesture": "shocked",
-        "headMotion": "shake",
-        "talking": false
-      },
+      "durationInFrames": 110,
+      "image_prompt": "Group of excited yet anxious Myanmar young adults gathered around a glowing giant phone billboard showing a countdown timer and red SOLD OUT badge at a lively evening Yangon street market, warm lantern lights, expressive raised eyebrows and reaching hands",
+      "camera_motion": "zoom_in",
+      "particles": "bokeh",
       "popups": [
         {
           "icon": "💸",
           "headline": "၅ သိန်း!",
-          "sublabel": "နောက်ဆုံး ၂ ယောက်ပဲ ကျန်တယ်တဲ့",
+          "sublabel": "နောက်ဆုံး ၂ ယောက်ပဲတဲ့",
           "color": "coral",
           "startFrame": 4
         }
       ],
-      "caption": "သင်တန်းကြေး ငါးသိန်းတဲ့။ နောက်ဆုံး ၂ ယောက်ပဲ ကျန်တယ်တဲ့။",
+      "caption": "သင်တန်းကြေး ငါးသိန်းတဲ့။ နောက်ဆုံး နှစ်ယောက်ပဲ ကျန်တယ်တဲ့။",
       "captionHighlight": "ငါးသိန်းတဲ့",
-      "voiceover": "သင်တန်းကြေး ငါးသိန်းတဲ့။ နောက်ဆုံး နှစ်ယောက်ပဲ ကျန်တယ်တဲ့။",
-      "audioFile": "audio/scene-03-fee.mp3",
-      "audioDurationSec": 3.456
+      "voiceover": "သင်တန်းကြေး ငါးသိန်းတဲ့။ နောက်ဆုံး နှစ်ယောက်ပဲ ကျန်တယ်တဲ့။"
     },
     {
       "id": "scene-04-promise",
       "stage": "irony",
-      "type": "character_talk",
       "durationInFrames": 105,
+      "image_prompt": "Charismatic Myanmar presenter grinning widely with arms outstretched before an audience of wide-eyed young learners in a colorful studio, whimsical floating golden dollar bills and glowing secret key hovering in mid-air, dynamic warm spotlight beams",
+      "camera_motion": "pan_left",
+      "particles": "sparkles",
       "voice": "my-MM-ThihaNeural",
-      "background": {
-        "sky_mood": "indoor",
-        "far_elements": [
-          "brick_wall"
-        ],
-        "mid_elements": [
-          "office",
-          "whiteboard",
-          "clock"
-        ],
-        "near_elements": [
-          "desk_edge",
-          "bokeh"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.12,
-          "panXFrom": -18,
-          "panXTo": 22,
-          "panYFrom": 0,
-          "panYTo": -10
-        }
-      },
-      "character": "boss",
-      "characterPosition": "center",
-      "gesture": "pointing",
-      "headMotion": "nod",
-      "talking": true,
       "popups": [
         {
           "icon": "🔑",
           "headline": "Secret Prompt",
-          "sublabel": "အိပ်နေရင်း ဒေါ်လာဝင်မယ်တဲ့",
           "color": "amber",
           "startFrame": 4
         }
       ],
       "caption": "အိပ်နေရင်း ဒေါ်လာဝင်မယ့် လျှို့ဝှက်နည်း ပေးမယ်တဲ့။",
       "captionHighlight": "ဒေါ်လာဝင်မယ့်",
-      "voiceover": "အိပ်နေရင်း ဒေါ်လာဝင်မယ့် လျှို့ဝှက်နည်း ပေးမယ်တဲ့။",
-      "audioFile": "audio/scene-04-promise.mp3",
-      "audioDurationSec": 3.24
+      "voiceover": "အိပ်နေရင်း ဒေါ်လာဝင်မယ့် လျှို့ဝှက်နည်း ပေးမယ်တဲ့။"
     },
     {
       "id": "scene-05-join",
       "stage": "micro_scene",
-      "type": "character_talk",
-      "durationInFrames": 143,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "day",
-        "far_elements": [
-          "clouds",
-          "skyline",
-          "mountains"
-        ],
-        "mid_elements": [
-          "apartment",
-          "trees",
-          "street_lamps"
-        ],
-        "near_elements": [
-          "sidewalk",
-          "road"
-        ],
-        "moving_objects": [
-          "motorcycle",
-          "car"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.09,
-          "panXFrom": 22,
-          "panXTo": -18,
-          "panYFrom": 0,
-          "panYTo": -8
-        }
-      },
-      "character": "narrator",
-      "characterPosition": "center",
-      "gesture": "neutral",
-      "headMotion": "nod",
-      "talking": true,
+      "durationInFrames": 120,
+      "image_prompt": "Hopeful young Myanmar woman wearing traditional longyi and modern blouse sitting at a crowded study desk inside a cozy Yangon apartment room at night, friends peeking excitedly behind her shoulders as she eagerly clicks Join Zoom on her laptop, warm desk lamp glow",
+      "camera_motion": "zoom_in",
+      "particles": "dust",
       "popups": [
         {
           "icon": "💻",
           "headline": "Zoom 8 PM",
-          "sublabel": "မေသူ ချေးငှားပြီး တက်လိုက်တယ်",
           "color": "teal",
           "startFrame": 4
         }
       ],
       "caption": "မေသူလည်း ချေးငှားပြီး တက်လိုက်တယ်။ ည ၈ နာရီ Zoom ဖွင့်တယ်။",
       "captionHighlight": "ချေးငှားပြီး",
-      "voiceover": "မေသူလည်း ချေးငှားပြီး တက်လိုက်တယ်။ ည ရှစ်နာရီ ဇွန်း ဖွင့်တယ်။",
-      "audioFile": "audio/scene-05-join.mp3",
-      "audioDurationSec": 4.512
+      "voiceover": "မေသူလည်း ချေးငှားပြီး တက်လိုက်တယ်။ ည ရှစ်နာရီ Zoom ဖွင့်တယ်။"
     },
     {
       "id": "scene-06-slide1",
       "stage": "micro_scene",
-      "type": "stat_popup",
-      "durationInFrames": 140,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "night",
-        "far_elements": [
-          "moon",
-          "stars",
-          "clouds"
-        ],
-        "mid_elements": [
-          "office",
-          "clock"
-        ],
-        "near_elements": [
-          "desk_edge",
-          "bokeh"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.12,
-          "panXFrom": -22,
-          "panXTo": 20,
-          "panYFrom": 0,
-          "panYTo": -12
-        }
+      "durationInFrames": 115,
+      "image_prompt": "Wide shot of a large video call grid projected in a dim room showing dozens of confused, deadpan Myanmar students squinting in disbelief at a single bright slide showing only a basic search bar, comic silent disappointment on every expressive face",
+      "camera_motion": "zoom_out",
+      "particles": "bokeh",
+      "red_circle": {
+        "x": 50,
+        "y": 44,
+        "radius": 140,
+        "label": "ဒါပဲလား?",
+        "startFrame": 12,
+        "sfx": "pop"
       },
-      "character": {
-        "role": "narrator",
-        "gesture": "shocked",
-        "headMotion": "shake",
-        "talking": false
-      },
-      "popups": [
-        {
-          "icon": "🌐",
-          "headline": "ChatGPT ရှာပါ",
-          "sublabel": "ပထမဆုံးနေ့ သင်ခန်းစာတဲ့",
-          "color": "purple",
-          "startFrame": 4
-        }
-      ],
-      "caption": "ပထမဆုံးနေ့ သင်တာ... ဂူဂဲလ်မှာ ChatGPT ရိုက်ရှာပါတဲ့။",
-      "captionHighlight": "ChatGPT ရိုက်ရှာပါတဲ့",
-      "voiceover": "ပထမဆုံးနေ့ သင်တာ၊ ဂူဂဲလ်မှာ ချက်ဂျီပီတီ ရိုက်ရှာပါတဲ့။",
-      "audioFile": "audio/scene-06-slide1.mp3",
-      "audioDurationSec": 4.416
+      "caption": "ပထမဆုံးနေ့ သင်တာ... Google မှာ ChatGPT ရိုက်ရှာပါတဲ့။",
+      "captionHighlight": "ChatGPT",
+      "voiceover": "ပထမဆုံးနေ့ သင်တာ... Google မှာ ChatGPT ရိုက်ရှာပါတဲ့။"
     },
     {
       "id": "scene-07-prompt",
       "stage": "micro_scene",
-      "type": "stat_popup",
-      "durationInFrames": 130,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "night",
-        "far_elements": [
-          "stars",
-          "skyline"
-        ],
-        "mid_elements": [
-          "apartment",
-          "street_lamps"
-        ],
-        "near_elements": [
-          "road",
-          "bokeh"
-        ],
-        "moving_objects": [
-          "rain",
-          "car"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.13,
-          "panXFrom": 24,
-          "panXTo": -20,
-          "panYFrom": 0,
-          "panYTo": -12
-        }
-      },
-      "character": {
-        "role": "employee",
-        "gesture": "sad",
-        "headMotion": "shake",
-        "talking": false
-      },
+      "durationInFrames": 115,
+      "image_prompt": "Exhausted young Myanmar students slumped over their keyboards during a rainy Yangon night inside a shared co-working cafe, huge neon reflection of rain droplets on glass windows, incredulous tired faces staring at one tiny line of text on screen",
+      "camera_motion": "pan_right",
+      "particles": "rain",
       "popups": [
         {
           "icon": "⌨️",
-          "headline": "Write a post",
-          "sublabel": "ဒါပဲ လျှို့ဝှက် Prompt တဲ့!",
+          "headline": "Write a caption",
           "color": "purple",
           "startFrame": 4
         }
       ],
-      "caption": "လျှို့ဝှက် Prompt ဆိုတာ 'Write a caption' ဆိုတဲ့ စာကြောင်းလေးတဲ့။",
+      "caption": "လျှို့ဝှက် Prompt ဆိုတာ Write a caption ဆိုတဲ့ စာကြောင်းလေးတဲ့။",
       "captionHighlight": "Write a caption",
-      "voiceover": "လျှို့ဝှက် ပရောမ့် ဆိုတာ၊ ရိုက် အေ ကက်ပ်ရှင် ဆိုတဲ့ စာကြောင်းလေးတဲ့။",
-      "audioFile": "audio/scene-07-prompt.mp3",
-      "audioDurationSec": 4.08
+      "voiceover": "လျှို့ဝှက် Prompt ဆိုတာ Write a caption ဆိုတဲ့ စာကြောင်းလေးတဲ့။"
     },
     {
       "id": "scene-08-pdf",
       "stage": "micro_scene",
-      "type": "stat_popup",
-      "durationInFrames": 140,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "indoor",
-        "far_elements": [
-          "brick_wall"
-        ],
-        "mid_elements": [
-          "whiteboard",
-          "clock"
-        ],
-        "near_elements": [
-          "table",
-          "plant"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.11,
-          "panXFrom": -20,
-          "panXTo": 20,
-          "panYFrom": 0,
-          "panYTo": -10
-        }
+      "durationInFrames": 115,
+      "image_prompt": "Over-the-shoulder angle of a shocked Myanmar woman surrounded by astonished classmates holding up printed PDF papers stuffed full of messy blue video links and tiny play icons, colorful Yangon study room, exaggerated comedic shock expressions",
+      "camera_motion": "shake",
+      "particles": "dust",
+      "red_circle": {
+        "x": 52,
+        "y": 50,
+        "radius": 150,
+        "label": "YouTube!",
+        "startFrame": 8,
+        "sfx": "twist"
       },
-      "character": {
-        "role": "narrator",
-        "gesture": "shocked",
-        "headMotion": "shake",
-        "talking": false
-      },
-      "popups": [
-        {
-          "icon": "📺",
-          "headline": "YouTube လင့်ခ်",
-          "sublabel": "ပေးတဲ့ PDF ထဲ အဲ့ဒါတွေချည်းပဲ",
-          "color": "red",
-          "startFrame": 4
-        }
-      ],
       "caption": "ပေးတဲ့ PDF ထဲမှာလည်း YouTube လင့်ခ်တွေချည်းပဲ ပါနေတယ်တဲ့။",
       "captionHighlight": "YouTube လင့်ခ်",
-      "voiceover": "ပေးတဲ့ ပီဒီအက်ဖ် ထဲမှာလည်း ယူကျူ့ လင့်ခ်တွေချည်းပဲ ပါနေတယ်တဲ့။",
-      "audioFile": "audio/scene-08-pdf.mp3",
-      "audioDurationSec": 4.416
+      "voiceover": "ပေးတဲ့ PDF ထဲမှာလည်း YouTube လင့်ခ်တွေချည်းပဲ ပါနေတယ်တဲ့။"
     },
     {
       "id": "scene-09-qa-dialogue",
       "stage": "micro_scene",
-      "type": "dialogue",
-      "durationInFrames": 307,
-      "background": {
-        "sky_mood": "indoor",
-        "far_elements": [
-          "office_window",
-          "clouds",
-          "skyline"
-        ],
-        "mid_elements": [
-          "office",
-          "clock"
-        ],
-        "near_elements": [
-          "desk_edge",
-          "plant"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.08,
-          "panXFrom": -16,
-          "panXTo": 16,
-          "panYFrom": 0,
-          "panYTo": -8
-        }
-      },
-      "leftCharacter": {
-        "role": "narrator",
-        "name": "မေသူ",
-        "defaultGesture": "neutral"
-      },
-      "rightCharacter": {
-        "role": "boss",
-        "name": "ကိုထက်အောင်",
-        "defaultGesture": "smug"
-      },
+      "durationInFrames": 240,
+      "image_prompt": "Tense hilarious confrontation inside a crowded bright Yangon workshop classroom, annoyed determined Myanmar woman standing up pointing straight at the whiteboard while a sweating smug guru in navy blazer nervously smiles back, dozens of classmates whispering and watching behind them",
+      "camera_motion": "pan_left",
+      "particles": "dust",
       "turns": [
         {
           "speaker": "narrator",
           "speakerName": "မေသူ",
           "text": "ဆရာ၊ ဒါ YouTube မှာ အလကား ကြည့်ရတယ်လေ။",
-          "gesture": "pointing",
-          "headMotion": "shake",
           "voice": "my-MM-NilarNeural",
           "startFrame": 2,
-          "endFrame": 106,
+          "endFrame": 76,
           "popup": {
             "icon": "❓",
             "headline": "အလကားရတယ်လေ",
             "color": "amber",
             "sfx": "pop"
-          },
-          "audioFile": "audio/scene-09-qa-dialogue-turn-0.mp3",
-          "audioDurationSec": 3.384
+          }
         },
         {
           "speaker": "boss",
           "speakerName": "ကိုထက်အောင်",
           "text": "ငါက မြန်မာလို ပြန်ရှင်းပြထားတာလေ!",
-          "gesture": "smug",
-          "headMotion": "nod",
           "voice": "my-MM-ThihaNeural",
-          "startFrame": 114,
-          "endFrame": 202,
+          "startFrame": 80,
+          "endFrame": 150,
           "popup": {
             "icon": "😎",
             "headline": "မြန်မာလိုပြန်ထားတာ",
             "color": "teal",
             "sfx": "ding"
-          },
-          "audioFile": "audio/scene-09-qa-dialogue-turn-1.mp3",
-          "audioDurationSec": 2.856
+          }
         },
         {
           "speaker": "narrator",
           "speakerName": "မေသူ",
           "text": "Google Translate နဲ့ ကူးထည့်ထားတာကြီး!",
-          "gesture": "shocked",
-          "headMotion": "shake",
           "voice": "my-MM-NilarNeural",
-          "startFrame": 210,
-          "endFrame": 301,
+          "startFrame": 154,
+          "endFrame": 225,
           "popup": {
             "icon": "🤦",
             "headline": "Copy-Paste ကြီး!",
             "color": "red",
-            "sfx": "pop"
-          },
-          "audioFile": "audio/scene-09-qa-dialogue-turn-2.mp3",
-          "audioDurationSec": 2.952
+            "sfx": "twist"
+          }
         }
       ],
       "caption": "Google Translate နဲ့ ကူးထည့်ထားတာကြီး!",
-      "captionHighlight": "Google Translate",
-      "voiceover": "ဆရာ၊ ဒါ ယူကျူ့မှာ အလကား ကြည့်ရတယ်လေ။ ငါက မြန်မာလို ပြန်ရှင်းပြထားတာလေ။ ဂူဂဲလ် ထရန်းစလိတ် နဲ့ ကူးထည့်ထားတာကြီး။"
+      "captionHighlight": "Google Translate"
     },
     {
       "id": "scene-10-bonus",
       "stage": "micro_scene",
-      "type": "stat_popup",
-      "durationInFrames": 117,
+      "durationInFrames": 110,
+      "image_prompt": "Greedy smiling Myanmar guru wearing a shiny golden crown cape gesturing dramatically toward a glowing velvet rope VIP stage entrance while skeptical crowd of young Yangon attendees cross their arms and frown in disbelief, sunset city skyline windows",
+      "camera_motion": "zoom_in",
+      "particles": "sparkles",
       "voice": "my-MM-ThihaNeural",
-      "background": {
-        "sky_mood": "sunset",
-        "far_elements": [
-          "sun",
-          "pagoda",
-          "skyline"
-        ],
-        "mid_elements": [
-          "shop_row",
-          "trees",
-          "street_lamps"
-        ],
-        "near_elements": [
-          "road",
-          "bokeh"
-        ],
-        "moving_objects": [
-          "ybs",
-          "car"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.1,
-          "panXFrom": 20,
-          "panXTo": -20,
-          "panYFrom": 0,
-          "panYTo": -8
-        }
-      },
-      "character": {
-        "role": "boss",
-        "gesture": "smug",
-        "headMotion": "nod",
-        "talking": true
-      },
       "popups": [
         {
           "icon": "👑",
           "headline": "VIP Group",
-          "sublabel": "နည်းအစစ်လိုချင်ရင် ဝင်ပါတဲ့",
           "color": "amber",
           "startFrame": 4
         }
       ],
       "caption": "နည်းအစစ် သိချင်ရင် VIP Group ဝင်ရမယ်တဲ့။",
       "captionHighlight": "VIP Group",
-      "voiceover": "နည်းအစစ် သိချင်ရင် ဗွီအိုင်ပီ ဂရု ဝင်ရမယ်တဲ့။",
-      "audioFile": "audio/scene-10-bonus.mp3",
-      "audioDurationSec": 3.648
+      "voiceover": "နည်းအစစ် သိချင်ရင် VIP Group ဝင်ရမယ်တဲ့။"
     },
     {
       "id": "scene-11-vip-fee",
       "stage": "escalation",
-      "type": "stat_popup",
       "durationInFrames": 110,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "night",
-        "far_elements": [
-          "moon",
-          "stars",
-          "skyline",
-          "pagoda"
-        ],
-        "mid_elements": [
-          "shop_row",
-          "street_lamps"
-        ],
-        "near_elements": [
-          "road",
-          "bokeh"
-        ],
-        "moving_objects": [
-          "rain",
-          "ybs"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.13,
-          "panXFrom": -24,
-          "panXTo": 24,
-          "panYFrom": 0,
-          "panYTo": -12
-        }
-      },
-      "character": {
-        "role": "narrator",
-        "gesture": "shocked",
-        "headMotion": "shake",
-        "talking": false
-      },
+      "image_prompt": "Dramatic rainy night scene outside a brightly lit Yangon convenience store, stunned crowd of Myanmar office workers gasping and checking empty wallets under glowing yellow streetlamps and passing YBS bus headlights, vivid exaggerated expressions",
+      "camera_motion": "shake",
+      "particles": "rain",
       "popups": [
         {
           "icon": "🚨",
           "headline": "+၁၀ သိန်း!",
-          "sublabel": "ဒေါ်လာရှာနည်း မဟုတ်ဘဲ ဆရာ့ကိုပေးနည်း",
           "color": "red",
-          "startFrame": 4
+          "startFrame": 4,
+          "sfx": "twist"
         }
       ],
       "caption": "VIP ကြေးက ဆယ်သိန်း ထပ်တောင်းတယ်တဲ့။",
       "captionHighlight": "ဆယ်သိန်း",
-      "voiceover": "ဗွီအိုင်ပီ ကြေးက ဆယ်သိန်း ထပ်တောင်းတယ်တဲ့။",
-      "audioFile": "audio/scene-11-vip-fee.mp3",
-      "audioDurationSec": 3.384
+      "voiceover": "VIP ကြေးက ဆယ်သိန်း ထပ်တောင်းတယ်တဲ့။"
     },
     {
       "id": "scene-12-escalation",
       "stage": "escalation",
-      "type": "stat_popup",
-      "durationInFrames": 131,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "night",
-        "far_elements": [
-          "moon",
-          "skyline"
-        ],
-        "mid_elements": [
-          "apartment",
-          "street_lamps",
-          "trees"
-        ],
-        "near_elements": [
-          "road",
-          "bokeh",
-          "lamp_glow"
-        ],
-        "moving_objects": [
-          "car",
-          "motorcycle"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.14,
-          "panXFrom": 22,
-          "panXTo": -22,
-          "panYFrom": 0,
-          "panYTo": -12
-        }
-      },
-      "character": {
-        "role": "employee",
-        "gesture": "sad",
-        "headMotion": "shake",
-        "talking": false
-      },
+      "durationInFrames": 120,
+      "image_prompt": "Comedic split visual of sad empty-pocketed Myanmar students standing in pouring Yangon rain beside a bus stop while in the glowing background the smug guru waves joyfully from the sunroof of a brand-new shiny red sports car, warm night bokeh reflections on wet road",
+      "camera_motion": "pan_right",
+      "particles": "rain",
       "popups": [
         {
           "icon": "🚗",
           "headline": "ဝင်ငွေ ၀ ကျပ်",
-          "sublabel": "ဆရာပဲ ကားအသစ် စီးသွားတယ်တဲ့",
           "color": "red",
           "startFrame": 4
         }
       ],
       "caption": "ကျောင်းသားတွေ ၀ ကျပ်။ ဆရာပဲ ကားအသစ် စီးသွားတယ်တဲ့။",
       "captionHighlight": "ကားအသစ် စီးသွားတယ်",
-      "voiceover": "ကျောင်းသားတွေ သုည ကျပ်။ ဆရာပဲ ကားအသစ် စီးသွားတယ်တဲ့။",
-      "audioFile": "audio/scene-12-escalation.mp3",
-      "audioDurationSec": 4.104
+      "voiceover": "ကျောင်းသားတွေ သုည ကျပ်။ ဆရာပဲ ကားအသစ် စီးသွားတယ်တဲ့။"
     },
     {
-      "id": "scene-13-refund",
-      "stage": "escalation",
-      "type": "character_talk",
-      "durationInFrames": 122,
-      "voice": "my-MM-NilarNeural",
-      "background": {
-        "sky_mood": "sunset",
-        "far_elements": [
-          "sun",
-          "clouds",
-          "pagoda",
-          "skyline"
-        ],
-        "mid_elements": [
-          "teashop",
-          "trees",
-          "street_lamps"
-        ],
-        "near_elements": [
-          "table",
-          "bokeh"
-        ],
-        "moving_objects": [
-          "birds",
-          "car"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.09,
-          "panXFrom": -18,
-          "panXTo": 18,
-          "panYFrom": 0,
-          "panYTo": -8
-        }
-      },
-      "character": "narrator",
-      "characterPosition": "center",
-      "gesture": "pointing",
-      "headMotion": "nod",
-      "talking": true,
-      "popups": [
-        {
-          "icon": "📩",
-          "headline": "Refund တောင်းပြီ",
-          "sublabel": "မေသူ မက်ဆေ့ချ် ပို့လိုက်တယ်",
-          "color": "amber",
-          "startFrame": 4
-        }
-      ],
-      "caption": "ဒါနဲ့ မေသူလည်း ငွေပြန်တောင်းဖို့ စာပို့လိုက်တယ်။",
-      "captionHighlight": "ငွေပြန်တောင်းဖို့",
-      "voiceover": "ဒါနဲ့ မေသူလည်း ငွေပြန်တောင်းဖို့ စာပို့လိုက်တယ်။",
-      "audioFile": "audio/scene-13-refund.mp3",
-      "audioDurationSec": 3.792
-    },
-    {
-      "id": "scene-14-punchline",
+      "id": "scene-13-punchline",
       "stage": "punchline",
-      "type": "dialogue",
-      "durationInFrames": 348,
-      "background": {
-        "sky_mood": "sunset",
-        "far_elements": [
-          "office_window",
-          "sun",
-          "pagoda",
-          "skyline"
-        ],
-        "mid_elements": [
-          "office",
-          "clock"
-        ],
-        "near_elements": [
-          "desk_edge",
-          "bokeh",
-          "plant"
-        ],
-        "camera": {
-          "zoomFrom": 1.0,
-          "zoomTo": 1.1,
-          "panXFrom": -18,
-          "panXTo": 18,
-          "panYFrom": 0,
-          "panYTo": -10
-        }
-      },
-      "leftCharacter": {
-        "role": "narrator",
-        "name": "မေသူ",
-        "defaultGesture": "neutral"
-      },
-      "rightCharacter": {
-        "role": "boss",
-        "name": "ကိုထက်အောင်",
-        "defaultGesture": "smug"
-      },
+      "durationInFrames": 240,
+      "image_prompt": "Golden sunset rooftop cafe overlooking Yangon skyline and glittering Shwedagon Pagoda, exasperated young Myanmar woman holding up her phone asking for a refund while the shameless beaming guru holds a giant overflowing bag of course tuition cash, amused crowd watching at nearby teashop tables",
+      "camera_motion": "zoom_in",
+      "particles": "bokeh",
       "turns": [
         {
           "speaker": "narrator",
           "speakerName": "မေသူ",
           "text": "ဆရာ၊ သိန်းတစ်ရာ ရှာနည်းက အလုပ်မဖြစ်ဘူးရှင့်!",
-          "gesture": "pointing",
-          "headMotion": "shake",
           "voice": "my-MM-NilarNeural",
           "startFrame": 2,
-          "endFrame": 112,
+          "endFrame": 76,
           "popup": {
             "icon": "😤",
             "headline": "အလုပ်မဖြစ်ဘူး!",
             "color": "coral",
             "sfx": "pop"
-          },
-          "audioFile": "audio/scene-14-punchline-turn-0.mp3",
-          "audioDurationSec": 3.576
+          }
         },
         {
           "speaker": "boss",
           "speakerName": "ကိုထက်အောင်",
           "text": "ဖြစ်တာပေါ့၊ အခု ငါ သင်တန်းကြေးနဲ့ ရနေပြီလေ!",
-          "gesture": "smug",
-          "headMotion": "nod",
           "voice": "my-MM-ThihaNeural",
-          "startFrame": 120,
-          "endFrame": 218,
+          "startFrame": 80,
+          "endFrame": 152,
           "popup": {
             "icon": "😏",
             "headline": "ငါရနေပြီလေ!",
             "color": "amber",
             "sfx": "pop"
-          },
-          "audioFile": "audio/scene-14-punchline-turn-1.mp3",
-          "audioDurationSec": 3.192
+          }
         },
         {
           "speaker": "narrator",
           "speakerName": "မေသူ",
           "text": "အော်... ကိုယ်တိုင် သင်တန်းပြန်ဖွင့်ခိုင်းတာပေါ့!",
-          "gesture": "shocked",
-          "headMotion": "shake",
           "voice": "my-MM-NilarNeural",
-          "startFrame": 226,
-          "endFrame": 342,
+          "startFrame": 156,
+          "endFrame": 230,
           "popup": {
             "icon": "💀",
             "headline": "သင်တန်းပြန်ဖွင့်!",
             "color": "red",
             "sfx": "twist"
-          },
-          "audioFile": "audio/scene-14-punchline-turn-2.mp3",
-          "audioDurationSec": 3.792
+          }
         }
       ],
       "caption": "အော်... ကိုယ်တိုင် သင်တန်းပြန်ဖွင့်ခိုင်းတာပေါ့!",
-      "captionHighlight": "သင်တန်းပြန်ဖွင့်",
-      "engagementQuestion": "မင်းတို့ရော ဒီလို သင်တန်းမျိုး ကြုံဖူးလား? Comment မှာ ရေးခဲ့ဦး!",
-      "voiceover": "ဆရာ၊ သိန်းတစ်ရာ ရှာနည်းက အလုပ်မဖြစ်ဘူးရှင့်။ ဖြစ်တာပေါ့၊ အခု ငါ သင်တန်းကြေးနဲ့ ရနေပြီလေ။ အော်၊ ကိုယ်တိုင် သင်တန်းပြန်ဖွင့်ခိုင်းတာပေါ့။"
+      "captionHighlight": "သင်တန်းပြန်ဖွင့်"
     }
   ]
 }
